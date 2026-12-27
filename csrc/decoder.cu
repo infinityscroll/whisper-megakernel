@@ -107,6 +107,9 @@ __device__ __forceinline__ float dot(const half *m, const half *x) {
         // Source row is reshaped [N/256,4,32,2] -> [N/256,32,4,2].
         // The four pairs stay on exactly the same lane and in the same order.
         const int lane = threadIdx.x & 31;
+        constexpr bool staged = WMK_DOWN_LOOKAHEAD && N==5120;
+        uint4 ahead{};
+        if constexpr (staged) ahead = reinterpret_cast<const uint4*>(m)[lane];
 #if WMK_UNROLL == 20
         #pragma unroll 5
 #else
@@ -119,7 +122,11 @@ __device__ __forceinline__ float dot(const half *m, const half *x) {
             asm("ld.global.L1::no_allocate.v4.b32 {%0,%1,%2,%3}, [%4];"
                 : "=r"(r.x), "=r"(r.y), "=r"(r.z), "=r"(r.w) : "l"(source));
 #else
-            uint4 r = *source;
+            uint4 r;
+            if constexpr (staged) {
+                r = ahead;
+                if (chunk+1 < N/256) ahead = source[32];
+            } else r = *source;
 #endif
             const unsigned pairs[4] = {r.x,r.y,r.z,r.w};
             #pragma unroll
@@ -163,6 +170,16 @@ __device__ void project(const half *m, const half *bias, const half *u, half *q,
             else v[r-2*W] = h(y + f(bias[r-W]));
         }
     }
+}
+
+__device__ __forceinline__ void probabilities(const half *scores, half *out, int length, float *buf) {
+    float m = -CUDART_INF_F;
+    for (int t = threadIdx.x; t < length; t += kThreads) m = fmaxf(m, f(scores[t]));
+    m = block_reduce<true>(m, buf);
+    float z = 0.f;
+    for (int t = threadIdx.x; t < length; t += kThreads) z += expf(f(scores[t]) - m);
+    float inv = 1.f / block_reduce(z, buf);
+    for (int t = threadIdx.x; t < length; t += kThreads) out[t] = h(expf(f(scores[t]) - m) * inv);
 }
 
 template<int W, int D, bool Cross>
@@ -231,17 +248,14 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
     }
     grid.sync();
     WMK_STAMP(phase);
-    for (int head = blockIdx.x; head < heads; head += gridDim.x) {
-        half *s = scores + head * length;
-        float m = -CUDART_INF_F;
-        for (int t = threadIdx.x; t < length; t += kThreads) m = fmaxf(m, f(s[t]));
-        m = block_reduce<true>(m, buf);
-        float z = 0.f;
-        for (int t = threadIdx.x; t < length; t += kThreads) z += expf(f(s[t]) - m);
-        float inv = 1.f / block_reduce(z, buf);
-        for (int t = threadIdx.x; t < length; t += kThreads) s[t] = h(expf(f(s[t]) - m) * inv);
+    constexpr bool local_probs = WMK_FUSED_PROBS && D >= WMK_TILE;
+    if constexpr (!local_probs) {
+        for (int head = blockIdx.x; head < heads; head += gridDim.x) {
+            half *s = scores + head * length;
+            probabilities(s, s, length, buf);
+        }
+        grid.sync();
     }
-    grid.sync();
     WMK_STAMP(phase+1);
     // A CTA owns a contiguous, compile-time tile. Independent lane groups
     // walk disjoint key positions, and sum rounded probabilities in fixed order.
@@ -260,6 +274,14 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
     for (int tile = blockIdx.x; tile < W / cols; tile += gridDim.x) {
         const int col = tile * cols + lane;
         const half *s = scores + (col / D) * length;
+        if constexpr (local_probs) {
+            __shared__ __align__(16) half probs[Cross ? 1500 : 448];
+            // Each tile covers at most one head. Same max, denominator, FP16 casts
+            // and V accumulation, computed independently by its two consumer CTAs.
+            probabilities(s,probs,length,buf);
+            __syncthreads();
+            s = probs;
+        }
         float a = 0.f;
         if constexpr (Cross && WMK_VALUES8 && W == 1280) {
             // First 1472 rows: [23,8 iterations,8 groups,W] -> [23,8 groups,W,8 iterations].
@@ -424,7 +446,8 @@ Limits inspect(Shape s) {
     if (p.kernel.binaryVersion != 120 || p.kernel.maxThreadsPerBlock < kThreads)
         throw std::runtime_error("unsupported cubin or block size");
     check(cudaOccupancyMaxActiveBlocksPerMultiprocessor(&p.active, fn, kThreads, kDynamic), "occupancy");
-    p.blocks = WMK_GRID_FACTOR * p.gpu.multiProcessorCount;
+    // Fixtures stress the same code but may have different compiled register usage.
+    p.blocks = (s.width == 1280 ? WMK_GRID_FACTOR : 1) * p.gpu.multiProcessorCount;
     if (p.active <= 0 || p.blocks <= 0 || p.blocks > p.active * p.gpu.multiProcessorCount)
         throw std::runtime_error("cooperative grid not resident");
     return p;
