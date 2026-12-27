@@ -4,12 +4,12 @@ source "$(dirname "$0")/env.sh"
 "$PYTHON" -c 'from wmk.environment import require_device; require_device()'
 mkdir -p .build
 build=$(mktemp -d "$ROOT/.build/release.XXXXXXXX")
-if [[ ${WMK_BITS:-32} = 256 ]]; then
+if [[ ${WMK_BITS:-128} = 256 ]]; then
     nvcc -arch=sm_120 -cubin -DWMK_PROBE=1 csrc/isa_probe.cu -o "$build/v8.cubin"
     cuobjdump --dump-sass "$build/v8.cubin" > "$build/v8.sass"
     grep -q 'LDG.*\.256' "$build/v8.sass"
 fi
-cmake -DWMK_THREADS="${WMK_THREADS:-256}" -DWMK_TILE="${WMK_TILE:-32}" -DWMK_BITS="${WMK_BITS:-32}" -S . -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DPython_EXECUTABLE="$PYTHON" \
+cmake -DWMK_THREADS="${WMK_THREADS:-256}" -DWMK_TILE="${WMK_TILE:-32}" -DWMK_BITS="${WMK_BITS:-128}" -S . -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DPython_EXECUTABLE="$PYTHON" \
     -Dpybind11_DIR="$("$PYTHON" -m pybind11 --cmakedir)" 2>&1 | tee "$build/config.log"
 cmake --build "$build" --parallel 2 --verbose 2>&1 | tee "$build/build.log"
 PYTHONPATH="$build:$PYTHONPATH" "$PYTHON" -c 'import _wmk; print(_wmk.__file__)'
