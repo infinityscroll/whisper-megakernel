@@ -323,6 +323,7 @@ def _counts(phases, mode, log):
     noops = _prefill_noops(phases[0],log)
     if noops: auxiliary['audited_prefill_zero_byte_memset_calls']=len(noops)
     last = None
+    previous_start = None
     for phase in phases:
         group = phase.label.split(":")[0]
         kernels = 0
@@ -330,8 +331,17 @@ def _counts(phases, mode, log):
             if id(call) in noops: continue
             _check(call.gpu, f"missing GPU activity for {call.name} in {phase.label}")
             if mode != "reference":
-                _check(last is None or last <= call.gpu[0], "out-of-order GPU work on one stream")
-                last = call.gpu[1]
+                if group == 'prefill':
+                    # Upstream cuBLAS launches can overlap *inside* the preparation phase.
+                    # The first filter must still begin after all those activities finish.
+                    _check(previous_start is None or previous_start <= call.gpu[0], 'reordered prefill')
+                    previous_start = call.gpu[0]
+                    if last is not None and last > previous_start:
+                        auxiliary['prefill_overlapping_intervals'] += 1
+                    last = max(last or 0, call.gpu[1])
+                else:
+                    _check(last is None or last <= call.gpu[0], "out-of-order GPU work on one stream")
+                    last = call.gpu[1]
             if call.kind in ("COOPERATIVE", "KERNEL"):
                 kernels += 1
             if group != "decoder_step" or call.kind in ("MEMCPY", "MEMSET"):

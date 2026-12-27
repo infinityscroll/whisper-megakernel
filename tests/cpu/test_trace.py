@@ -275,3 +275,13 @@ def test_prefill_zero_bytes_require_matching_cupti_and_do_not_excuse_steps(tmp_p
     paths[2].write_text(json.dumps(log))
     edit(paths,f'INSERT INTO {R} VALUES (4030,4031,{TID},4030,10,0,0)')
     with pytest.raises(ValueError,match='unexpected cudaMemsetAsync'): verify(*paths)
+
+
+def test_prefill_can_overlap_only_itself(tmp_path):
+    paths = capture(tmp_path)
+    edit(paths, f'''INSERT INTO {R} VALUES (1030,1031,{TID},1030,1,0,0);
+                   UPDATE {K} SET end=2000 WHERE correlationId=1012;
+                   INSERT INTO {K} VALUES (1980,1990,{PID},1030,0,1,7,NULL,11,11,1,0,0);''')
+    assert verify(*paths)['auxiliary_counts']['prefill_overlapping_intervals']==1
+    edit(paths, f'UPDATE {K} SET end=3000 WHERE correlationId=1012')
+    with pytest.raises(ValueError,match='out-of-order'): verify(*paths)
