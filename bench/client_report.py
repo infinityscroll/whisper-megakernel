@@ -9,7 +9,7 @@ from wmk.contract import ROOT, read_json
 from wmk.options import FASTER
 from .client_history import COLUMNS, CLOCKS, phase_totals
 from .client_plan import (DIRECT, ENCODERS, PLAN, STOCK, blocks, cases, check_output, cold_request,
-                          direct_options, guard_split, require)
+                          direct_options, guard_split, require, application)
 from .report import bound, corpus, number, paired_reduction, resample, table
 
 BUDGET_MIB = read_json(ROOT / 'manifests/gpu.json')['device_budget_gib'] * 1024
@@ -22,6 +22,16 @@ def check_startup(row, proof):
             and 0 < meta['init_excluding_checksums_ms'] <= meta['init_ms'], 'invalid startup')
     if mode in ENCODERS:
         live = meta['build']
+        front, decoder = application(mode, proof.get('application', 'plain'))
+        require(meta.get('frontend','eager')==front and meta.get('decoder','full')==decoder,
+                'application schedule mismatch')
+        if front == 'graph':
+            graphs = meta['graphs']
+            require(meta['graph_capture_ms']>0 and set(graphs['stages'])=={'encoder','prefill'}
+                    and all(x['nodes']['kernel']>0 for x in graphs['stages'].values())
+                    and graphs.get('decoder_graphs',0)==(223 if decoder=='graph32' else 0)
+                    and graphs.get('decoder_nodes_per_graph',0)==(32 if decoder=='graph32' else 0),
+                    'missing or incorrect captured application nodes')
         require(bound(live, proof['live']) and live['plan'] == proof['live']['plan'] and
                 meta['modules']['faster_whisper'] == (mode == 'wmk-ct2') and
                 live['preset'] == proof['live']['preset'] and row['string_pcm'] == row['string_file'] == row['output']['text'],
@@ -55,7 +65,7 @@ class Audit:
         require(self.previous_end <= row['start_ns'] < row['end_ns'] and number(row['latency_ms'])
                 and row['latency_ms'] == (row['end_ns'] - row['start_ns']) / 1e6, 'invalid or overlapping interval')
         self.previous_end = row['end_ns']
-        check_output(name, out)
+        check_output(name, out, selected_app=self.proof.get('application','plain'))
         if row['scope'] != 'file':
             require(row['pcm_sha256'] == self.pcm[cid], 'unmatched PCM')
         if row['scope'] == 'endpoint':
@@ -92,7 +102,8 @@ class Audit:
                                     first_file_ms=row['latency_ms'], spawn_to_first_ms=row['spawn_to_first_ms'],
                                     device_delta_mib=row['after']['used_mib'] - row['before']['used_mib']))
         elif row['stage'] == 'profile':
-            totals = phase_totals(row['phases'], out['decisions'])
+            totals = phase_totals(row['phases'], out['decisions'],
+                                  captured_prefill=out.get('frontend') == 'graph')
             self.profiles[name, row['repeat']].append(dict(**totals, file_read=out['timings_ms']['file_read']))
         elif row['stage'] == 'timed':
             self.samples[(row['scope'], *row['pair'])][name][cid].append(row)
@@ -104,7 +115,10 @@ class Audit:
             profiles.append(dict(mode=name, repeat=repeat, median_file_read_ms=median(r['file_read'] for r in rows),
                                  **totals))
         comparisons = [contrast(key, group, self.clips, self.split) for key, group in self.samples.items()]
-        return dict(split=self.split, cold=self.starts, profile_medians=profiles, comparisons=comparisons)
+        summary = dict(split=self.split, cold=self.starts, profile_medians=profiles, comparisons=comparisons)
+        if 'application' in self.proof:
+            summary['application']=self.proof['application']
+        return summary
 
 
 def describe(data, clips):

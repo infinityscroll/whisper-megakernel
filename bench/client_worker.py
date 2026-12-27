@@ -3,6 +3,7 @@ import ctypes
 import gc
 import hashlib
 import importlib.metadata
+import os
 import sys
 from time import perf_counter_ns as clock, sleep
 
@@ -10,7 +11,7 @@ from wmk import models
 from wmk.audio import load_pcm
 from wmk.contract import MODELS, sha
 from wmk.options import FASTER
-from .client_plan import DIRECT, ENCODERS, STOCK, TOKENS, direct_options, preset, require
+from .client_plan import DIRECT, ENCODERS, STOCK, TOKENS, application, direct_options, preset, require
 from .isolated import emit
 
 
@@ -95,12 +96,18 @@ def initialize(name):
             from wmk.runtime import LARGE, Weights
             from wmk.transcriber import Transcriber
             # Full doctor runs in a disposable process: it imports BOTH packages.
-            engine = Transcriber(encoder=ENCODERS[name])
+            selected = os.environ.get('WMK_CLIENT_PLAN', 'plain')
+            frontend, decoder = application(name, selected)
+            engine = Transcriber(encoder=ENCODERS[name], frontend=frontend, decoder=decoder)
             plan = Weights.plan_for(LARGE).attributes()
             base = identity()
             build = preset(base['role'])
             check_plan(plan, role=base['role'], preset=build)
-            meta.update(build=dict(**base, plan=plan, preset=build), graph_capture_ms=0.)
+            graph = engine.graph_info
+            capture_ms = (sum(s['capture_first_replay_ms'] for s in graph['stages'].values()) +
+                          graph.get('decoder_capture_ms', 0.)) if graph else 0.
+            meta.update(build=dict(**base, plan=plan, preset=build), graph_capture_ms=capture_ms,
+                        frontend=frontend, decoder=decoder, graphs=graph)
             sync = torch.cuda.synchronize
         else:
             require(name in (STOCK, DIRECT), 'unknown engine')
@@ -125,7 +132,7 @@ def client_fields(r):
     ids = list(r.selected_ids)
     return dict(text=r.text, selected_ids=ids, output_ids=ids[:-1] if r.stop_reason == 'eot' else ids,
                 stop_reason=r.stop_reason, decisions=r.decisions, steps=r.steps, truncated=r.truncated,
-                cap=r.cap, mode=r.mode, backend=r.backend, prompt=list(r.prompt), timings_ms=r.timings_ms)
+                cap=r.cap, mode=r.mode, frontend=r.frontend, backend=r.backend, prompt=list(r.prompt), timings_ms=r.timings_ms)
 
 
 def invoke(name, engine, sync, request):

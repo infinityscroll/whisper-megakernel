@@ -2,6 +2,7 @@
 import argparse
 from contextlib import closing
 import ctypes
+import os
 from pathlib import Path
 import re
 import sqlite3
@@ -76,7 +77,7 @@ def capture(name, target):
     finally:
         require(rt.cudaProfilerStop() == 0, 'stop profiler')
     out = observed['output']
-    check_output(name, out)
+    check_output(name, out, selected_app=os.environ.get('WMK_CLIENT_PLAN','plain'))
     require(all(out[k] == warm[k] for k in ('text', 'output_ids', 'stop_reason')), 'profile changed output')
     write_json(target, dict(clip_id=clip['id'], clip_sha256=clip['sha256'], worker=meta, profiled=observed))
 
@@ -86,7 +87,9 @@ def summarize(folder, name):
     row = read_json(log)
     require(row['worker']['mode'] == row['profiled']['mode'] == name, 'changed arm')
     if name in ENCODERS:
-        live = read_json(folder / 'qualification.json')['live']
+        proof = read_json(folder / 'qualification.json')
+        live = proof['live']
+        check_output(name, row['profiled']['output'], selected_app=proof.get('application', 'plain'))
         require(bound(row['worker']['build'], live) and row['worker']['build']['plan'] == live['plan'],
                 'changed binary or schedule')
     with closing(sqlite3.connect(db.resolve().as_uri() + '?mode=ro&immutable=1', uri=True)) as conn:

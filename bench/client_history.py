@@ -17,9 +17,9 @@ COLUMNS = ['audio', 'encoder', 'prefill', 'decoder_step', 'filter', 'select', 't
 CLOCKS = ['host_ms', 'stream_ms']
 
 
-def phase_totals(events, decisions):
+def phase_totals(events, decisions, *, captured_prefill=False):
     """Phases.report() logs completed spans (inner before outer), not disjoint work."""
-    names = ['audio', 'encoder', 'cache_setup', 'prefill']
+    names = ['audio', 'encoder'] + ([] if captured_prefill else ['cache_setup']) + ['prefill']
     for d in range(decisions):
         names.extend([f'filter:{d}', 'stop_wait', f'select:{d}'])
         if d + 1 < decisions:

@@ -48,7 +48,7 @@ def freeze(out, prior, proof):
         require(path.name.startswith(prefix + '.') and path.suffix == '.so' and current.resolve(strict=True) == path
                 and sha(path) == info['binary_sha256'], 'changed extension since qualification')
     fields = ('device', 'role', 'revision', 'binary_sha256')
-    write_json(out / 'freeze.json', dict(ack=ack, frozen_utc=datetime.now(timezone.utc).isoformat(),
+    write_json(out / 'freeze.json', dict(ack=ack, application=proof.get('application', 'plain'), frozen_utc=datetime.now(timezone.utc).isoformat(),
                protocol_sha256=sha(MANIFEST), prior_debug_sha256=sha(prior / 'evidence.json'),
                vox_doctor_sha256=sha(doctor), whisper={k: wmk[k] for k in (*fields, 'preset', 'model_revisions')},
                voxtral={k: vox[k] for k in (*fields, 'model_revision', 'verified_sha256', 'factor', 'plan', 'delay_ticks')}))
@@ -63,6 +63,7 @@ def freeze(out, prior, proof):
 def check_frozen(out, proof):
     record = read_json(out / 'freeze.json')
     confirm(record['whisper'], record['voxtral'], record['ack'])
+    require(record.get('application','plain')==proof.get('application','plain'), 'changed frozen application')
     require(bound(record['whisper'], proof['live']) and record['protocol_sha256'] == sha(MANIFEST), 'freeze drift')
     return exported(out / 'references')
 

@@ -140,13 +140,24 @@ def direct_options(max_length):
                 suppress_tokens=TOKENS['always'].copy(), max_initial_timestamp_index=50)
 
 
-def check_output(name, out):
+APPLICATIONS = {'plain': ('eager', 'full'), 'prefill': ('graph', 'full'),
+                'all-graphs': ('graph', 'graph32')}
+
+
+def application(name, selected):
+    require(selected in APPLICATIONS, 'unknown client application')
+    return APPLICATIONS[selected if name == 'wmk-openai' else 'plain']
+
+
+def check_output(name, out, *, selected_app='plain'):
     ids = out['output_ids']
     require(isinstance(out['text'], str) and isinstance(ids, list) and len(ids) <= CAP and
             all(type(t) is int and 0 <= t < SPEC['vocab'] for t in ids), 'invalid output')
     if name in ENCODERS:
         selected = out['selected_ids']
-        require(out['backend'] == ENCODERS[name] and out['mode'] == 'full' and out['prompt'] == TOKENS['prompt']
+        front, decoder = application(name, selected_app)
+        require(out['backend'] == ENCODERS[name] and out['mode'] == decoder
+                and out.get('frontend', 'eager') == front and out['prompt'] == TOKENS['prompt']
                 and out['cap'] == CAP and decision_log_ok(out) and out['truncated'] is (out['stop_reason'] == 'length')
                 and len(selected) == out['decisions'] == out['steps'] + 1
                 and selected == ids + ([] if out['truncated'] else [TOKENS['eot']])

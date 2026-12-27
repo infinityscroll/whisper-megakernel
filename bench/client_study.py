@@ -3,6 +3,7 @@ import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import signal
 import subprocess
@@ -13,7 +14,7 @@ from wmk.contract import ROOT, clips, read_json, sha, write_json
 from .bridge_report import bridge_rows
 from .client_corpus import check_frozen, freeze, setting
 from .client_plan import (ENCODERS, MANIFEST, PLAN, blocks, cases, check_manifest, check_release,
-                          cold_request, direct_options, guard_split, preset, require)
+                          cold_request, direct_options, guard_split, preset, require, application)
 from .client_report import Audit, markdown, review
 from .client_worker import load_pcm, pcm_digest
 from .isolated import receive
@@ -43,7 +44,10 @@ def qualify(run, out, target):
     subprocess.run([str(ROOT / 'scripts/verify-traces.sh'), str(run), str(run)], check=True, timeout=300)
     files = ['environment.json', 'correctness.json', 'synccheck.log', 'memcheck.log',
              *(f'trace-{name}.json' for name in traces)]
-    write_json(out / 'qualification.json', dict(live=live, oracle=oracle,
+    selected = os.environ.get('WMK_CLIENT_PLAN', 'plain')
+    application('wmk-openai', selected)
+    require(target == 'development' or selected == 'plain', 'desktop starts with original portable path')
+    write_json(out / 'qualification.json', dict(live=live, oracle=oracle, application=selected,
                verified_sha256={name: sha(run / name) for name in files}))
 
 
@@ -220,6 +224,8 @@ def run_study(run, out, command):
             previous = read_json(prior / 'evidence.json')
             require(previous['command'] == 'pro-debug', 'need successful PRO debug preflight')
             finish(prior, previous)
+            require(read_json(prior/'qualification.json').get('application','plain') == proof['application'],
+                    'candidate changed since pro-debug')
             proof['accented'] = freeze(out, prior, proof)
             outputs.extend(['freeze.json', 'references/live-corpus.json'])
         for split in state['splits']:

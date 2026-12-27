@@ -275,3 +275,21 @@ def test_pair_scores_use_speakers_not_passes_or_file_wer_means():
     for data in group[right].values():
         data[0]['before']['sm_mhz'] = 1000
     assert not contrast(tuple(PLAN['primary']), group, clips, 'test')['conservative_primary_gate']
+
+
+def test_selected_graph_modes_are_explicit_and_rechecked():
+    graph=dict(candidate(), mode='graph32', frontend='graph')
+    for label in ('plain','prefill','not-an-application'):
+        with pytest.raises(ValueError):
+            check_output('wmk-openai',graph,selected_app=label)
+    check_output('wmk-openai',graph,selected_app='all-graphs')
+    check_output('wmk-openai',dict(graph,mode='full'),selected_app='prefill')
+    with pytest.raises(ValueError):
+        check_output('wmk-openai',candidate(),selected_app='all-graphs')
+    check_output('wmk-ct2',candidate('wmk-ct2'),selected_app='all-graphs')
+    with pytest.raises(ValueError):
+        check_output('wmk-ct2',dict(candidate('wmk-ct2'),frontend='graph'),selected_app='prefill')
+    spans = [e for e in events() if e['phase'] != 'cache_setup']
+    with pytest.raises(ValueError):
+        phase_totals(spans,2)
+    assert phase_totals(spans,2,captured_prefill=True)==phase_totals(events(),2)
