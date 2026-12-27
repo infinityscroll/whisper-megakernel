@@ -1,0 +1,42 @@
+{
+  "auxiliary_counts": {
+    "filter_kernel": 4,
+    "filter_memcpy": 3,
+    "prefill_kernel": 1,
+    "prefill_memcpy": 2,
+    "select_kernel": 3,
+    "select_memcpy": 3
+  },
+  "binary_sha256": "88bb1594edf78b477f9c6aca51fa70da23ed393acdea861870669e67d963402e",
+  "clip_sha256": "387c4116c7869068fa9be10c786e4db5fe862fe4b64c5c4841640ff473a91aab",
+  "decoder_symbol": "void wmk::wmk_decoder_range<(int)64, (int)16>(wmk::Args, int, int)",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "device_context_streams": [
+    [
+      0,
+      1,
+      7
+    ]
+  ],
+  "global_tid": 281660113300251,
+  "kernels": 2,
+  "launches_per_step": 1,
+  "layer_schedule": [
+    [
+      0,
+      32
+    ]
+  ],
+  "log_sha256": "c4ef8ab87824dbcb8a3dc9ed74738ede783bfe308ea1649d0537bad91705119b",
+  "mode": "full",
+  "nsys_version": "NVIDIA Nsight Systems version 2025.6.3.541-256337736014v0",
+  "raw_sha256": "fe21aac591c6555941b613d12ae307e65220013e22a4e3e772e74715e8e4bd20",
+  "revision": "86e63ae951060436097edc8a6393a5da58260fb5",
+  "schema_version": "3.24.8",
+  "scope": "fixture",
+  "selections": 3,
+  "sqlite_sha256": "aa108389e74a74a247bb3cc1244ee4aba35fc07541ce44a1637a98087014f3fd",
+  "status": "PASS",
+  "steps": 2,
+  "stop_reason": "eot"
+}

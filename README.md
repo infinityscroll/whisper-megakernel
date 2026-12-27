@@ -6,7 +6,7 @@ The [first controlled comparison](docs/development.md) on **two dev-clean files*
 
 A different mapping using wider weight loads ran about 17% faster on fixed prefixes. It failed the own-cache chain with a hidden-state error of 0.0234375 against 0.02, despite a matching token. [Rejected, not shipped as the default](docs/tuning.md). No gate was widened.
 
-[Validation ledger](VALIDATION.md) · [Technical report](docs/technical.md) · [Release measurements](docs/report.md) · [Reproduction](docs/reproduction.md) · [Evidence](results/README.md)
+[Retained rerun](docs/selected.md) · [Validation ledger](VALIDATION.md) · [Technical report](docs/technical.md) · [Release measurements](docs/report.md) · [Reproduction](docs/reproduction.md) · [Evidence](results/README.md)
 
 ## What is fused?
 

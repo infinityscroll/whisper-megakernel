@@ -1,0 +1,168 @@
+{
+  "auxiliary_counts": {
+    "audited_prefill_zero_byte_memset_calls": 224,
+    "filter_kernel": 13,
+    "filter_memcpy": 12,
+    "prefill_kernel": 1482,
+    "prefill_memcpy": 64,
+    "prefill_overlapping_intervals": 28,
+    "select_kernel": 12,
+    "select_memcpy": 12
+  },
+  "binary_sha256": "88bb1594edf78b477f9c6aca51fa70da23ed393acdea861870669e67d963402e",
+  "clip_sha256": "8c4d188dccb3672dc1af51e52c08c01c82349f182babd0c47dd983711247f40c",
+  "decoder_symbol": "void wmk::wmk_decoder_range<(int)1280, (int)64>(wmk::Args, int, int)",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "device_context_streams": [
+    [
+      0,
+      1,
+      7
+    ]
+  ],
+  "global_tid": 281667612716250,
+  "kernels": 352,
+  "launches_per_step": 32,
+  "layer_schedule": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      12,
+      1
+    ],
+    [
+      13,
+      1
+    ],
+    [
+      14,
+      1
+    ],
+    [
+      15,
+      1
+    ],
+    [
+      16,
+      1
+    ],
+    [
+      17,
+      1
+    ],
+    [
+      18,
+      1
+    ],
+    [
+      19,
+      1
+    ],
+    [
+      20,
+      1
+    ],
+    [
+      21,
+      1
+    ],
+    [
+      22,
+      1
+    ],
+    [
+      23,
+      1
+    ],
+    [
+      24,
+      1
+    ],
+    [
+      25,
+      1
+    ],
+    [
+      26,
+      1
+    ],
+    [
+      27,
+      1
+    ],
+    [
+      28,
+      1
+    ],
+    [
+      29,
+      1
+    ],
+    [
+      30,
+      1
+    ],
+    [
+      31,
+      1
+    ]
+  ],
+  "log_sha256": "55c5d4e3bd2e64c0196b9c01958589122a75810b8e7ce190ffe2a5d3d5e59d82",
+  "mode": "layerwise",
+  "nsys_version": "NVIDIA Nsight Systems version 2025.6.3.541-256337736014v0",
+  "raw_sha256": "4a3683a933aa7a4850bec4ff881d3d64788ef6c98f1855ef58e631822c2acc34",
+  "revision": "86e63ae951060436097edc8a6393a5da58260fb5",
+  "schema_version": "3.24.8",
+  "scope": "transcription",
+  "selections": 12,
+  "sqlite_sha256": "89998a11d4b27cb6da58f5ab98428aa558ac56efb1cc0a658f8c9ce4bd3545c6",
+  "status": "PASS",
+  "steps": 11,
+  "stop_reason": "eot"
+}

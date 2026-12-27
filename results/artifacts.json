@@ -1,0 +1,66 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "storage": "Owner-local; not distributed in Git",
+  "archives": [
+    {
+      "path": ".artifacts/pro6000/audit.tgz",
+      "bytes": 3017,
+      "sha256": "6af808d9b32a5f491d809a5faed8210d145a8048802166812b1397f959ca26db"
+    },
+    {
+      "path": ".artifacts/pro6000/calibration.tgz",
+      "bytes": 323262115,
+      "sha256": "feab6de2e27bb59af2117060950629614249b2069719cc10cde254e38f4e0a87"
+    },
+    {
+      "path": ".artifacts/pro6000/counters.tgz",
+      "bytes": 381962,
+      "sha256": "e8e79ba1c5927844916d2061fae10a6c2fbed519d6a33e65c9ea95441c04947a"
+    },
+    {
+      "path": ".artifacts/pro6000/debug-replays.tgz",
+      "bytes": 646058521,
+      "sha256": "5feab1150410de9ab405935b49c8f7b3ab29984d9c4ecaa826325eee53c53d68"
+    },
+    {
+      "path": ".artifacts/pro6000/diagnostics.tgz",
+      "bytes": 471,
+      "sha256": "21f68371127ff4450917857092811acbe76e74245236f08fc92937d7a82a8cfe"
+    },
+    {
+      "path": ".artifacts/pro6000/first.tgz",
+      "bytes": 3451001,
+      "sha256": "85a84c6604a9394c98aa033ba95c42dc4e94b00f79cf33753bb4974045880534"
+    },
+    {
+      "path": ".artifacts/pro6000/logs.tgz",
+      "bytes": 57722,
+      "sha256": "56ce70c167e74346edf00748901cce562edf824e7c7c964f020902e0812c54aa"
+    },
+    {
+      "path": ".artifacts/pro6000/original.tgz",
+      "bytes": 5567195,
+      "sha256": "a4cb59d25ef50de65e7365d6945b44ee4080eac4ad5ca069bc9b3f6d885cd257"
+    },
+    {
+      "path": ".artifacts/pro6000/rejected.tgz",
+      "bytes": 3382832,
+      "sha256": "6fc5c5dbd6e38fcb1d99312a72a8c7fd55c1497ca66ca5d65909f8c0f10f45ae"
+    },
+    {
+      "path": ".artifacts/pro6000/retained.tgz",
+      "bytes": 6040329,
+      "sha256": "5cf870a83164b535f61c3f9b5031217a5e19a6e1c6471cc7a79bf2d5f42229b3"
+    },
+    {
+      "path": ".artifacts/pro6000/trace-first.tgz",
+      "bytes": 2287334,
+      "sha256": "2954d1ba1324a60fbc5126239dacf9a19455c2e72f6416b0609600f10c2849e8"
+    },
+    {
+      "path": ".artifacts/pro6000/trials.tgz",
+      "bytes": 16393134,
+      "sha256": "637cb73eebe7145e823cc3e32c21f862dbe9d49bb27108e54481a221738f7983"
+    }
+  ]
+}
