@@ -36,7 +36,8 @@ class TranscriptionResult:
         log = Decisions(_TOKENS['eot'])
         for token in row['selected_ids']:
             log.select(token)
-        if (row['mode'] != 'full' or row['prompt'] != _TOKENS['prompt']
+        captured = row['mode'] == 'graph32' and row.get('frontend') == 'graph' and backend == 'openai'
+        if ((row['mode'] != 'full' and not captured) or row['prompt'] != _TOKENS['prompt']
                 or row['scalar_stop_checks'] != len(log.selected_ids)
                 or any(row[k] != v for k, v in log.log().items())):
             raise ValueError('inconsistent decoder prompt, mode or termination log')
@@ -47,7 +48,7 @@ class TranscriptionResult:
                    phases=row.get('phases', []), frontend=row.get('frontend', 'eager'))
 
 
-def _open(encoder, *, frontend='eager'):
+def _open(encoder, *, frontend='eager', decoder='full'):
     # Keep optional model and CUDA imports out of discovery and CPU tests.
     import torch
     from .inference import Phases, Pipeline, mark, mel_for_pcm
@@ -61,7 +62,7 @@ def _open(encoder, *, frontend='eager'):
             faster = load_faster()
         elif frontend == 'graph':
             from .graph_front import GraphFront
-            pipeline = GraphFront(load_openai())
+            pipeline = GraphFront(load_openai(), decoder=decoder)
         else:
             class FromPCM(Pipeline):
                 def _features(self, audio, phases):
@@ -80,7 +81,7 @@ def _open(encoder, *, frontend='eager'):
         # Keep CT2's StorageView alive until the synchronous final stop check.
         source = encode_pcm(faster, audio, phases=phases) if encoder == 'faster-whisper' else audio
         try:
-            row = pipeline.transcribe(source, mode='full', phases=phases)
+            row = pipeline.transcribe(source, mode=decoder, phases=phases)
         except BaseException:
             if encoder == 'faster-whisper':
                 # Without the final scalar read, PyTorch may still be reading
@@ -108,15 +109,17 @@ def _check_pcm(samples, sample_rate):
 class Transcriber:
     """Load once per worker. Calls are serialized because the model uses KV hooks."""
 
-    def __init__(self, *, encoder='openai', frontend='eager'):
+    def __init__(self, *, encoder='openai', frontend='eager', decoder='full'):
         if encoder not in ('openai', 'faster-whisper'):
             raise ValueError('encoder must be openai or faster-whisper')
         if frontend not in ('eager', 'graph') or (frontend == 'graph' and encoder != 'openai'):
             raise ValueError('frontend must be eager, or graph with the OpenAI encoder')
-        self.frontend = frontend
+        if decoder not in ('full', 'graph32') or (decoder == 'graph32' and frontend != 'graph'):
+            raise ValueError('decoder must be full, or graph32 with the graph frontend')
+        self.frontend, self.decoder = frontend, decoder
         self._lock = Lock()
         self._encoder = encoder
-        self._decode = _open(encoder) if frontend == 'eager' else _open(encoder, frontend=frontend)
+        self._decode = _open(encoder) if frontend == 'eager' else _open(encoder, frontend=frontend, decoder=decoder)
 
     @property
     def graph_info(self):

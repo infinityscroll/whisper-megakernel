@@ -43,8 +43,10 @@ def gate(eager, graph, key, pcm):
     if req.hooks or any(m._forward_hooks for row in items(graph.model) for m in row):
         raise RuntimeError('stale hook')
     expected = eager.transcribe(pcm, audit=True)
-    got = graph.transcribe(pcm, audit=True)
-    if expected != got or req.state.position != 4 + got['steps']:
+    got = graph.transcribe(pcm, mode=graph.decoder, audit=True)
+    if got['mode'] != graph.decoder:
+        raise RuntimeError('decoder changed')
+    if (any(got[k] != expected[k] for k in expected if k != 'mode') or req.state.position != 4 + got['steps']):
         raise ValueError('selection, stop or cursor mismatch: ' + key)
     return {k: got[k] for k in ('text', 'selected_ids', 'decisions', 'steps', 'stop_reason')}
 
@@ -54,7 +56,8 @@ def run(doc, opts):
     doc['build'] = diagnose(role='development', preset='ordered')
     model = load_openai()
     eager = FromPCM(model)
-    graph = GraphFront(model)
+    graph = GraphFront(model, decoder=opts.decoder)
+    doc['decoder'] = opts.decoder
     doc['graph'] = graph.diagnostics
     inputs = {c['id']: (path, load_pcm(path)) for c, path in clips('debug')}
     expected = doc['gates'] = {}
@@ -80,7 +83,7 @@ def run(doc, opts):
             for label, engine in arms:
                 torch.cuda.synchronize()
                 t = perf_counter_ns()
-                row = engine.transcribe(pcm)
+                row = engine.transcribe(pcm, mode=opts.decoder if label == 'graph' else 'full')
                 torch.cuda.synchronize()
                 wall = (perf_counter_ns()-t)/1e6
                 if any(row[k] != v for k, v in expected[key].items()):
@@ -89,7 +92,7 @@ def run(doc, opts):
         summary = {name: median(r['pcm_ms'] for r in cases if r['arm'] == name) for name in ('graph','eager')}
         print(key, summary, flush=True)
     phases = Phases()
-    graph.transcribe(next(iter(inputs.values()))[1], phases=phases)
+    graph.transcribe(next(iter(inputs.values()))[1], mode=graph.decoder, phases=phases)
     doc.update(profile=phases.report(), torch_peak_bytes=torch.cuda.max_memory_allocated(),
                device_used_bytes=torch.cuda.mem_get_info()[1]-torch.cuda.mem_get_info()[0])
     if doc['device_used_bytes'] > 30*2**30:
@@ -99,6 +102,7 @@ def run(doc, opts):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('out', type=Path)
+    p.add_argument('--decoder', choices=('full','graph32'), default='full')
     p.add_argument('--pairs', type=int, choices=(1,12), default=12)
     a = p.parse_args()
     if a.out.exists():

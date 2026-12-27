@@ -163,7 +163,8 @@ class Pipeline:
 
     @torch.inference_mode()
     def _run(self, path, mode, *, trace=False, phases=None, manual=False, audit=False):
-        if mode not in ('reference', 'layerwise', 'full'):
+        if mode not in ('reference', 'layerwise', 'full') and not (
+                mode == 'graph32' and hasattr(self, 'graph_step')):
             raise ValueError('unknown decoder; no fallback')
         if trace and (phases or audit):
             raise ValueError('capture and diagnostic instrumentation must be separate')
@@ -194,6 +195,8 @@ class Pipeline:
                     with mark(f'decoder_step:{d}', trace, phases):
                         if mode == 'reference':
                             raw = self.model.decoder(req.token[None], req.features, kv_cache=req.cache)[0,0]
+                        elif mode == 'graph32':
+                            raw = self.graph_step(req, log.positions[-1])
                         else:
                             invoke = step if mode == 'full' else _control
                             raw = invoke(req.token, log.positions[-1], req.state, req.workspace,

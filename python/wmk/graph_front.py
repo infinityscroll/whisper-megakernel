@@ -3,17 +3,24 @@
 Neither graph includes a cached step or greedy selection. Storage is owned by
 one serialized client, not by the caller or a global graph pool.
 """
+from copy import copy
 from time import perf_counter_ns
 
 import torch
 
 from .inference import Pipeline, items, mark, mel_for_pcm
-from .schedules import graph_kinds
+from .contract import SPEC
+from .runtime import _control
+from .schedules import graph_kinds, kernel_count
 
 
 class GraphFront(Pipeline):
     @torch.inference_mode()
-    def __init__(self, model):
+    def __init__(self, model, *, decoder='full'):
+        if decoder not in ('full', 'graph32'):
+            raise ValueError('unsupported decoder schedule')
+        self.decoder = decoder
+        self._steps = {}
         super().__init__(model)
         if model.training or torch.cuda.is_current_stream_capturing():
             raise RuntimeError('initialize the graph client outside capture with eval weights')
@@ -26,6 +33,8 @@ class GraphFront(Pipeline):
         with torch.cuda.stream(side):
             self._encoded = self._capture('encoder', lambda: self.model.encoder(self._static))
             self._prepared = self._capture('prefill', self._prompt)
+            if decoder == 'graph32':
+                self._capture_steps(side)
         side.synchronize()
         if self._prepared.hooks or any(m._forward_hooks for group in items(model) for m in group):
             raise RuntimeError('prefill capture left a hook installed')
@@ -83,11 +92,55 @@ class GraphFront(Pipeline):
         return req
 
     def transcribe(self, path, mode='full', **kwargs):
-        if mode != 'full' or kwargs.get('manual') or kwargs.get('trace'):
-            raise ValueError('graph frontend requires full greedy decoding; no fallback')
+        if mode != self.decoder or kwargs.get('manual') or kwargs.get('trace'):
+            raise ValueError('graph frontend requires the configured greedy decoder; no fallback')
         try:
-            return super().transcribe(path, mode=mode, **kwargs)
+            return self._run(path, mode=mode, **kwargs)
         except BaseException:
             self._ready = False
             torch.cuda.synchronize(self._device)
             raise
+
+    def _pointers(self):
+        req = self._prepared
+        return tuple(x.data_ptr() for x in (*self.weights.params, req.token, req.raw, req.state.self_kv,
+                                            req.state.native_cross, req.workspace.hidden, req.workspace.scratch))
+
+    def _capture_steps(self, stream):
+        # Args contains p by value. Never replay a p=4 graph at another position.
+        # No token, KV or stop decision is evaluated by a capture. Only a
+        # four-row prompt is currently valid, so warm exclusively at p=4.
+        r = self._prepared
+        start = perf_counter_ns()
+        r.token.fill_(492)
+        for _ in range(3):
+            _control(r.token, 4, copy(r.state), r.workspace, r.raw)
+        stream.synchronize()
+        recorded = perf_counter_ns()
+        for p in range(4, 4 + SPEC['max_decisions'] - 1):
+            shadow = copy(r.state)
+            shadow.position = p
+            graph = torch.cuda.CUDAGraph(keep_graph=True)
+            graph.capture_begin()
+            try:
+                _control(r.token, p, shadow, r.workspace, r.raw)
+            finally:
+                graph.capture_end()
+            if kernel_count(graph) != 32:
+                raise RuntimeError('wrong graph partition')
+            graph.instantiate()
+            self._steps[p] = graph
+        stream.synchronize()
+        self._graph_addresses = self._pointers()
+        self.diagnostics.update(decoder_capture_ms=(perf_counter_ns()-recorded)/1e6,
+                                decoder_warm_ms=(recorded-start)/1e6, decoder_graphs=len(self._steps),
+                                decoder_nodes_per_graph=32, decoder_replays=0)
+
+    def graph_step(self, req, position):
+        if (req is not self._prepared or position != req.state.position or req.state.first_layer
+                or position not in self._steps or self._graph_addresses != self._pointers()):
+            raise RuntimeError('wrong replay position or storage')
+        self._steps[position].replay()
+        req.state.position += 1
+        self.diagnostics['decoder_replays'] += 1
+        return req.raw

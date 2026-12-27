@@ -11,8 +11,10 @@ from wmk.endpoint import EndpointSession
 from wmk.transcriber import Transcriber
 
 
-@pytest.mark.parametrize('encoder,frontend', [('openai', 'eager'), ('faster-whisper', 'eager'), ('openai', 'graph')])
-def test_real_client_termination_and_parity(encoder, frontend, monkeypatch):
+@pytest.mark.parametrize('encoder,frontend,decoder', [
+    ('openai', 'eager', 'full'), ('faster-whisper', 'eager', 'full'),
+    ('openai', 'graph', 'full'), ('openai', 'graph', 'graph32')])
+def test_real_client_termination_and_parity(encoder, frontend, decoder, monkeypatch):
     import torch
     from wmk import inference
 
@@ -20,7 +22,7 @@ def test_real_client_termination_and_parity(encoder, frontend, monkeypatch):
     _, path = next(clips('debug'))
     pcm = load_pcm(path)
     from wmk.graph_front import GraphFront
-    engine = Transcriber(encoder=encoder, frontend=frontend)
+    engine = Transcriber(encoder=encoder, frontend=frontend, decoder=decoder)
     step = inference.step
     implementation = GraphFront if frontend == 'graph' else inference.Pipeline
     prepare = implementation.prepare
@@ -35,12 +37,22 @@ def test_real_client_termination_and_parity(encoder, frontend, monkeypatch):
         assert not any(m._forward_hooks for m in projections)
         return prepare(self, *args, **kwargs)
 
-    monkeypatch.setattr(inference, 'step', counted)
+    if decoder == 'graph32':
+        replay = GraphFront.graph_step
+        def count_graph(self, req, p):
+            positions.append(p)
+            return replay(self, req, p)
+        monkeypatch.setattr(GraphFront, 'graph_step', count_graph)
+        def forbid(*args, **kwargs):
+            raise AssertionError('unexpected direct decoder call')
+        monkeypatch.setattr(inference, 'step', forbid)
+    else:
+        monkeypatch.setattr(inference, 'step', counted)
     monkeypatch.setattr(implementation, 'prepare', observed)
 
     def check(result):
         torch.cuda.synchronize()
-        assert result.backend == encoder and result.mode == 'full' and result.frontend == frontend
+        assert result.backend == encoder and result.mode == decoder and result.frontend == frontend
         assert result.prompt == tuple(tokens['prompt']) and result.cap == 224
         assert result.steps == result.decisions - 1
         assert positions == list(range(4, 4 + result.steps))
@@ -92,3 +104,7 @@ def test_real_client_termination_and_parity(encoder, frontend, monkeypatch):
     if frontend == 'graph':
         assert engine.graph_info['requests'] == 9
         assert all(row['nodes']['kernel'] > 0 for row in engine.graph_info['stages'].values())
+    if decoder == 'graph32':
+        assert engine.graph_info['decoder_graphs'] == 223
+        assert engine.graph_info['decoder_replays'] >= 446
+        assert engine.graph_info['decoder_nodes_per_graph'] == 32

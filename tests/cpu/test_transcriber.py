@@ -16,9 +16,11 @@ def test_opt_in_frontend_and_explicit_rejection(monkeypatch):
         api.Transcriber(frontend='graph', encoder='faster-whisper')
     with pytest.raises(ValueError, match='frontend'):
         api.Transcriber(frontend='auto')
+    with pytest.raises(ValueError, match='decoder'):
+        api.Transcriber(decoder='graph32')
     factory.assert_not_called()
     engine = api.Transcriber(frontend='graph')
-    factory.assert_called_once_with('openai', frontend='graph')
+    factory.assert_called_once_with('openai', frontend='graph', decoder='full')
     info = engine.graph_info
     info['stages'].clear()
     assert engine.graph_info['stages'] and engine.frontend == 'graph'
