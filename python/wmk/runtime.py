@@ -65,7 +65,7 @@ class Weights:
         self.shape = shape
         self.plan = self.plan_for(shape)
         attributes = self.plan.attributes()
-        self.values8 = attributes['values8'] and shape == LARGE
+        self.values8 = attributes.get('values8', False) and shape == LARGE
         self.params = pack(state_dict, shape, attributes['striped'])
         if attributes['clock_probe']:
             raise RuntimeError('a phase probe is not a valid inference binary')
