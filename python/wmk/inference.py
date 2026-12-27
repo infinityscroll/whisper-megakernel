@@ -109,12 +109,12 @@ class Pipeline:
                            for k in ('always', 'first_only'))
         self.weights = Weights(self.model.decoder.state_dict())
 
-    def prepare(self, path, *, trace=False, phases=None):
+    def prepare(self, path, *, trace=False, phases=None, prefill_context=None):
         with mark('audio', phases=phases):
             mel = mel_for_file(path)
         with mark('encoder', phases=phases):
             features = self.model.encoder(mel[None])
-        with mark('prefill', trace, phases):
+        with mark('prefill', trace, phases), (prefill_context or nullcontext()):
             cache, hooks = self.model.install_kv_cache_hooks()
             try:
                 raw = self.model.decoder(self.prompt, features, kv_cache=cache)[0, -1]

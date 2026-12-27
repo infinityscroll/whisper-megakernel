@@ -8,7 +8,11 @@ out=$WMK_RUN/trace-$mode.json
 args=()
 case $mode in
     positive|negative) args=(--probe "$mode"); decode=full;;
-    full|layerwise|reference) decode=$mode;;
+    full|layerwise|reference)
+        decode=$mode
+        audit=$WMK_RUN/prefill-audit.json
+        [[ -f $audit ]] || "$PYTHON" -m bench.prefill_audit --out "$audit"
+        args=(--audit "$audit");;
     *) exit 2;;
 esac
 [[ ! -e $stem.json && ! -e $out && ! -e $stem.nsys-rep ]] || { echo 'use a fresh trace path' >&2; exit 1; }

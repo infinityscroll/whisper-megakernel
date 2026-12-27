@@ -1,5 +1,6 @@
 """Real transcription CLI, plus isolated profiler probes for the trace verifier."""
 import argparse
+import json
 from pathlib import Path
 import torch
 from wmk.contract import clips, sha, write_json
@@ -51,6 +52,7 @@ def main():
     ap.add_argument('--audio',type=Path)
     ap.add_argument('--out',type=Path,required=True)
     ap.add_argument('--profile',action='store_true')
+    ap.add_argument('--audit',type=Path)
     ap.add_argument('--probe',choices=['positive','negative'])
     args = ap.parse_args()
     if (args.mode=='layerwise' or args.probe) and not args.profile:
@@ -76,6 +78,7 @@ def main():
     finally:
         if args.profile: torch.cuda.profiler.stop()
     row.update(**identity(),clip_sha256=digest,nsys_version=run('nsys','--version'))
+    if args.audit: row['prefill_audit']=json.loads(args.audit.read_text())
     write_json(args.out,row)
     print(row)
 
