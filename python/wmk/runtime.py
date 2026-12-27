@@ -22,7 +22,12 @@ class Shape(NamedTuple):
 LARGE = Shape(32, 1280, 20, 448, 1500, 51866)
 
 
-def pack(state, s):
+def striped_row(x):
+    """Store four sequential half2 loads of each warp lane adjacently, losslessly."""
+    return x.view(-1,4,32,2).transpose(1,2).contiguous().view_as(x)
+
+
+def pack(state, s, striped=False):
     """Pack once, outside the request. Cross K/V matrices are prefill-only."""
     w = s.width
     mats = ('attn.query', 'attn.key', 'attn.value', 'attn.out', 'cross_attn.query',
@@ -39,6 +44,8 @@ def pack(state, s):
                 if (name,tag) == ('attn.key','.bias'):
                     continue
                 x = state[prefix + name + tag].detach().flatten()
+                if striped and w==1280 and tag=='.weight':
+                    x = striped_row(x.half())
                 weights[i, cursor:cursor+x.numel()].copy_(x)
                 cursor += x.numel()
         if cursor != weights.size(1):
@@ -46,7 +53,7 @@ def pack(state, s):
     affine.extend([state['ln.weight'], state['ln.bias']])
     embed = state['token_embedding.weight'].detach()
     return (embed, state['positional_embedding'].detach(), torch.stack(affine).detach(),
-            weights, embed.half())
+            weights, striped_row(embed.half()) if striped and w==1280 else embed.half())
 
 
 class Weights:
@@ -57,7 +64,10 @@ class Weights:
     def __init__(self, state_dict, shape=LARGE):
         self.shape = shape
         self.plan = self.plan_for(shape)
-        self.params = pack(state_dict, shape)
+        attributes = self.plan.attributes()
+        self.params = pack(state_dict, shape, attributes['striped'])
+        if attributes['clock_probe']:
+            raise RuntimeError('a phase probe is not a valid inference binary')
 
 
 @dataclass

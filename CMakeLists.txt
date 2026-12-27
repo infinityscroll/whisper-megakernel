@@ -21,3 +21,18 @@ if(NOT WMK_THREADS MATCHES "^(128|256)$" OR NOT WMK_TILE MATCHES "^(16|32)$" OR 
   message(FATAL_ERROR "unsupported trial configuration")
 endif()
 target_compile_definitions(_wmk PRIVATE WMK_THREADS=${WMK_THREADS} WMK_TILE=${WMK_TILE} WMK_BITS=${WMK_BITS})
+# Each flag is a build-time ablation. No runtime dispatch or occupancy assumptions.
+option(WMK_LOCAL_NORM "Replicate norm per CTA" OFF)
+option(WMK_STRIPES "Group four half2 iterations per lane on disk-free resident weights" OFF)
+option(WMK_CLOCKS "Diagnostic phase stamps (never use for proof or timing)" OFF)
+set(WMK_UNROLL 4 CACHE STRING "Lookahead on dense matvecs")
+set(WMK_V_UNROLL 1 CACHE STRING "Lookahead on cross V")
+if(NOT WMK_UNROLL MATCHES "^(4|20)$" OR NOT WMK_V_UNROLL MATCHES "^(1|16)$")
+  message(FATAL_ERROR "unknown unroll configuration")
+endif()
+if(WMK_STRIPES AND NOT WMK_BITS STREQUAL "32")
+  message(FATAL_ERROR "striped half2 is incompatible with the reassociated wide trial")
+endif()
+target_compile_definitions(_wmk PRIVATE WMK_LOCAL_NORM=$<BOOL:${WMK_LOCAL_NORM}>
+    WMK_STRIPES=$<BOOL:${WMK_STRIPES}> WMK_CLOCKS=$<BOOL:${WMK_CLOCKS}>
+    WMK_UNROLL=${WMK_UNROLL} WMK_V_UNROLL=${WMK_V_UNROLL})

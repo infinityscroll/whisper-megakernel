@@ -7,6 +7,13 @@
 namespace wmk {
 namespace cg = cooperative_groups;
 constexpr int kWarps = kThreads / 32;
+// Observer in an explicitly separate build. One thread in the same CTA timestamps
+// completion boundaries. No timestamps and no writes in evidence builds.
+#if WMK_CLOCKS
+#define WMK_STAMP(slot) do { if (!blockIdx.x && !threadIdx.x) cycles[slot] = clock64(); } while (false)
+#else
+#define WMK_STAMP(slot) ((void)0)
+#endif
 
 __device__ __forceinline__ float f(half x) { return __half2float(x); }
 __device__ __forceinline__ half h(float x) { return __float2half_rn(x); }
@@ -39,7 +46,9 @@ __device__ __forceinline__ float block_reduce(float x, float *buf) {
 
 template<int W>
 __device__ void norm(const half *x, const float *affine, half *out, float *buf) {
-    if (blockIdx.x != 0) return; // local helper only; caller still reaches grid.sync()
+#if !WMK_LOCAL_NORM
+    if (blockIdx.x != 0) return; // helper only; all CTAs still reach grid.sync()
+#endif
     float s = 0.f;
     for (int i = threadIdx.x; i < W; i += kThreads) s += f(x[i]);
     float mu = block_reduce(s, buf) / W;
@@ -51,6 +60,14 @@ __device__ void norm(const half *x, const float *affine, half *out, float *buf) 
     float inv = rsqrtf(block_reduce(v, buf) / W + 1.e-5f);
     for (int i = threadIdx.x; i < W; i += kThreads)
         out[i] = h(fmaf((f(x[i]) - mu) * inv, affine[i], affine[i + W]));
+}
+
+__device__ __forceinline__ void publish_norm(cg::grid_group grid) {
+#if WMK_LOCAL_NORM
+    __syncthreads();  // next projection reads this CTA's private, identical vector
+#else
+    grid.sync();
+#endif
 }
 
 // One warp per row, not one block per row. Every supported leading dimension
@@ -85,7 +102,30 @@ __device__ __forceinline__ float dot(const half *m, const half *x) {
     }
 #endif
     float a = 0.f, b = 0.f;
-    #pragma unroll 4
+#if WMK_STRIPES
+    if constexpr (N % 256 == 0) {
+        // Source row is reshaped [N/256,4,32,2] -> [N/256,32,4,2].
+        // The four pairs stay on exactly the same lane and in the same order.
+        const int lane = threadIdx.x & 31;
+#if WMK_UNROLL == 20
+        #pragma unroll 5
+#else
+        #pragma unroll 1
+#endif
+        for (int chunk = 0; chunk < N/256; ++chunk) {
+            uint4 r = reinterpret_cast<const uint4*>(m)[chunk * 32 + lane];
+            const unsigned pairs[4] = {r.x,r.y,r.z,r.w};
+            #pragma unroll
+            for (int j = 0; j < 4; ++j) {
+                auto v = __half22float2(reinterpret_cast<const half2*>(x)[chunk*128 + j*32 + lane]);
+                a = fmaf(f(__ushort_as_half(pairs[j] & 65535)), v.x, a);
+                b = fmaf(f(__ushort_as_half(pairs[j] >> 16)), v.y, b);
+            }
+        }
+        return warp_reduce(a + b);
+    }
+#endif
+    #pragma unroll WMK_UNROLL
     for (int j = threadIdx.x % 32; j < N / 2; j += 32) {
         auto w = __half22float2(reinterpret_cast<const half2*>(m)[j]);
         auto v = __half22float2(reinterpret_cast<const half2*>(x)[j]);
@@ -114,9 +154,11 @@ __device__ void project(const half *m, const half *bias, const half *u, half *q,
     }
 }
 
-template<int W, int D>
+template<int W, int D, bool Cross>
 __device__ void attention(cg::grid_group grid, const half *q, const half *k, const half *v,
-                          int length, half *scores, half *context, float *buf) {
+                          int rows, half *scores, half *context, float *buf,
+                          int64_t *cycles, int phase) {
+    const int length = Cross && WMK_V_UNROLL>1 && W == 1280 ? 1500 : rows;
     constexpr int heads = W / D;
     constexpr float scale = D == 64 ? 0.3535533905932737622f : 0.5f;
     static_assert(D == 64 || D == 16);
@@ -135,6 +177,7 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
         if (owner()) scores[r] = h(sum);
     }
     grid.sync();
+    WMK_STAMP(phase);
     for (int head = blockIdx.x; head < heads; head += gridDim.x) {
         half *s = scores + head * length;
         float m = -CUDART_INF_F;
@@ -146,6 +189,7 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
         for (int t = threadIdx.x; t < length; t += kThreads) s[t] = h(expf(f(s[t]) - m) * inv);
     }
     grid.sync();
+    WMK_STAMP(phase+1);
     // A CTA owns a contiguous, compile-time tile. Independent lane groups
     // walk disjoint key positions, and sum rounded probabilities in fixed order.
     constexpr int cols = WMK_TILE, groups = kThreads / cols;
@@ -154,7 +198,13 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
         const int col = tile * cols + lane;
         const half *s = scores + (col / D) * length;
         float a = 0.f;
-        for (int t = group; t < length; t += groups) a = fmaf(f(s[t]), f(v[t * W + col]), a);
+        if constexpr (Cross && WMK_V_UNROLL>1 && W == 1280) {
+            // Unroll only the loads. One dependency chain per column/group is intentional.
+            #pragma unroll WMK_V_UNROLL
+            for (int t = group; t < length; t += groups) a = fmaf(f(s[t]), f(v[t * W + col]), a);
+        } else {
+            for (int t = group; t < length; t += groups) a = fmaf(f(s[t]), f(v[t * W + col]), a);
+        }
         buf[threadIdx.x] = a;
         __syncthreads();
         if (group == 0) {
@@ -184,7 +234,19 @@ template<int W, int D>
 __global__ void wmk_decoder_range(Args a, int first, int count) {
     const auto grid = cg::this_grid();
     __shared__ float buf[kThreads];
-    half *x = a.hidden, *u = a.scratch, *q = u + W, *ctx = q + W;
+#if WMK_LOCAL_NORM
+    __shared__ __align__(16) half local_u[W];
+    half *u = local_u;
+#else
+    half *u = a.scratch;
+#endif
+#if WMK_CLOCKS
+    auto *cycles = a.cycles;
+#else
+    int64_t *cycles = nullptr;
+#endif
+    WMK_STAMP(0);
+    half *x = a.hidden, *q = a.scratch + W, *ctx = q + W;
     // The MLP and attention are never live together.
     half *tmp = ctx + W;
     constexpr int M = W * W;
@@ -197,27 +259,38 @@ __global__ void wmk_decoder_range(Args a, int first, int count) {
         }
         grid.sync();
     }
+    WMK_STAMP(1);
     for (int l = first; l < first + count; ++l) {
+        const int phase = 2 + 15*l;
         const half *w = a.weights + l * (14*M + 10*W), *b = w + 14*M;
         const float *ln = a.affine + l * (6*W);
         half *k = a.self + l * 2 * a.s.capacity * W, *v = k + a.s.capacity * W;
         const half *ck = a.cross + l * 2 * a.s.audio * W, *cv = ck + a.s.audio * W;
         norm<W>(x, ln, u, buf);
-        grid.sync();
+        publish_norm(grid);
+        WMK_STAMP(phase+0);
         project<W, true>(w, b, u, q, k + a.p * W, v + a.p * W);
         grid.sync();
-        attention<W,D>(grid, q, k, v, a.p+1, tmp, ctx, buf);
+        WMK_STAMP(phase+1);
+        attention<W,D,false>(grid, q, k, v, a.p+1, tmp, ctx, buf, cycles, phase+2);
+        WMK_STAMP(phase+4);
         residual<W,W>(w + 3*M, b + 2*W, ctx, x);
         grid.sync();
+        WMK_STAMP(phase+5);
         norm<W>(x, ln + 2*W, u, buf);
-        grid.sync();
+        publish_norm(grid);
+        WMK_STAMP(phase+6);
         project<W, false>(w + 4*M, b + 3*W, u, q);
         grid.sync();
-        attention<W,D>(grid, q, ck, cv, a.s.audio, tmp, ctx, buf);
+        WMK_STAMP(phase+7);
+        attention<W,D,true>(grid, q, ck, cv, a.s.audio, tmp, ctx, buf, cycles, phase+8);
+        WMK_STAMP(phase+10);
         residual<W,W>(w + 5*M, b + 4*W, ctx, x);
         grid.sync();
+        WMK_STAMP(phase+11);
         norm<W>(x, ln + 4*W, u, buf);
-        grid.sync();
+        publish_norm(grid);
+        WMK_STAMP(phase+12);
         for (int r = warp_id(); r < 4*W; r += warps()) {
             float sum = dot<W>(w + 6*M + r * W, u);
             if (owner()) {
@@ -226,17 +299,21 @@ __global__ void wmk_decoder_range(Args a, int first, int count) {
             }
         }
         grid.sync();
+        WMK_STAMP(phase+13);
         residual<W,4*W>(w + 10*M, b + 9*W, tmp, x, a.capture ? a.capture + l*W : nullptr);
         // Stream order at a range boundary already publishes the hidden vector.
         if (l+1 < first+count || l+1 == a.s.layers) grid.sync();
+        WMK_STAMP(phase+14);
     }
     if (first + count == a.s.layers) {
         norm<W>(x, a.affine + a.s.layers * 6*W, u, buf);
-        grid.sync();
+        publish_norm(grid);
+        WMK_STAMP(2+15*a.s.layers);
         for (int r = warp_id(); r < a.s.vocab; r += warps()) {
             float y = dot<W>(a.tied + r * W, u);
             if (owner()) a.logits[r] = f(h(y));
         }
+        WMK_STAMP(3+15*a.s.layers);
     }
 }
 

@@ -21,6 +21,9 @@ struct Args {
     const int64_t *token;
     float *logits;
     int p;
+#if WMK_CLOCKS
+    int64_t *cycles;
+#endif
 };
 struct Limits {
     int device, blocks, active;

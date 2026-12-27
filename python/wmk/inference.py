@@ -9,13 +9,14 @@ from whisper.decoding import DecodingTask
 from whisper.model import disable_sdpa
 
 from .contract import Decisions, ROOT, SPEC, check_audio, read_json, token_spec
+from .audio import load_pcm
 from .options import DECODE
 from .runtime import LARGE, State, Workspace, Weights, step, _control
 
 
-def mel_for_file(path):
+def mel_for_file(path, loader=load_pcm):
     # Transcribe slices away the appended STFT region before padding in MEL space.
-    audio = whisper.load_audio(str(path), sr=16000)
+    audio = loader(str(path))
     check_audio(len(audio))
     mel = whisper.log_mel_spectrogram(audio, n_mels=128, padding=480000)
     content_frames = mel.shape[-1] - 3000
@@ -95,8 +96,9 @@ class Prepared:
 
 
 class Pipeline:
-    def __init__(self, model):
+    def __init__(self, model, *, loader=load_pcm):
         self.model = model
+        self.loader = loader
         self.task = DecodingTask(model, whisper.DecodingOptions(**DECODE))
         self.tokenizer = self.task.tokenizer
         self.ids = token_spec(self.tokenizer)
@@ -111,7 +113,7 @@ class Pipeline:
 
     def prepare(self, path, *, trace=False, phases=None, prefill_context=None):
         with mark('audio', phases=phases):
-            mel = mel_for_file(path)
+            mel = mel_for_file(path, self.loader)
         with mark('encoder', phases=phases):
             features = self.model.encoder(mel[None])
         with mark('prefill', trace, phases), (prefill_context or nullcontext()):

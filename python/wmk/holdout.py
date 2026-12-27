@@ -43,7 +43,8 @@ def prepare(archives=None, freeze=False, include_debug=False):
     extra = [r for r in original['clips'] if r['split'] in ('calibration', 'debug')] if include_debug else []
     if not freeze:
         validate(rows, excluded)
-        if all(_cached(DATA, r) for r in rows + extra):
+        edge_rows = [r for r in original['clips'] if r['split']=='edge'] if include_debug else []
+        if all(_cached(DATA, r) for r in rows + extra + edge_rows):
             return rows
     with _verified_archive('dev-clean', archives) as stream:
         chosen = select(stream, excluded) if freeze else [(r['id'], r['split']) for r in rows]

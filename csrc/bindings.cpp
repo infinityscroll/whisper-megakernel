@@ -13,7 +13,7 @@ using namespace pybind11::literals;
 struct Inputs {
     const py::object &torch;
     int device;
-    std::array<std::pair<uintptr_t, uintptr_t>, 12> spans{};
+    std::array<std::pair<uintptr_t, uintptr_t>, 13> spans{};
     int used = 0;
 
     template<class T>
@@ -75,6 +75,8 @@ public:
             "registers_per_block"_a=g.regsPerBlock, "shared_bytes_per_sm"_a=g.sharedMemPerMultiprocessor,
             "shared_bytes_per_block"_a=g.sharedMemPerBlock, "shared_optin_bytes"_a=g.sharedMemPerBlockOptin,
             "cooperative"_a=bool(g.cooperativeLaunch), "threads"_a=kThreads, "value_tile"_a=WMK_TILE, "load_bits"_a=WMK_BITS, "grid"_a=p.blocks,
+            "local_norm"_a=bool(WMK_LOCAL_NORM), "striped"_a=bool(WMK_STRIPES),
+            "unroll"_a=WMK_UNROLL, "v_unroll"_a=WMK_V_UNROLL, "clock_probe"_a=bool(WMK_CLOCKS),
             "active_per_sm"_a=p.active, "dynamic_shared_bytes"_a=kDynamic,
             "kernel_max_threads"_a=k.maxThreadsPerBlock, "registers_per_thread"_a=k.numRegs,
             "kernel_shared_bytes"_a=k.sharedSizeBytes, "kernel_local_bytes"_a=k.localSizeBytes,
@@ -85,7 +87,7 @@ public:
               py::handle scratch, py::handle token, py::handle logits, py::handle capture,
               int pos, int first, int count, bool layerwise, bool trace) const {
         if (pos < 4 || pos >= s.capacity || first < 0 || count <= 0 || count > s.layers ||
-            first > s.layers - count || params.size() != 5 ||
+            first > s.layers - count || params.size() != 5+WMK_CLOCKS ||
             (layerwise && (first != 0 || count != s.layers))) throw py::value_error("invalid range or position");
         cudaStream_t stream = current();
         Inputs in{torch,p.device};
@@ -95,8 +97,12 @@ public:
         a.embedding = in.tensor<float>(params[0], "embedding", "float32", {n,w});
         a.position = in.tensor<float>(params[1], "position", "float32", {s.capacity,w});
         a.affine = in.tensor<float>(params[2], "affine", "float32", {6*l+2,w});
-        a.weights = in.tensor<half>(params[3], "weights", "float16", {l,14*w*w+10*w}, 4);
-        a.tied = in.tensor<half>(params[4], "tied", "float16", {n,w}, 4);
+        const size_t alignment = WMK_STRIPES && w == 1280 ? 16 : 4;
+        a.weights = in.tensor<half>(params[3], "weights", "float16", {l,14*w*w+10*w}, alignment);
+        a.tied = in.tensor<half>(params[4], "tied", "float16", {n,w}, alignment);
+#if WMK_CLOCKS
+        a.cycles = in.tensor<int64_t>(params[5], "cycles", "int64", {l*15+4});
+#endif
         a.self = in.tensor<half>(self, "self KV", "float16", {l,2,s.capacity,w});
         a.cross = in.tensor<half>(cross, "cross KV", "float16", {l,2,s.audio,w});
         a.hidden = in.tensor<half>(hidden, "hidden", "float16", {w}, 4);
