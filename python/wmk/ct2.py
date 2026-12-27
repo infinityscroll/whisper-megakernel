@@ -3,7 +3,7 @@
 import torch
 from faster_whisper.audio import pad_or_trim
 
-from .inference import Pipeline
+from .inference import Pipeline, mark
 
 
 class FromFeatures(Pipeline):
@@ -20,8 +20,12 @@ class FromFeatures(Pipeline):
         return features
 
 
-def encode_pcm(model, audio):
+def encode_pcm(model, audio, *, phases=None):
     # Mirror the non-batched, first-window slicing in faster-whisper 1.2.1.
-    features = model.feature_extractor(audio)
-    length = min(model.feature_extractor.nb_max_frames, features.shape[-1] - 1)
-    return model.encode(pad_or_trim(features[:, :length]))
+    with mark('audio', phases=phases):
+        features = model.feature_extractor(audio)
+        length = min(model.feature_extractor.nb_max_frames, features.shape[-1] - 1)
+        window = pad_or_trim(features[:, :length])
+    # Diagnostic API span, not an event on CTranslate2's internal stream.
+    with mark('encoder', phases=phases):
+        return model.encode(window)

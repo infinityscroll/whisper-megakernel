@@ -7,7 +7,7 @@ rev=$(git rev-parse HEAD)
 mkdir -p .artifacts
 out=$(mktemp -d "$PWD/.artifacts/bundle.XXXXXXXX")
 file="whisper-megakernel-${rev:0:12}.tar.gz"
-git archive --prefix=whisper-megakernel/ --format=tar.gz --add-virtual-file="whisper-megakernel/.revision:$rev" -o "$out/$file" HEAD -- .github .gitignore CMakeLists.txt LICENSE README.md THIRD_PARTY.md VALIDATION.md bench csrc docs manifests pyproject.toml python results scripts tests
+git archive --prefix=whisper-megakernel/ --format=tar.gz --add-virtual-file="whisper-megakernel/.revision:$rev" -o "$out/$file" HEAD -- .github .gitignore CMakeLists.txt LICENSE README.md THIRD_PARTY.md VALIDATION.md bench examples csrc docs manifests pyproject.toml python results scripts tests
 cd "$out"
 [[ $(tar -xOf "$file" whisper-megakernel/.revision) = "$rev" ]]
 shasum -a 256 "$file" > "$file.sha256"

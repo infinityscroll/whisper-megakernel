@@ -8,7 +8,7 @@ git diff --quiet && git diff --cached --quiet || { echo 'commit changes first' >
 rev=$(git rev-parse HEAD)
 mkdir -p .artifacts
 pkg=$(mktemp -d "$PWD/.artifacts/source.XXXXXXXX")/source.tar.gz
-git archive --format=tar.gz -o "$pkg" HEAD -- .github .gitignore CMakeLists.txt bench csrc manifests pyproject.toml python scripts tests
+git archive --format=tar.gz -o "$pkg" HEAD -- .github .gitignore CMakeLists.txt bench examples csrc results/optimized/demo.json manifests pyproject.toml python scripts tests
 hash=$(shasum -a 256 "$pkg" | cut -d ' ' -f1)
 echo "$rev  $hash  $pkg"
 [[ $vm != --local ]] || exit 0
