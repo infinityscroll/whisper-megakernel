@@ -1,0 +1,51 @@
+# From experiment IDs to public source
+
+**Measured optimized source:** `f706316` in the timing records → `1fb992c` in the public history.
+
+Only funding and session-budget notes in four Markdown files were removed from the research history. None of the source, protocol, corpus records, timings, transcripts or measurements changed.
+
+Changing a file in an earlier commit also changes the IDs of its descendants. Run records and generated reports keep their original IDs. This crosswalk covers the research history through the evidence freeze, not subsequent public packaging or integration commits. Use `git show <public-id>` for the historical implementation. Do not label a newly compiled extension with an old run ID.
+
+| Recorded revision | Public Git revision |
+|---|---|
+| `aa3c47537f1783ba7d341fb3b1797e310a389a23` | `aa3c47537f1783ba7d341fb3b1797e310a389a23` |
+| `420b8b69fbc850b5bb5a0c89b2dc5b7f3e1d4fcf` | `420b8b69fbc850b5bb5a0c89b2dc5b7f3e1d4fcf` |
+| `1464746844b98a606aed5bccb1ae77f0b6b87648` | `1464746844b98a606aed5bccb1ae77f0b6b87648` |
+| `4ac4cca8c54d9bd83f4763529ec2fcdb17e62801` | `4ac4cca8c54d9bd83f4763529ec2fcdb17e62801` |
+| `e4a1cf61e00f59925254371779c7d9e4a16493d0` | `e4a1cf61e00f59925254371779c7d9e4a16493d0` |
+| `6940723ec9b6703fc78114426b45f11427847e9b` | `6940723ec9b6703fc78114426b45f11427847e9b` |
+| `d90834f13417c8d4a2bac62cd6a97ce827bd649c` | `d90834f13417c8d4a2bac62cd6a97ce827bd649c` |
+| `ea14b938f54e7ed6a44288e927c2662d8f14b96a` | `ea14b938f54e7ed6a44288e927c2662d8f14b96a` |
+| `06c804b82155bd469fdf9c390799201da8b9860f` | `06c804b82155bd469fdf9c390799201da8b9860f` |
+| `c8c50b0c8d33d227a2be78e472a2a16a2bb86fdd` | `c8c50b0c8d33d227a2be78e472a2a16a2bb86fdd` |
+| `0dd6acccbf3a35c7d056e9eb0eec25eeda40c4b0` | `0dd6acccbf3a35c7d056e9eb0eec25eeda40c4b0` |
+| `64afe68f65cc4363110553333db11228ddca2e79` | `64afe68f65cc4363110553333db11228ddca2e79` |
+| `3c422965661eab34a3f08ad4ac3d7fa7a5456e87` | `3c422965661eab34a3f08ad4ac3d7fa7a5456e87` |
+| `6d0d1f26fcb6b3d270662ba81a45039b89d41948` | `6d0d1f26fcb6b3d270662ba81a45039b89d41948` |
+| `99626150392c5768f9c0fc965feaf8a4c62f3398` | `99626150392c5768f9c0fc965feaf8a4c62f3398` |
+| `72e7ec8eebdc2f7e8aca4af0011c5ecae9aa8825` | `72e7ec8eebdc2f7e8aca4af0011c5ecae9aa8825` |
+| `49bc7920340fda9f427315d78aa7776255e643ef` | `49bc7920340fda9f427315d78aa7776255e643ef` |
+| `86e63ae951060436097edc8a6393a5da58260fb5` | `86e63ae951060436097edc8a6393a5da58260fb5` |
+| `5c7b3aad053e9dca6fd3a8daede09ab6d9ac242b` | `489479bc968edfa9511688ca9771470b7acdacf9` |
+| `9476d68be2d450a1d37ffbfc30de73d17bb6f0f8` | `01b0d7085564ec76567a0d2831847e6208f0055b` |
+| `77484e517d7376458ec0a2c077177ff6d5579634` | `535fcd921b08ad8907e774ae2d574f72e4aab62a` |
+| `df0587f90c3c2d3e8f93202549ceb4b3de4d760f` | `20290062e19c04a3d3d04887ef0608ab626cafd7` |
+| `455a6a61797161f401501047090b14804b1f3562` | `7f5b0e62b5cf22b8bfd3744feb3ffcf7be24aef0` |
+| `2b6fab812daab32bff5011548ce1933d9332c4bc` | `74866dd81b7627fe2cfcebe68c63abe22f7059bf` |
+| `ce9aef1e3a50a0562fd7c609af99c65a32c562e9` | `08dc3308880eb38742f5500b4352309e1292ed2f` |
+| `0a1c98e5297fda8214d64b995b19d2cb83912f5c` | `1ed1b622d6a882180584a7b57d0c29b6869faeaa` |
+| `e4dc489dd2085538eaf4d3544ad493e65c6f4743` | `66e27aecae0224a07aa266cd1da26dd09a433447` |
+| `4e987ad273fff42d2404f64ac96cf8e16b80147c` | `9752ff9e040784eb8b302ef1496f2e39745d2288` |
+| `aee8c688db93c8c3babf0327a72013e03a7267ba` | `d864b451b303f8c479f320792fbcc25ecc23d2e7` |
+| `479f93969c9360efff1f8836fb009bb93c6b2778` | `91f9dab9320639a14a4976bc03aacd623a58c070` |
+| `720529d60ca9d8753e016b51c5773949cab4f2b9` | `4e05fa96deaeac367498b32824c856bd036ec217` |
+| `2264504bae1c6ec857f52fc484a8b221c0cfa6b5` | `ec1703cc55eada91a4d69e80ae54e25dbfde17bd` |
+| `8cc7c6b6db9c0b03e02620e8d6342b97f014f253` | `182d986dd8e6ee81bbc09209525fbeee17d9b1cf` |
+| `be846dc34896ca0d1112e8ed893b6a62735fd6d6` | `9a919ea5ea722bcc2cf5afc39f044edd0e4c7002` |
+| `cae9694ad0dcd1dd84f8d7e8d64c35279814060d` | `9cf54121fbd7de91b0048b65dd7967b410b442a9` |
+| `5ad5367209d6868c2c8353a78780fe9267f5da11` | `b6af76944c1281c9aee0d0ef660851adbffa6656` |
+| `f706316601942f55272ca30ac0ec93e519f5085d` | `1fb992cd73d52509989b7600da2a8252dae6521f` |
+| `193e77e08ed24faedede11129a6baecb5093ba23` | `a27b9b012cffdad1743449e63ba98fb7f67345be` |
+| `ef6a329e8aa8a7c97c18f743f5ed824dddf5c1e1` | `f7d12b203f6f4df15529c190b5ad2a9176d0b8a5` |
+| `a3df96d415e991502c513257f17f31b52707080c` | `c711e1fa025210d20731fb4302da1980faef6e5e` |
+| `3fee6c035e1bde54b4dd022ffa78bd3e6ba96645` | `8c3bc077582a665f7bab7de28b0a63db0477c65e` |

@@ -10,7 +10,7 @@ The [six-mode study](docs/pro-pilot.md) put all engines in one Python process. F
 
 - [Primary pilot and all six paths](docs/pro-pilot.md) · [CT2 hybrid and process controls](docs/ct2.md) · [Technical report](docs/technical.md)
 - [Measured assembly and stalls](docs/assembly.md) · [Schedule trials](docs/schedule-trials.md) · [What transfers from other models](docs/transfer.md)
-- [Validation ledger](VALIDATION.md) · [5090 report](docs/report.md) · [Reproduction](docs/reproduction.md) · [Raw evidence map](results/README.md)
+- [Validation ledger](VALIDATION.md) · [5090 report](docs/report.md) · [Reproduction](docs/reproduction.md) · [Source revisions](docs/source-map.md) · [Raw evidence map](results/README.md)
 
 The first experiment [lost to faster-whisper](docs/first-study.md). A faster weight mapping also [failed a chain gate](docs/tuning.md). The selected schedule uses an order-preserving permutation instead; no numerical threshold was widened. This is a fixed batch-one research result, not a claim of general superiority or first publication.
 

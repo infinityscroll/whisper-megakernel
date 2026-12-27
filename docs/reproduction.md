@@ -64,7 +64,7 @@ Before stopping any rental, copy **all** required `.runs` evidence, build logs, 
 
 ## Second PRO 6000 study
 
-This is an independent development experiment, **not** the desktop release command. Source `f706316` produced the measured binary; use the current checkout for the report generators. On an authorized single PRO 6000 from a clean checkout with the same prerequisites above:
+This is an independent development experiment, **not** the desktop release command. Run ID `f706316` produced the measured binary. The matching public checkout is `1fb992cd73d52509989b7600da2a8252dae6521f` ([revision map](source-map.md)); use the current checkout for the report generators. On an authorized single PRO 6000 from a clean checkout with the same prerequisites above:
 
 ```bash
 export WMK_RUN="$PWD/.runs/pro-study"   # must not already exist
