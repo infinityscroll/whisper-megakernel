@@ -9,6 +9,6 @@ for name in base tile16 block128 w128 w256; do
       w128) cfg=(WMK_BITS=128);;
       w256) cfg=(WMK_BITS=256);;
     esac
-    WMK_TRIAL=$name env -u WMK_BITS -u WMK_THREADS -u WMK_TILE "${cfg[@]}" scripts/build.sh
+    WMK_TRIAL=$name WMK_PRESET=portable env -u WMK_BITS -u WMK_THREADS -u WMK_TILE "${cfg[@]}" scripts/build.sh
     echo "built $name"
 done

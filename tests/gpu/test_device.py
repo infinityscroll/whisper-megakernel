@@ -112,3 +112,41 @@ def test_independent_streams():
         step(*args)
         assert torch.equal(predicted,args[-1])
     assert not torch.equal(tasks[0][1],tasks[1][1])
+
+
+@torch.inference_mode()
+def test_production_extreme_ranges():
+    """Run the real 1,280-wide specialized paths under sanitizer without a model.
+
+    Coalesced down, packed temporal values and all vocabulary rows, including
+    their tails, must hit the last row at p=447 without touching prior rows.
+    The constant input makes the all-zero expected projection independent of
+    layout; nontrivial arithmetic is checked by the real, separate replay gates.
+    """
+    from wmk.runtime import LARGE
+    plan=Weights.plan_for(LARGE)
+    at=plan.attributes()
+    assert at['grid']==at['sm_count']*at['grid_factor']<=at['sm_count']*at['active_per_sm']
+    def zero(*shape, dtype=torch.half):
+        return torch.zeros(shape,device='cuda',dtype=dtype)
+    l,w,_,c,n,v=LARGE
+    params=(zero(v,w,dtype=torch.float), zero(c,w,dtype=torch.float),
+            zero(6*l+2,w,dtype=torch.float), zero(l,14*w*w+10*w),zero(v,w))
+    guards=[]
+    own=guarded((l,2,c,w),torch.half,guards).fill_(1.)
+    cross=guarded((l,2,n,w),torch.half,guards).fill_(0.)
+    work=Workspace.allocate(LARGE)
+    out=guarded((v,),torch.float,guards).fill_(torch.nan)
+    token=torch.tensor([v-1],device='cuda',dtype=torch.long)
+    for layer in (0,l-1):
+        plan.step(params,own,cross,work.hidden,work.scratch,token,out,None,c-1,layer,1,False,False)
+        if layer==0: assert out.isnan().all()
+    assert not out.count_nonzero() and not work.hidden.count_nonzero()
+    assert not cross.count_nonzero() and torch.all(own[:,:,:-1,:]==1)
+    assert not own[[0,-1],:,-1].count_nonzero() and torch.all(own[1:-1,:,-1]==1)
+    assert all((g==-13).all() for g in guards)
+    if at['striped']:
+        unaligned=zero(v*w+2)[2:].view(v,w)
+        with pytest.raises(ValueError):
+            plan.step((*params[:-1],unaligned),own,cross,work.hidden,work.scratch,token,out,
+                      None,c-1,0,1,False,False)

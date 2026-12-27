@@ -177,8 +177,9 @@ __device__ __forceinline__ float dot(const half *m, const half *x) {
             }
         }
         return warp_reduce(a + b);
-    }
+    } else
 #endif
+    {
 #if WMK_UNROLL == 20
     #pragma unroll 20
 #else
@@ -191,6 +192,7 @@ __device__ __forceinline__ float dot(const half *m, const half *x) {
         b = fmaf(w.y, v.y, b);
     }
     return warp_reduce(a + b);
+    }
 }
 
 __device__ __forceinline__ int warp_id() { return blockIdx.x * kWarps + threadIdx.x / 32; }

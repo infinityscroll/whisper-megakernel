@@ -4,6 +4,11 @@ source "$(dirname "$0")/env.sh"
 "$PYTHON" -c 'from wmk.environment import require_device; require_device()'
 mkdir -p .build
 build=$(mktemp -d "$ROOT/.build/release.XXXXXXXX")
+case ${WMK_PRESET:-ordered} in
+    ordered) algorithm=ON; factor=3 ;;
+    portable) algorithm=OFF; factor=1 ;;
+    *) echo 'WMK_PRESET must be ordered or portable' >&2; exit 2 ;;
+esac
 if [[ ${WMK_BITS:-32} = 256 ]]; then
     nvcc -arch=sm_120 -cubin -DWMK_PROBE=1 csrc/isa_probe.cu -o "$build/v8.cubin"
     cuobjdump --dump-sass "$build/v8.cubin" > "$build/v8.sass"
@@ -16,12 +21,12 @@ for feature in WMK_NO_ALLOC WMK_HINT; do
         cuobjdump --dump-sass "$build/feature$i.cubin" > "$build/feature$i.sass"
     fi
 done
-cmake -DWMK_NORM_EARLY="${WMK_NORM_EARLY:-OFF}" -DWMK_LOCAL_SELF="${WMK_LOCAL_SELF:-OFF}" \
-    -DWMK_PAIR_DOWN="${WMK_PAIR_DOWN:-OFF}" -DWMK_VECTOR_X="${WMK_VECTOR_X:-OFF}" -DWMK_SPLIT_V="${WMK_SPLIT_V:-OFF}" \
-    -DWMK_FUSED_PROBS="${WMK_FUSED_PROBS:-OFF}" -DWMK_DOWN_LOOKAHEAD="${WMK_DOWN_LOOKAHEAD:-OFF}" \
-    -DWMK_KEYS4="${WMK_KEYS4:-OFF}" -DWMK_GRID_FACTOR="${WMK_GRID_FACTOR:-1}" -DWMK_VALUES8="${WMK_VALUES8:-OFF}" \
-    -DWMK_KEY_TILE="${WMK_KEY_TILE:-OFF}" -DWMK_NO_ALLOC="${WMK_NO_ALLOC:-OFF}" -DWMK_HINT="${WMK_HINT:-OFF}" \
-    -DWMK_LOCAL_NORM="${WMK_LOCAL_NORM:-OFF}" -DWMK_STRIPES="${WMK_STRIPES:-OFF}" \
+cmake -DWMK_NORM_EARLY="${WMK_NORM_EARLY:-$algorithm}" -DWMK_LOCAL_SELF="${WMK_LOCAL_SELF:-OFF}" \
+    -DWMK_PAIR_DOWN="${WMK_PAIR_DOWN:-$algorithm}" -DWMK_VECTOR_X="${WMK_VECTOR_X:-OFF}" -DWMK_SPLIT_V="${WMK_SPLIT_V:-OFF}" \
+    -DWMK_FUSED_PROBS="${WMK_FUSED_PROBS:-$algorithm}" -DWMK_DOWN_LOOKAHEAD="${WMK_DOWN_LOOKAHEAD:-OFF}" \
+    -DWMK_KEYS4="${WMK_KEYS4:-OFF}" -DWMK_GRID_FACTOR="${WMK_GRID_FACTOR:-$factor}" -DWMK_VALUES8="${WMK_VALUES8:-$algorithm}" \
+    -DWMK_KEY_TILE="${WMK_KEY_TILE:-$algorithm}" -DWMK_NO_ALLOC="${WMK_NO_ALLOC:-OFF}" -DWMK_HINT="${WMK_HINT:-OFF}" \
+    -DWMK_LOCAL_NORM="${WMK_LOCAL_NORM:-$algorithm}" -DWMK_STRIPES="${WMK_STRIPES:-$algorithm}" \
     -DWMK_CLOCKS="${WMK_CLOCKS:-OFF}" -DWMK_UNROLL="${WMK_UNROLL:-4}" -DWMK_V_UNROLL="${WMK_V_UNROLL:-1}" \
     -DWMK_THREADS="${WMK_THREADS:-256}" -DWMK_TILE="${WMK_TILE:-32}" -DWMK_BITS="${WMK_BITS:-32}" -S . -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DPython_EXECUTABLE="$PYTHON" \
     -Dpybind11_DIR="$("$PYTHON" -m pybind11 --cmakedir)" 2>&1 | tee "$build/config.log"

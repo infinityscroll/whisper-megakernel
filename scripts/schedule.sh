@@ -42,6 +42,6 @@ for label in "$@"; do
             esac;;
         *) echo "Unknown trial $label" >&2; exit 2;;
     esac
-    env WMK_TRIAL="$label" "${flags[@]}" scripts/build.sh
+    env WMK_PRESET=portable WMK_TRIAL="$label" "${flags[@]}" scripts/build.sh
     echo "Built: $label"
 done
