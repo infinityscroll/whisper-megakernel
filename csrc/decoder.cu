@@ -125,7 +125,11 @@ __device__ __forceinline__ float dot(const half *m, const half *x) {
         return warp_reduce(a + b);
     }
 #endif
-    #pragma unroll WMK_UNROLL
+#if WMK_UNROLL == 20
+    #pragma unroll 20
+#else
+    #pragma unroll 4
+#endif
     for (int j = threadIdx.x % 32; j < N / 2; j += 32) {
         auto w = __half22float2(reinterpret_cast<const half2*>(m)[j]);
         auto v = __half22float2(reinterpret_cast<const half2*>(x)[j]);
@@ -200,7 +204,7 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
         float a = 0.f;
         if constexpr (Cross && WMK_V_UNROLL>1 && W == 1280) {
             // Unroll only the loads. One dependency chain per column/group is intentional.
-            #pragma unroll WMK_V_UNROLL
+            #pragma unroll 16
             for (int t = group; t < length; t += groups) a = fmaf(f(s[t]), f(v[t * W + col]), a);
         } else {
             for (int t = group; t < length; t += groups) a = fmaf(f(s[t]), f(v[t * W + col]), a);
