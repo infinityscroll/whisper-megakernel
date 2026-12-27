@@ -490,7 +490,17 @@ __global__ void wmk_decoder_range(Args a, int first, int count) {
         norm<W,4*W>(x, ln + 4*W, u, buf);
         publish_norm(grid);
         WMK_STAMP(phase+12);
-        for (int r = warp_id(); r < 4*W; r += warps()) {
+        int up_row = warp_id();
+#if WMK_BALANCE_UP
+        // A bijection of whole warps; never split or reassociate a dot. If the
+        // grid is larger than the job count, retain contiguous ownership so the
+        // existing norm fast exit cannot skip a consumer. Otherwise every CTA
+        // has a consumer, and its row count differs by at most one from any other.
+        if constexpr (W == 1280) {
+            if (warps() < 4*W) up_row = (threadIdx.x/32)*gridDim.x + blockIdx.x;
+        }
+#endif
+        for (int r = up_row; r < 4*W; r += warps()) {
             float sum = dot<W>(w + 6*M + r * W, u);
             if (owner()) {
                 float y = f(h(sum + f(b[5*W + r])));

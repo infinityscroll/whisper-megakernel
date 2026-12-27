@@ -81,3 +81,6 @@ if(WMK_LOCAL_SELF AND NOT WMK_FUSED_PROBS)
 endif()
 target_compile_definitions(_wmk PRIVATE WMK_NORM_EARLY=$<BOOL:${WMK_NORM_EARLY}>
   WMK_LOCAL_SELF=$<BOOL:${WMK_LOCAL_SELF}>)
+
+option(WMK_BALANCE_UP "Experiment: distribute excess MLP rows across the grid" OFF)
+target_compile_definitions(_wmk PRIVATE WMK_BALANCE_UP=$<BOOL:${WMK_BALANCE_UP}>)

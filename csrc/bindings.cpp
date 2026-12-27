@@ -75,6 +75,9 @@ public:
             "registers_per_block"_a=g.regsPerBlock, "shared_bytes_per_sm"_a=g.sharedMemPerMultiprocessor,
             "shared_bytes_per_block"_a=g.sharedMemPerBlock, "shared_optin_bytes"_a=g.sharedMemPerBlockOptin,
             "cooperative"_a=bool(g.cooperativeLaunch), "threads"_a=kThreads, "value_tile"_a=WMK_TILE, "load_bits"_a=(WMK_STRIPES && s.width==1280 ? 128 : WMK_BITS), "grid"_a=p.blocks,
+#if WMK_BALANCE_UP
+            "trial_balance_up"_a=true,
+#endif
             "keys4"_a=bool(WMK_KEYS4), "norm_early"_a=bool(WMK_NORM_EARLY), "local_self"_a=bool(WMK_LOCAL_SELF),
             "paired_down"_a=bool(WMK_PAIR_DOWN), "striped_input"_a=bool(WMK_VECTOR_X), "split_v"_a=bool(WMK_SPLIT_V),
             "fused_probabilities"_a=bool(WMK_FUSED_PROBS), "down_lookahead"_a=bool(WMK_DOWN_LOOKAHEAD),

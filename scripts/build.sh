@@ -21,7 +21,10 @@ for feature in WMK_NO_ALLOC WMK_HINT; do
         cuobjdump --dump-sass "$build/feature$i.cubin" > "$build/feature$i.sass"
     fi
 done
-cmake -DWMK_NORM_EARLY="${WMK_NORM_EARLY:-$algorithm}" -DWMK_LOCAL_SELF="${WMK_LOCAL_SELF:-OFF}" \
+if [[ ${WMK_BALANCE_UP:-OFF} != OFF && -z ${WMK_TRIAL:-} ]]; then
+    echo 'MLP redistribution is a trial only; set a distinct WMK_TRIAL' >&2; exit 2
+fi
+cmake -DWMK_BALANCE_UP="${WMK_BALANCE_UP:-OFF}" -DWMK_NORM_EARLY="${WMK_NORM_EARLY:-$algorithm}" -DWMK_LOCAL_SELF="${WMK_LOCAL_SELF:-OFF}" \
     -DWMK_PAIR_DOWN="${WMK_PAIR_DOWN:-$algorithm}" -DWMK_VECTOR_X="${WMK_VECTOR_X:-OFF}" -DWMK_SPLIT_V="${WMK_SPLIT_V:-OFF}" \
     -DWMK_FUSED_PROBS="${WMK_FUSED_PROBS:-$algorithm}" -DWMK_DOWN_LOOKAHEAD="${WMK_DOWN_LOOKAHEAD:-OFF}" \
     -DWMK_KEYS4="${WMK_KEYS4:-OFF}" -DWMK_GRID_FACTOR="${WMK_GRID_FACTOR:-$factor}" -DWMK_VALUES8="${WMK_VALUES8:-$algorithm}" \

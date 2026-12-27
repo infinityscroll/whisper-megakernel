@@ -32,6 +32,8 @@ def check_plan(plan, *, role='release', preset='portable'):
                     split_v=False, down_lookahead=False, no_allocate=False, prefetch=False,
                     norm_early=ordered, paired_down=ordered, fused_probabilities=ordered,
                     values8=ordered, key_tile=ordered, local_norm=ordered, striped=ordered)
+    if plan.get('trial_balance_up', False) is not False:
+        raise ValueError('trial MLP mapping is not a qualified preset')
     for key, want in expected.items():
         got = plan.get(key)
         if type(got) is not type(want) or got != want:
@@ -52,7 +54,7 @@ def check_settings(env, *, role='release', preset='portable'):
         raise ValueError(f'export WMK_PRESET={preset} WMK_ROLE={role} before build and launch')
     overrides = ('TRIAL THREADS TILE BITS GRID_FACTOR CLOCKS UNROLL V_UNROLL LOCAL_NORM '
                  'STRIPES KEY_TILE NO_ALLOC HINT VALUES8 KEYS4 FUSED_PROBS DOWN_LOOKAHEAD '
-                 'VECTOR_X SPLIT_V PAIR_DOWN NORM_EARLY LOCAL_SELF').split()
+                 'VECTOR_X SPLIT_V PAIR_DOWN NORM_EARLY LOCAL_SELF BALANCE_UP').split()
     for key in [f'WMK_{name}' for name in overrides] + ['NVCC_PREPEND_FLAGS', 'NVCC_APPEND_FLAGS']:
         if env.get(key):
             raise ValueError(f'unset {key}; use the unmodified {preset} preset')
