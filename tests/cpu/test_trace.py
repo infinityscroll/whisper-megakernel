@@ -36,6 +36,8 @@ def capture(tmp_path, mode="full", *, launches=None, ids=(3, 4, 50257)):
         db.executescript(f"""
             CREATE TABLE META_DATA_EXPORT(name, value);
             INSERT INTO META_DATA_EXPORT VALUES ('EXPORT_SCHEMA_VERSION','3.31.4');
+            CREATE TABLE ENUM_CUDA_KERNEL_LAUNCH_TYPE(id INTEGER PRIMARY KEY,name TEXT);
+            INSERT INTO ENUM_CUDA_KERNEL_LAUNCH_TYPE VALUES (1,'CUDA_KERNEL_LAUNCH_TYPE_REGULAR'), (2,'CUDA_KERNEL_LAUNCH_TYPE_COOPERATIVE_SINGLE_DEVICE');
             CREATE TABLE StringIds(id INTEGER PRIMARY KEY, value TEXT);
             CREATE TABLE NVTX_EVENTS(start, end, eventType, text, textId, globalTid, endGlobalTid);
             CREATE TABLE {R}(start, end, globalTid, correlationId, nameId, returnValue, eventClass);
@@ -75,7 +77,7 @@ def capture(tmp_path, mode="full", *, launches=None, ids=(3, 4, 50257)):
                 short = 4 if coop else 6 if label.startswith("filter") else 7 if label.startswith("select") else 11
                 demangled = {4: 5, 6: 12, 7: 13, 11: 11}[short]
                 db.execute(f"INSERT INTO {K} VALUES (?,?,?,?,0,1,7,NULL,?,?,?,0,0)",
-                           (g, g+1, PID, corr, short, demangled, coop))
+                           (g, g+1, PID, corr, short, demangled, 1+coop))
         db.commit()
     return sqlite, mode, log, raw
 
@@ -197,6 +199,9 @@ def test_layer_order_is_not_just_a_total(tmp_path):
     (f"DELETE FROM {R} WHERE correlationId=4012", "orphan"),
     (f"DELETE FROM {K} WHERE correlationId=4012", "missing GPU"),
     (f"INSERT INTO {K} SELECT * FROM {K} WHERE correlationId=4012", "extra KERNEL"),
+    ("DROP TABLE ENUM_CUDA_KERNEL_LAUNCH_TYPE", "missing launch type"),
+    ("UPDATE ENUM_CUDA_KERNEL_LAUNCH_TYPE SET name='OTHER' WHERE id=2", "unknown launch type"),
+    (f"UPDATE {K} SET launchType=1 WHERE correlationId=4012", "not a direct"),
     (f"UPDATE {K} SET launchType=0 WHERE correlationId=4012", "not a direct"),
     (f"UPDATE {K} SET graphNodeId=12 WHERE correlationId=4012", "graphNodeId"),
     (f"UPDATE {K} SET parentGridId=9 WHERE correlationId=4012", "parentGridId"),

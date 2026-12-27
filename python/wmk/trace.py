@@ -61,6 +61,10 @@ def _schema(db):
     tables = {name for name, in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     required = {"META_DATA_EXPORT", "StringIds", "NVTX_EVENTS", _CUPTI + "RUNTIME", _CUPTI + "KERNEL"}
     _check(required <= tables, f"missing tables: {sorted(required - tables)}")
+    _check('ENUM_CUDA_KERNEL_LAUNCH_TYPE' in tables, 'missing launch type enum')
+    labels = dict(db.execute('SELECT id,name FROM ENUM_CUDA_KERNEL_LAUNCH_TYPE'))
+    _check(labels.get(1)=='CUDA_KERNEL_LAUNCH_TYPE_REGULAR' and
+           labels.get(2)=='CUDA_KERNEL_LAUNCH_TYPE_COOPERATIVE_SINGLE_DEVICE', 'unknown launch type enum')
     versions = db.execute("SELECT value FROM META_DATA_EXPORT WHERE name='EXPORT_SCHEMA_VERSION'").fetchall()
     _check(len(versions) == 1, "missing/ambiguous schema version")
     version = versions[0][0]
@@ -271,13 +275,13 @@ def _activities(db, tables, strings, pid, by_id, outside, mode):
             short, symbol = strings.get(row["shortName"]), strings.get(row["demangledName"])
             _check(short and symbol, "unresolved kernel name")
             if mode != "reference" and phase == "decoder_step":
-                _check(call.kind == "COOPERATIVE" and row["launchType"] == 1, "not a direct cooperative launch")
+                _check(call.kind == "COOPERATIVE" and row["launchType"] == 2, "not a direct cooperative launch")
                 _check(short in ("wmk_decoder_range", "wmk::wmk_decoder_range") and decoder in (None, symbol),
                        f"unexpected decoder symbol: {symbol}")
                 if decoder is None:
                     decoder, scope = symbol, _scope(symbol)
             else:
-                _check(call.kind == "KERNEL" and row["launchType"] == 0
+                _check(call.kind == "KERNEL" and row["launchType"] == 1
                        and "wmk::" not in symbol and "wmk_decoder_range" not in symbol
                        and "wmk_decoder_range" not in short,
                        f"unexpected decoder or launch type in {phase}")

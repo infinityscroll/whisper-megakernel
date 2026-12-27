@@ -21,7 +21,7 @@ def fixture(extra):
             a,b = [torch.tensor(v,device='cuda') for v in (own,cross)]
             req = State(params,a,b)
             token = torch.empty(1,device='cuda',dtype=torch.long)
-            raw = torch.zeros(s.vocab,device='cuda')
+            raw = torch.arange(s.vocab,device='cuda',dtype=torch.float32)
             scores = torch.empty_like(raw)
         # Exercise exactly the same submissions as the measured loop. IDs in this
         # scheduling probe are synthetic: an oracle/token proof requires real audio.

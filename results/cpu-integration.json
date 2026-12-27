@@ -1,0 +1,100 @@
+{
+  "device": "CPU",
+  "platform": "arm64",
+  "python": "3.12.7",
+  "torch": "2.9.1",
+  "whisper": "20250625",
+  "token_contract": true,
+  "fixtures": [
+    {
+      "layers": 1,
+      "heads": 4,
+      "vocab": 131,
+      "p": 4,
+      "kv": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "worst": [
+          0,
+          0,
+          0
+        ]
+      },
+      "logits": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "worst": [
+          0
+        ]
+      },
+      "hidden": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "worst": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "layers": 2,
+      "heads": 4,
+      "vocab": 131,
+      "p": 47,
+      "kv": {
+        "max_abs": 5.960464477539063e-08,
+        "rmse": 3.725290298461914e-09,
+        "worst": [
+          0,
+          1,
+          8
+        ]
+      },
+      "logits": {
+        "max_abs": 1.1920928955078125e-07,
+        "rmse": 1.0415363987219786e-08,
+        "worst": [
+          120
+        ]
+      },
+      "hidden": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "worst": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "layers": 2,
+      "heads": 1,
+      "vocab": 51866,
+      "p": 12,
+      "kv": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "worst": [
+          0,
+          0,
+          0
+        ]
+      },
+      "logits": {
+        "max_abs": 0.00048828125,
+        "rmse": 2.5279186831528006e-06,
+        "worst": [
+          41063
+        ]
+      },
+      "hidden": {
+        "max_abs": 0.0,
+        "rmse": 0.0,
+        "worst": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}
