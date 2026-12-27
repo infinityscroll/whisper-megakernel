@@ -44,6 +44,16 @@ def schedule(labels,visit,smoke):
                     previous=mode
 
 
+def record(req,response,metadata,before,after,reference,normalize):
+    # The Python PCM worker echoes the digest. A duplicate key must agree
+    # rather than being passed to dict() twice or silently overwritten.
+    expect={**req,**metadata}
+    require(all(response[k]==expect[k] for k in response.keys() & expect.keys()),
+            'worker echoed inconsistent request metadata')
+    return {**response, **expect, 'before':before, 'after':after, 'reference':reference,
+            'normalized_reference':normalize(reference), 'normalized_text':normalize(response['output']['text'])}
+
+
 def audit(folder, clips, app, smoke):
     seen={}
     last=0
@@ -148,8 +158,7 @@ def run(opts):
                         response=exchange(processes[name],name,dict(**q,**metadata,path=registry[cid]['path']))
                         after=gpu.sample()
                         ref=files[cid]['text']
-                        row=dict(**{**q,**response},**metadata,before=before,after=after,reference=ref,
-                                 normalized_reference=normal(ref),normalized_text=normal(response['output']['text']))
+                        row=record(q,response,metadata,before,after,ref,normal)
                         print(json.dumps(row,allow_nan=False),file=log)
                         if name==NATIVE: check_native(row['output'])
                         else: check_output(name,row['output'],selected_app=app)
