@@ -2,7 +2,11 @@
 
 The lowest pooled median was **full**. Round winners: full, full. Full vs faster-whisper: **+46.30%** latency reduction, **1.862×** speedup. Development 20% + WER threshold: **HIT**. Desktop 5090: **UNVERIFIED**.
 
+**This is a co-loaded Python process.** The [separate-worker and identical-reader checks](ct2.md) gave smaller differences. Do not interpret the pooled package difference as a kernel-only result or a standalone 20% win.
+
 NVIDIA RTX PRO 6000 Blackwell Server Edition; FP16, batch 1, English, greedy. Source `f706316601942f55272ca30ac0ec93e519f5085d`; extension `1d8abba8a65e7b359aac52561cf54356c5d5a9339a87a2f9e895833214c0cf69`. 32 previously unused dev-clean speakers, 256.54 seconds. Two fresh processes, each with a warmup and five rotated timed passes per clip and mode. Each pooled value uses a median of ten passes within each clip, then a median or linear p95 across clips. No test-clean data. This study ranks only the named paths on this machine.
+
+![Latency distribution across independent clips](pro-pilot.svg)
 
 ## File and decoder comparison
 

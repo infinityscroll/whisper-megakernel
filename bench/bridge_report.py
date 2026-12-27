@@ -80,6 +80,47 @@ def shared_input(folder,by_id,env):
     return result
 
 
+def isolated_samples(root,held,env):
+    raw=read_json(root/'isolation.json')
+    if (not bound(raw,env) or raw['status']!='PASS' or raw['smoke'] or raw['manifest_sha256']!=sha(HOLDOUT)):
+        raise ValueError('invalid separate interpreter data')
+    rows=defaultdict(lambda:defaultdict(dict))
+    official={}
+    for line in (root/'pro-holdout-0/timings.jsonl').read_text().splitlines():
+        r=json.loads(line)
+        if r['rep']==0: official[r['mode'],r['clip_id']]=r
+    for v in raw['rows']:
+        name,cid,rep=v['mode'],v['clip_id'],v['rep']
+        ref=official[name,cid]
+        if (v['clip_sha256']!=held[cid]['sha256'] or rep in rows[name][cid] or rep not in range(5) or
+            v['text']!=ref['text'] or v['ids']!=(ref['selected_ids'] or ref['output_ids']) or
+                not 0<v['latency_ms']<float('inf')):
+            raise ValueError('unpaired, changed or invalid independent-process output')
+        rows[name][cid][rep]=dict(**v,normalized_reference=ref['normalized_reference'],normalized_text=ref['normalized_text'])
+    if (set(rows)!={'full','faster-whisper'} or any(set(c)!=set(held) for c in rows.values())
+            or any(len(g)!=5 for c in rows.values() for g in c.values())):
+        raise ValueError('incomplete separate workers')
+    if raw['harness_sha256']!=sha(ROOT/'bench/isolated.py'):
+        raise ValueError('separate-interpreter harness hash mismatch')
+    return rows
+
+
+def isolation(root,held,env):
+    if not (root/'isolation.json').exists(): return ['## Separate Python workers','Not run.']
+    raw=read_json(root/'isolation.json')
+    rows=isolated_samples(root,held,env)
+    result=aggregate('Full vs stock',rows['full'],rows['faster-whisper'])
+    modules=[[n,i['gc_tracked_after_load'],', '.join(k for k,v in i['modules'].items() if v)]
+             for n,i in raw['workers'].items()]
+    return ['## Post-hoc sensitivity: separate Python workers',
+            'Added after the first repeat to check whether co-loading both packages in one Python process mattered. '
+            'One long-lived worker per engine, one inference at a time on the same GPU, five paired file passes on each of the same 32 clips. '
+            'Each worker synchronizes and times its own inference. The comparison uses stock file loading for faster-whisper, not shared PCM. '
+            'Every returned text and token list matched the corresponding primary output. This does not isolate a particular garbage-collection call.',
+            table(['Comparison','Full ms','Stock ms','Full p95','Stock p95','Reduction [95% CI]','Speedup','Wins','Full errors','Stock errors'],[result]),
+            table(['Process','GC-tracked objects after loading','Relevant imports present'],modules)]
+
+
 def report(root, trials):
     sections=['# Can replacing CT2 generation help faster-whisper?',
         'NVIDIA RTX PRO 6000 Blackwell Server Edition, large-v3, FP16, English, one file/request. '
@@ -117,6 +158,7 @@ def report(root, trials):
             rows.append([label,cid,*[f'{n:.2f}' for n in vals]])
     sections.extend(['Two tuning clips. Ten alternating paired timed passes per clip / implementation. Separate processes and different binaries; compare within a row.',
         table(['Build','Clip','Native encoded ms','Bridge encoded ms','Native file ms','Bridge file ms'],rows)])
+    sections.extend(isolation(root,held,env))
     return '\n\n'.join(sections)+'\n'
 
 

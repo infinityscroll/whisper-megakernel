@@ -38,7 +38,7 @@ def graphic(root):
     def line(x,y,x1,y1,c=rule,w=1):
         rows.append(f'<line x1="{x:.2f}" y1="{y}" x2="{x1:.2f}" y2="{y1}" stroke="{c}" stroke-width="{w}"/>')
     rows.append('<rect width="100%" height="100%" fill="#fcfcf8"/>')
-    text(30,38,'Whisper large-v3  /  Warm file-to-text latency',26,weight=700)
+    text(30,38,'Whisper large-v3  /  Same-process file comparison',26,weight=700)
     text(30,66,'RTX PRO 6000 Blackwell Server Edition  ·  FP16  ·  batch 1  ·  English greedy  ·  LibriSpeech dev-clean',16,muted)
     text(30,96,'32 speakers, one clip each. Bars: median across clips. Dots: per-clip medians. Vertical marks: p95.',15,muted)
     line(30,113,1010,113)
@@ -63,7 +63,7 @@ def graphic(root):
         text(908,y+10,f'{p95:.2f}',16,muted,'end')
         text(1010,y+10,f'{e/w:.2%}',16,muted,'end')
     line(30,548,1010,548)
-    text(30,575,'Two rotated runs × five passes per clip and mode. Includes file decoding, encoder, prefill, selection and text.',15,muted)
+    text(30,575,'Two rotated runs × five passes per clip and mode. Same Python process; separate workers gave a smaller lead.',15,muted)
     text(30,600,'Normalized word error rate counts each clip once. Development GPU only; not a desktop RTX 5090 result.',15,muted)
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 624" width="1040" height="624" '
             'role="img" aria-labelledby="title" font-family="system-ui,sans-serif" style="font-variant-numeric:tabular-nums">\n'

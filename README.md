@@ -1,17 +1,23 @@
 # whisper-megakernel
 
-**One launch worked on a development GPU. The desktop RTX 5090 result is unverified.** On one NVIDIA RTX PRO 6000 Blackwell Server Edition, a real Whisper large-v3 transcription took 12 greedy selections including EOT. Nsight Systems linked exactly **11 direct cooperative CUDA kernels to 11 cached steps**, versus 352 kernels for the fixed one-layer-per-launch control. Both produced the same tokens and passed the numerical checks. The held-out 32-speaker evaluation has **not** run; there is no release or 20% speed claim.
+**One direct cooperative CUDA launch per cached Whisper large-v3 step worked.** On one NVIDIA RTX PRO 6000 Blackwell Server Edition the optimized wrapper beat the stock faster-whisper file API on all 32 independent dev-clean clips. With separate Python workers, warm median file-to-text latency was **102.11 vs 126.47 ms: 19.26% lower (1.239×)**. The 95% paired speaker interval was 16.88–22.79%. Both produced identical normalized transcripts and **20 errors in 735 words (2.72% WER)**. The point estimate misses 20% in this more conservative check.
 
-The [retained clean rerun](docs/selected.md) on **two dev-clean files** found 0.87–1.61% lower isolated step latency from crossing layer boundaries. The file-level difference was only +0.29% reduction (paired interval −0.23% to +0.48%). Median file time was 277.95 ms full, 278.75 ms layerwise, 348.80 ms using the OpenAI decoder in this wrapper, and 210.09 ms for faster-whisper in a separate controls block. Normalized errors were 2/59 words for all four. **Fewer launches did not by themselves establish a meaningful file-level win.** This is a debugging sample, not a population estimate or an RTX 5090 forecast.
+The [six-mode study](docs/pro-pilot.md) put all engines in one Python process. Full ranked first in both repeats, but the measured lead over the package was much larger there: **101.06 vs 188.20 ms, 46.30% lower** (1.862×). The [separate-worker check](docs/ct2.md) was added after the first repeat to test this sensitivity. The package's file loader explicitly triggers garbage collection. We did not isolate that cost. **No desktop RTX 5090 or test-clean result is claimed.**
 
-A different mapping using wider weight loads ran about 17% faster on fixed prefixes. It failed the own-cache chain with a hidden-state error of 0.0234375 against 0.02, despite a matching token. [Rejected, not shipped as the default](docs/tuning.md). No gate was widened.
+![Paired latency reductions and confidence intervals on the same 32 speakers](docs/controls.svg)
 
-[Pre-tuning comparison](docs/development.md) · [Validation ledger](VALIDATION.md) · [Technical report](docs/technical.md) · [Release measurements](docs/report.md) · [Reproduction](docs/reproduction.md) · [Evidence](results/README.md)
+**Do not attribute the entire package difference to fusion.** With the same in-process file reader on both sides, the reduction was **13.71%** (101.56 vs 117.70 ms). Changing *only* the partition from 32 cooperative launches to one reduced latency by **1.67%** (95% paired speaker interval 0.71% to 1.87%). That smaller comparison is the direct evidence for fusing across layers. A [separate hybrid](docs/ct2.md) also reduced generation time **10.20%** from identical CTranslate2 encoder outputs and total time **3.37%** with the same loader and CT2 encoder. It uses the public feature interface; it is not a replacement binary for CT2.
+
+- [Primary pilot and all six paths](docs/pro-pilot.md) · [CT2 hybrid and process controls](docs/ct2.md) · [Technical report](docs/technical.md)
+- [Measured assembly and stalls](docs/assembly.md) · [Schedule trials](docs/schedule-trials.md) · [What transfers from other models](docs/transfer.md)
+- [Validation ledger](VALIDATION.md) · [5090 report](docs/report.md) · [Reproduction](docs/reproduction.md) · [Raw evidence map](results/README.md)
+
+The first experiment [lost to faster-whisper](docs/first-study.md). A faster weight mapping also [failed a chain gate](docs/tuning.md). The selected schedule uses an order-preserving permutation instead; no numerical threshold was widened. This is a fixed batch-one research result, not a claim of general superiority or first publication.
 
 ## What is fused?
 
 ```text
-file -> FFmpeg 16 kHz -> mel -> original encoder -> four-token prefill + cross KV
+file -> PyAV, 16 kHz -> mel -> original encoder -> four-token prefill + cross KV
                                                         |
                       +---------------------------------+ first raw scores
                       v
@@ -37,6 +43,8 @@ scripts/cpu.sh
 scripts/report.sh
 ```
 
+`scripts/report.sh` regenerates the included PRO reports as well as `docs/report.md`. The latter is **only** for the separate 5090 target and correctly says “not run”.
+
 ## Real audio
 
 Use a **separate Linux checkout** and the [pinned environment and GPU instructions](docs/reproduction.md). This is a research target, not a portable CUDA wheel. Only one visible desktop GeForce RTX 5090 or one RTX PRO 6000 Blackwell for development. Requires native SM 120, cooperative launch, CUDA 13.2.2 development tools, PyTorch 2.15.0+cu132, FFmpeg and Nsight. Models are downloaded directly to that host and hash-verified before loading. No remote provisioning takes place.
@@ -54,6 +62,20 @@ python -m wmk.models
 scripts/demo.sh --audio "$WMK_DATA/audio/174-84280-0009.flac" --mode full --out "$WMK_RUN/example.json"
 ```
 
-The demo writes text, token IDs, positions, stop reason, source and binary hashes. On our development machine: `We never planned to meet, and when we met...` ([token log](results/selected/demo.json)). Use a fresh directory for the [staged workflow](docs/reproduction.md), `scripts/benchmark.sh --plan fusion` for the fixed comparison after goldens, or `WMK_RUN="$PWD/.runs/new-release" scripts/reproduce.sh` for a clean gated **desktop** run. [Trace recheck](docs/trace.md) · [Traffic estimator](docs/roofline.md) · [Development bandwidth](docs/roofline-development.md) · [Data and license](docs/data.md).
+The demo writes text, token IDs, positions, stop reason, source and binary hashes. On our development machine: `We never planned to meet, and when we met...` ([token log](results/optimized/demo.json)). Use a fresh directory for the [staged workflow](docs/reproduction.md), `scripts/benchmark.sh --plan fusion` for the fixed comparison after goldens, or `WMK_RUN="$PWD/.runs/new-release" scripts/reproduce.sh` for a clean gated **desktop** run. [Trace recheck](docs/trace.md) · [Traffic estimator](docs/roofline.md) · [Development bandwidth](docs/roofline-development.md) · [Data and license](docs/data.md).
 
 [MIT](LICENSE) for original code. [Third-party attributions](THIRD_PARTY.md). No bundled weights, recordings, raw profiler databases or compiled extensions.
+
+## Re-run the PRO experiment
+
+In another fresh Linux GPU checkout, after installing [system prerequisites](docs/reproduction.md):
+
+```bash
+export WMK_RUN="$PWD/.runs/replication"
+scripts/pro-study.sh qualify
+# Check the gates, commit to the binary and leave both holdouts out of tuning.
+scripts/pro-study.sh pilot
+PYTHONPATH=python:. .venv/bin/python -m bench.pro_report --results "$WMK_RUN" --out "$WMK_RUN/pilot.md"
+```
+
+This command never provisions a GPU. It expects one supported device. The separate 5090 protocol starts from `WMK_PRESET=portable`, then requires fresh qualification and authorization, not a hardware-label substitution.

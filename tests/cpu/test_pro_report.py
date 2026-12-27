@@ -79,3 +79,27 @@ def test_optimized_debug_binary_and_probe_gates():
         assert trace['log_sha256']==sha(root/'traces'/f'{mode}.json')
         assert trace['kernels']==count*(len(log['selected_ids'])-1)
     assert read_json(root/'correctness.json')['status']=='PASS'
+
+
+def test_measured_pro_pilot_and_distinct_comparison_boundaries():
+    from bench.bridge_report import isolated_samples, shared_input, bridge_rows
+    from bench.report import compare, pairs, corpus, firsts
+    from wmk.contract import SPEC
+    root=ROOT/'results/optimized'
+    if not (root/'isolation.json').exists(): pytest.skip('source-only staging bundle')
+    by_id={c['id']:c for c in read_json(HOLDOUT)['clips']}
+    env=read_json(root/'environment.json')
+    samples,_=load(root,'pro-holdout',by_id,SPEC['modes'],env)
+    iso=isolated_samples(root,by_id,env)
+    shared=shared_input(root/'pro-audio-0',by_id,env)
+    bridge=bridge_rows(read_json(root/'bridge.json'),by_id,5)
+    for a,b,n in [(samples['full'],samples['faster-whisper'],10),(iso['full'],iso['faster-whisper'],5),
+                  (shared['full'],shared['faster-shared-audio'],5),(bridge['file','bridge'],bridge['file','ct2'],5),
+                  (bridge['encoded','bridge'],bridge['encoded','ct2'],5)]:
+        paired=pairs(a,b)
+        assert len(paired)==32 and all(len(group)==n for group in paired)
+        # Check data integrity, not the direction of a scientific result.
+        assert corpus(list(firsts(a).values()))[1]==corpus(list(firsts(b).values()))[1]==735
+        lo,hi=compare(paired,'latency_ms')[2]
+        assert float('-inf')<lo<=hi<=1
+    assert 'Desktop 5090: **UNVERIFIED**' in report(root)

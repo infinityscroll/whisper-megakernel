@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 624" width="1040" height="624" role="img" aria-labelledby="title" font-family="system-ui,sans-serif" style="font-variant-numeric:tabular-nums">
 <title id="title">File latency and normalized WER on 32 dev-clean clips, RTX PRO 6000 Blackwell</title>
 <rect width="100%" height="100%" fill="#fcfcf8"/>
-<text x="30" y="38" font-size="26" fill="#152d39" text-anchor="start" font-weight="700">Whisper large-v3  /  Warm file-to-text latency</text>
+<text x="30" y="38" font-size="26" fill="#152d39" text-anchor="start" font-weight="700">Whisper large-v3  /  Same-process file comparison</text>
 <text x="30" y="66" font-size="16" fill="#415961" text-anchor="start" font-weight="400">RTX PRO 6000 Blackwell Server Edition  ·  FP16  ·  batch 1  ·  English greedy  ·  LibriSpeech dev-clean</text>
 <text x="30" y="96" font-size="15" fill="#415961" text-anchor="start" font-weight="400">32 speakers, one clip each. Bars: median across clips. Dots: per-clip medians. Vertical marks: p95.</text>
 <line x1="30.00" y1="113" x2="1010.00" y2="113" stroke="#cad6d3" stroke-width="1"/>
@@ -251,6 +251,6 @@
 <text x="908" y="477" font-size="16" fill="#415961" text-anchor="end" font-weight="400">574.72</text>
 <text x="1010" y="477" font-size="16" fill="#415961" text-anchor="end" font-weight="400">2.72%</text>
 <line x1="30.00" y1="548" x2="1010.00" y2="548" stroke="#cad6d3" stroke-width="1"/>
-<text x="30" y="575" font-size="15" fill="#415961" text-anchor="start" font-weight="400">Two rotated runs × five passes per clip and mode. Includes file decoding, encoder, prefill, selection and text.</text>
+<text x="30" y="575" font-size="15" fill="#415961" text-anchor="start" font-weight="400">Two rotated runs × five passes per clip and mode. Same Python process; separate workers gave a smaller lead.</text>
 <text x="30" y="600" font-size="15" fill="#415961" text-anchor="start" font-weight="400">Normalized word error rate counts each clip once. Development GPU only; not a desktop RTX 5090 result.</text>
 </svg>

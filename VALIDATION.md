@@ -1,25 +1,26 @@
 # Validation ledger · 2026-12-27 UTC
 
-**v1 unverified.** Development comparison **COMPLETE** on RTX PRO 6000 Blackwell Server Edition. Final desktop RTX 5090 comparison **BLOCKED**, stretch **UNVERIFIED**. No test-clean timing, no RunPod provisioning, no 4090/Ada measurements. Commands were run in stages, with fixes; not claiming a one-command clean desktop reproduction.
+**PRO 6000 comparison COMPLETE.** Full ranked first among the six measured paths in both independent-speaker repeats, same normalized outputs. **20% development criterion:** HIT in the primary shared interpreter (46.30% lower median), MISSED by the post-hoc independent workers (19.26%) and shared input loader (13.71%). **Desktop RTX 5090 comparison BLOCKED, stretch UNVERIFIED, v1 unverified.** No 5090, 4090 or Ada timings. No paid machine remains running.
 
-`D` = Linux x86-64, one Lor RTX PRO 6000 Blackwell Server Edition, driver 620.70.10, SM 120, CUDA 13.2.2, PyTorch 2.15.0+cu132, Nsight Systems 2025.6.3.541. `R` = `results/selected/` (retained). All native modes in R share source `86e63ae951060436097edc8a6393a5da58260fb5`, binary `88bb1594edf78b477f9c6aca51fa70da23ed393acdea861870669e67d963402e`.
+`D` = one NVIDIA RTX PRO 6000 Blackwell Server Edition, Linux x86-64, driver 620.70.10, SM 120, CUDA 13.2.2, PyTorch 2.15.0+cu132, Nsight Systems 2025.6.3.541. `O` = `results/optimized/`. Frozen implementation `f706316601942f55272ca30ac0ec93e519f5085d`, shared binary `1d8abba8a65e7b359aac52561cf54356c5d5a9339a87a2f9e895833214c0cf69`. Later report/analysis commits do not change this binary.
 
 | Gate | Status | Revision / environment | Command → evidence | Next blocker |
 |---|---|---|---|---|
-| Contract, CPU and filters | PASS | aa3c475 → 5c7b3aa / macOS arm64 Python 3.12 | `scripts/setup.sh cpu && scripts/cpu.sh` (183), `python -m bench.check_openai_cpu --out results/cpu-integration.json` | none |
-| Frozen 37 clips, model hashes | PASS | 1464746 / Mac audio, D both | `scripts/data.sh; python -m wmk.models` → `manifests/`, `first.tgz`, `calibration.tgz` | none |
-| Calibration | PASS | 6940723 → d90834f / D | `python -m bench.golden --run "$WMK_RUN" --calibrate` → `results/development/calibration.json`, `tests/tolerances.json` | keep gates frozen |
-| First crossover | PASS | c8c50b0 / D, parser 0dd6acc | `scripts/trace.sh` per mode, `scripts/benchmark.sh --plan fusion` → `docs/development.md` | superseded by repeat |
-| Profile and bounded trials | PASS | 64afe68 → 9962615 / D | `scripts/profile.sh; scripts/trials.sh; python -m bench.trials` with paths per `docs/tuning.md` → `docs/trials.md` | screen only |
-| Wide-load candidate | FAIL | 49bc792 / D | `python -m bench.verify --run "$WMK_RUN"` → `results/development/failed/w128-chain.json` | rejected: hidden 0.0234375 > 0.02 |
-| Native rebuild, sanitizer | PASS | 86e63ae / D | `scripts/build.sh; scripts/gpu.sh` → R `environment.json`, `retained.tgz`; five GPU tests, two cases/tool, zero memcheck/synccheck errors | none |
-| Real replays, independent chains, edge/greedy | PASS | 86e63ae / D | `python -m bench.verify --run "$WMK_RUN"` → R `correctness.json`; reused frozen debug inputs from d90834f | none |
-| Demo, ± probes, all launch counts | PASS | 86e63ae / D | `scripts/demo.sh --out ...; scripts/trace.sh MODE` → R `demo.json`, `trace-*.json`, `traces/`; CPU reparse matched | none |
-| Paired repeat, profiling | PASS | 86e63ae / D | `scripts/benchmark.sh --plan fusion` and `--plan controls`, `scripts/profile.sh` → `docs/selected.md`, R raw rows | dev only |
-| Durable transfer / shutdown | PASS | D → Mac | 611/611 remote files matched SHA-256, `scripts/check_artifacts.py`, `results/artifacts.json`; VM deleted 03:12:36 UTC | no instance running |
-| Desktop session A | BLOCKED | NVIDIA GeForce RTX 5090 | `WMK_ROLE=release scripts/run.sh session-a` after setup/build | separate spend authorization, session limits and host |
-| Desktop B, held-out benchmark, clean repeat | NOT RUN | desktop only | `scripts/reproduce.sh` → `docs/report.md` via `scripts/report.sh RUN` | session A |
+| Original math, API, replay and release limits | PASS | aa3c475 → d90834f / CPU, D | `scripts/cpu.sh`, `python -m bench.golden --calibrate` with run path → `tests/tolerances.json`, `results/development/calibration.json` | no gate widening |
+| Original wide-order candidate | FAIL | 49bc792 / D | `python -m bench.verify` → `results/development/failed/w128-chain.json`; hidden error 0.0234375 > 0.02 | rejected |
+| First implementation, controls, repeat | PASS | 86e63ae / D | [first ledger](docs/first-validation.md), [initial loss](docs/first-study.md) | superseded |
+| Ordered study freeze | PASS | 455a6a6 → 2b6fab8 / Mac, D | `python -m wmk.holdout --include-debug`, `python -m bench.audio_check --holdout` → `manifests/pro-holdout.json`, `results/optimization/pcm.json` | no holdout tuning |
+| One-factor development trials | PASS | ce9aef1 → 5ad5367 / D | `scripts/schedule.sh`, `python -m bench.ladder` with named builds → `docs/schedule-trials.md`, `results/optimization/` | rejected trials retained |
+| Clean native build, device and sanitizer | PASS | f706316 / D | `scripts/build.sh; scripts/gpu.sh` → O `environment.json`, `pre-proof.tgz`; 6 GPU tests, 3 cases per tool, 0 errors | none |
+| Replays, cache chains, edge and free greedy | PASS | f706316 / D | `python -m bench.verify --run "$WMK_RUN"` → O `correctness.json`; manual teacher captured at ce9aef1, `gold.tgz` | none |
+| Demo, ± probes and actual launch proofs | PASS | f706316 / D + Mac reparse | `scripts/demo.sh`, `scripts/trace.sh MODE`, `scripts/verify-traces.sh` → O `demo.json`, `trace-*.json`; 11 vs 352 vs 14,531 | none |
+| Same-state timing and hardware counters | PASS | f706316 / D | `scripts/benchmark.sh --plan fusion; scripts/profile.sh` → O `fusion/`, `counters.json`, `sass.json` | none |
+| Independent 32-speaker PRO pilot | PASS | f706316 / D | `scripts/benchmark.sh --plan pro-holdout --repeat 0` and `1` → O `pro-holdout-*`, `docs/pro-pilot.md`; 1,920 timed passes | dev only |
+| CT2 substitution, shared PCM, worker isolation | PASS | f706316 and isolated harness ef6a329 / D | `bench.ct2_bridge`, `--plan pro-audio`, `bench.isolated` → O `bridge.json`, `pro-audio-0/`, `isolation.json`, `docs/ct2.md` | diagnostic only |
+| Off-machine transfer and shutdown | PASS | D → Mac | SHA-256 matched 611/611 first and 1,940/1,940 second build/run files; `scripts/check_artifacts.py`, `results/artifacts.json` | VMs deleted |
+| Desktop session A | BLOCKED | NVIDIA GeForce RTX 5090 | `WMK_ROLE=release WMK_PRESET=portable scripts/run.sh session-a` after setup and portable build | separate spend approval, host, session limits |
+| Desktop B, held-out pilot, clean repeat | NOT RUN | desktop only | `scripts/reproduce.sh` → `docs/report.md` via `scripts/report.sh RUN` | session A |
 
-No automatic rental or billing action is part of these scripts.
+Local CPU recheck: clean checkout on macOS arm64 / Python 3.12, `scripts/setup.sh cpu && scripts/cpu.sh && scripts/report.sh` (196 CPU tests). GPU commands were tested in stages; no claim of an uninterrupted desktop reproduction. Scripts and data locations: [reproduction](docs/reproduction.md).
 
-**Resume:** first obtain explicit 5090 access and a session spending/time limit; recheck the live hourly and storage quote. See [reproduction](docs/reproduction.md). Do not rent while waiting or infer a desktop result from D. No work is scheduled.
+**Resume:** Use a separate desktop GPU for release validation. Do not tune on the 32 PRO speakers or the frozen test-clean manifest.

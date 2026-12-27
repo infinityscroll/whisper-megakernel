@@ -189,9 +189,11 @@ def report(root):
              f"Full vs faster-whisper: **{reduction:+.2%}** latency reduction, **{1/(1-reduction):.3f}×** speedup. "
              f"Development 20% + WER threshold: **{verdict}**. Desktop 5090: **UNVERIFIED**.")
     report=['# Independent development pilot: Whisper large-v3 on RTX PRO 6000',summary,
+            '**This is a co-loaded Python process.** The [separate-worker and identical-reader checks](ct2.md) gave smaller differences. Do not interpret the pooled package difference as a kernel-only result or a standalone 20% win.',
             f"{env['device']}; FP16, batch 1, English, greedy. Source `{env['revision']}`; "
             f"extension `{env['binary_sha256']}`. 32 previously unused dev-clean speakers, {sum(r['duration_s'] for r in rows):.2f} seconds. "
             'Two fresh processes, each with a warmup and five rotated timed passes per clip and mode. Each pooled value uses a median of ten passes within each clip, then a median or linear p95 across clips. No test-clean data. This study ranks only the named paths on this machine.',
+            '![Latency distribution across independent clips](pro-pilot.svg)',
             '## File and decoder comparison',grid,
             'Step times use matched-prefix **debug** replays (two clips × five repetitions per position), not the independent validation files. Forced continuations are synthetic. Kernel counts come from the short debug transcription. Package internals are not inferred. WER counts each independent clip once.',
             '## Repeat stability (file medians, ms)',table(['Repeat',*all_modes,'Lowest'],rounds),
