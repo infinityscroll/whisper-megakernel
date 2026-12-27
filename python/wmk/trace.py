@@ -294,13 +294,40 @@ def _activities(db, tables, strings, pid, by_id, outside, mode):
     return sorted(streams), decoder, scope
 
 
-def _counts(phases, mode):
+def _prefill_noops(phase, log):
+    """No exception for a launch, copy, or any submission in a cached step.
+
+    Nsight omits GPU activities for size-zero cuBLAS workspace memsets. Match
+    their exact positions to two CUPTI byte audits of the same shared prefill.
+    """
+    missing = [c for c in phase.calls if not c.gpu]
+    if not missing:
+        return set()
+    _check(phase.label=='prefill' and all(c.name=='cudaMemsetAsync' for c in missing),
+           'missing GPU activity in prefill')
+    audit = log.get('prefill_audit',{})
+    _check(isinstance(audit,dict) and audit.get('method')=='cupti-enter-v1' and audit.get('repeats')==2
+           and re.fullmatch(r'[a-f0-9]{64}',str(audit.get('audit_sha256','')))
+           and all(audit.get(k)==log[k] for k in ('clip_sha256','binary_sha256','revision','device')),
+           'missing GPU activity without matching prefill byte audit')
+    names = {'cudaLaunchKernel':'K', 'cudaLaunchKernelExC':'X', 'cudaMemcpyAsync':'C'}
+    pattern = ''.join(('S' if c.gpu else '0') if c.name=='cudaMemsetAsync' else names.get(c.name,'')
+                      for c in phase.calls)
+    _check(pattern==audit.get('pattern') and pattern.count('0')==len(missing),
+           'prefill activity differs from CUPTI byte audit')
+    return {id(c) for c in missing}
+
+
+def _counts(phases, mode, log):
     counts, auxiliary = [], Counter()
+    noops = _prefill_noops(phases[0],log)
+    if noops: auxiliary['audited_prefill_zero_byte_memset_calls']=len(noops)
     last = None
     for phase in phases:
         group = phase.label.split(":")[0]
         kernels = 0
         for call in phase.calls:
+            if id(call) in noops: continue
             _check(call.gpu, f"missing GPU activity for {call.name} in {phase.label}")
             if mode != "reference":
                 _check(last is None or last <= call.gpu[0], "out-of-order GPU work on one stream")
@@ -353,7 +380,7 @@ def verify(sqlite: Path, mode: str, log: Path, raw: Path) -> dict:
         tid, phases = _ranges(db, strings, steps, mode)
         by_id, outside = _submissions(db, tables, strings, tid, phases, mode)
         streams, symbol, scope = _activities(db, tables, strings, tid & ~_TID_MASK, by_id, outside, mode)
-        counts, auxiliary = _counts(phases, mode)
+        counts, auxiliary = _counts(phases, mode, data)
         if "TARGET_INFO_GPU" in tables:
             devices = {(i, name) for i, name in db.execute("SELECT id,name FROM TARGET_INFO_GPU")}
             _check(all((i, data["device"]) in devices for i, _, _ in streams), "device mismatch")

@@ -257,3 +257,21 @@ def test_cli_overwrites_stale_pass_on_failure(tmp_path):
     with pytest.raises(SystemExit) as exc:
         main(argv)
     assert exc.value.code != 0 and "empty" in json.loads(out.read_text())["error"]
+
+
+def test_prefill_zero_bytes_require_matching_cupti_and_do_not_excuse_steps(tmp_path):
+    paths = capture(tmp_path)
+    edit(paths,f'INSERT INTO {R} VALUES (1030,1031,{TID},1030,10,0,0)')
+    with pytest.raises(ValueError,match='matching prefill'):
+        verify(*paths)
+    log=json.loads(paths[2].read_text())
+    audit={k:log[k] for k in ('binary_sha256','revision','clip_sha256','device')}
+    log['prefill_audit']=dict(**audit,method='cupti-enter-v1',audit_sha256='a'*64,repeats=2,pattern='K0')
+    paths[2].write_text(json.dumps(log))
+    assert verify(*paths)['auxiliary_counts']['audited_prefill_zero_byte_memset_calls']==1
+    for k,v in [('pattern','0K'),('pattern','KS'),('repeats',1),('device','wrong')]:
+        paths[2].write_text(json.dumps(dict(log,prefill_audit={**log['prefill_audit'],k:v})))
+        with pytest.raises(ValueError): verify(*paths)
+    paths[2].write_text(json.dumps(log))
+    edit(paths,f'INSERT INTO {R} VALUES (4030,4031,{TID},4030,10,0,0)')
+    with pytest.raises(ValueError,match='unexpected cudaMemsetAsync'): verify(*paths)
