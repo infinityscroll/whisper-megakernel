@@ -6,7 +6,7 @@
 
 [Install on Linux](docs/install.md) · [File, PCM and endpoint example](docs/resident.md) · [Decoder controls](docs/resident.md#decoder-partition-control-b-only) · [Raw records](results/live/) · [Host integrations](docs/host-integrations.md)
 
-From a [prepared installation](docs/install.md), use `from whisper_megakernel import load; model = load()` once. The checked PRO default uses the short silent extension and the original direct decoder. The low-level `wmk.transcriber.Transcriber` keeps its original defaults. Feed `EndpointSession` a completed utterance in arbitrary chunks, or call `transcribe_file_result` directly. Both paths report EOT vs length stops. This is **not** causal streaming. Encoder, prefill and graph replay are separate from the direct cooperative kernel.
+From a [prepared installation](docs/install.md), use `from whisper_megakernel import load; model = load()` once. Run your worker with `"$app/scripts/dist-python.sh" /absolute/path/to/worker.py`. The checked PRO default uses the short silent extension and the original direct decoder. On a different CPU or math stack, [check mel parity](docs/install.md#check-the-short-frontend-on-this-cpu) first or explicitly use `load(frontend="eager")`. The low-level `wmk.transcriber.Transcriber` keeps its original defaults. Feed `EndpointSession` a completed utterance in arbitrary chunks, or call `transcribe_file_result` directly. Both paths report EOT vs length stops. This is **not** causal streaming. Encoder, prefill and graph replay are separate from the direct cooperative kernel.
 
 **Hardware:** measured on RTX PRO 6000 Blackwell Server Edition. The captured 32-node decoder beat the direct step on two development utterances. The 20% package comparison on an actual desktop RTX 5090 remains unverified.
 
@@ -27,6 +27,8 @@ The [six-mode study](docs/pro-pilot.md) put all engines in one Python process. F
 The first experiment [lost to faster-whisper](docs/first-study.md). A faster weight mapping also [failed a chain gate](docs/tuning.md). The selected schedule uses an order-preserving permutation instead; no numerical threshold was widened. This is a fixed batch-one research result, not a claim of general superiority or first publication.
 
 ## Use from Python
+
+The following is the earlier **checkout** API with the original eager frontend, not the selected resident factory.
 
 After [building the extension and preparing the weights](#real-audio), run `source scripts/env.sh` in the checkout. Load one model per worker, then reuse it:
 
@@ -73,6 +75,8 @@ scripts/report.sh
 `scripts/report.sh` regenerates the included PRO reports as well as `docs/report.md`. The latter is **only** for the separate 5090 target and correctly says “not run”.
 
 ## Real audio
+
+This earlier research workflow is **not** the resident build gate. For a resident worker, use [the installation guide](docs/install.md) instead. Export both settings before setup and keep them through launch: `export WMK_ROLE=development WMK_PRESET=ordered` on PRO, or `export WMK_ROLE=release WMK_PRESET=portable` on desktop. Changing only the role does not change the build preset.
 
 Use a **separate Linux checkout** and the [pinned environment and GPU instructions](docs/reproduction.md). This is a research target, not a portable CUDA wheel. Only one visible desktop GeForce RTX 5090 or one RTX PRO 6000 Blackwell for development. Requires native SM 120, cooperative launch, CUDA 13.2.2 development tools, PyTorch 2.15.0+cu132, FFmpeg and Nsight. Models are downloaded directly to that host and hash-verified before loading. No remote provisioning takes place.
 

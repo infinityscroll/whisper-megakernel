@@ -2,7 +2,7 @@
 
 Ship **source**, not a standalone Python wheel. Build on the target host. Keep `python/wmk/`, `manifests/`, the C++/CUDA build inputs, launchers and notices together. `scripts/dist.py` reads a literal allowlist of regular Git blobs at one `HEAD`, not your working files. It adds `.revision`; no Git history, checkpoints, audio, credentials, environment or binaries travel with it. The only historical output included is `results/optimized/demo.json` for the optional `examples/live_endpoint.py --recorded` CPU replay, **not inference**. Do not move the installation **after** setup: the venv, build link and library paths are host-local.
 
-[Measured outside-checkout Linux installation and first transcripts](resident.md) · The receipts identify the exact archives tested, not every subsequent commit.
+For measured Linux installation receipts and first transcripts, see `docs/resident.md` in the full checkout at the revision in `.revision`. The receipts identify the exact archives tested, not every subsequent commit.
 
 ## Make the archive
 
@@ -64,7 +64,7 @@ Use a **fresh extraction**, one visible `NVIDIA GeForce RTX 5090`, Linux x86-64,
 
 ## Separate PRO development checks
 
-Only for an authorized **RTX PRO 6000 Blackwell Server Edition**, in another fresh extraction and output directory. Use the same Linux image and tools, but record the observed host driver instead of applying the 5090 driver pin. Change both the exported role and the requested doctor role. Do **not** reuse these results as desktop qualification.
+Only for an authorized **RTX PRO 6000 Blackwell Server Edition**, in another fresh extraction and output directory. Use the same Linux image and tools, but record the observed host driver instead of applying the 5090 driver pin. Change both the exported role and the requested doctor role. Do **not** reuse these results as desktop qualification. If planning to check short mel, append `--both-debug` to the `dist-debug.py` command below to avoid fetching dev-clean twice.
 
 ```bash
 export WMK_ROLE=development WMK_PRESET=ordered  # retain the absolute WMK_DATA above
@@ -78,9 +78,27 @@ for encoder in openai faster-whisper; do
 done
 ```
 
+## Check the short frontend on this CPU
+
+Before using the ordered PRO OpenAI default on a different CPU or math stack, run this check from `caller/` after the pinned `setup.sh gpu`, **not** in the NumPy-only import environment. Use the same installation and interpreter as the worker. No additional packages, model weights, GPU execution or test-clean data are needed for this check.
+
+```bash
+"$app/scripts/dist-python.sh" "$app/scripts/dist-debug.py" --both-debug
+"$app/scripts/dist-python.sh" -m bench.short_mel "$PWD/short-mel.json"
+```
+
+The first command prepares just the two frozen dev-clean debug clips, fetching the verified dev-clean archive once if either is missing. Without `--both-debug` it still prepares only the doctor's short clip. The second command requires a **new** output path. Require exit zero, `status: PASS` and 346 matched arrays (both FP32 and FP16). This checks mel parity, not recognition. `load()` does not run this gate. If unchecked or failed, explicitly use `load(frontend='eager')` or `--frontend eager` instead of short; do not treat that as a short-path result.
+
 ## Run the selected application
 
-`from whisper_megakernel import load; engine = load()` performs an explicit build check. The qualified ordered PRO path selects `frontend='short'` with the OpenAI encoder. The release role starts with the unmodified `frontend='eager'` and portable control. Explicit overrides are not retried as another backend. See [the population and quality limits](whisper-release.md).
+`from whisper_megakernel import load; engine = load()` performs an explicit build check. The qualified ordered PRO path selects `frontend='short'` with the OpenAI encoder. The release role starts with the unmodified `frontend='eager'` and portable control. Explicit overrides are not retried as another backend. See `docs/whisper-release.md` in the full checkout for the population and quality limits.
+
+From `caller/`, keep the absolute `WMK_DATA` and the paired exports used to build (`WMK_ROLE=development WMK_PRESET=ordered` on PRO or `WMK_ROLE=release WMK_PRESET=portable` on desktop). After the checks above, try the paced endpoint example or run your own script through the launcher, not plain venv Python:
+
+```bash
+"$app/scripts/dist-python.sh" "$app/examples/live_endpoint.py" --encoder openai --chunk-samples 317
+# For your own Python file: "$app/scripts/dist-python.sh" /absolute/path/to/your_worker.py
+```
 
 ## Run your own worker on the desktop build
 

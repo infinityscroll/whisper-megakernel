@@ -14,7 +14,7 @@ REQUIRED = set('''
 LICENSE THIRD_PARTY.md docs/install.md CMakeLists.txt
 examples/live_endpoint.py results/optimized/demo.json
 scripts/setup.sh scripts/env.sh scripts/build.sh scripts/native.sh scripts/dist-python.sh scripts/doctor.sh
-scripts/dist-debug.py
+scripts/dist-debug.py bench/__init__.py bench/short_mel.py
 csrc/bindings.cpp csrc/decoder.cu csrc/decoder.h csrc/isa_probe.cu csrc/prefill_audit.cpp
 manifests/audio.json manifests/experiment.json manifests/models.json manifests/tokens.json
 manifests/source-hashes.json manifests/gpu.json manifests/gpu.lock

@@ -6,25 +6,29 @@
 
 ## Try a real recording
 
-Use the [independent Linux SM120 distribution](install.md) or a full checkout in its pinned image. Example for a development RTX PRO 6000 Blackwell Server Edition, not desktop qualification:
+For an **installed archive**, use the [outside-checkout commands](install.md#run-the-selected-application). The following commands start at the **full checkout root** in the pinned image. Example for a development RTX PRO 6000 Blackwell Server Edition, not desktop qualification:
 
 ```bash
+set -euo pipefail
 export WMK_DATA=/absolute/path/to/wmk-cache WMK_ROLE=development WMK_PRESET=ordered
 scripts/setup.sh gpu && scripts/build.sh
 scripts/dist-python.sh -m wmk.models
-scripts/dist-python.sh scripts/dist-debug.py
+scripts/dist-python.sh scripts/dist-debug.py --both-debug
 scripts/doctor.sh --role development --build-only
+# Before using short on a different CPU or math stack, require PASS (346 arrays; new output path).
+scripts/dist-python.sh -m bench.short_mel "$PWD/short-mel.json"
 scripts/dist-python.sh examples/live_endpoint.py --encoder openai --chunk-samples 317
 scripts/dist-python.sh examples/live_endpoint.py --encoder faster-whisper --chunk-samples 317
 ```
 
 **On a desktop GeForce RTX 5090**, start in a fresh directory with `WMK_ROLE=release WMK_PRESET=portable`, not the build script's ordered default. The portable control requests one CTA per detected SM and still checks cooperative capacity. See [install](install.md) for the driver and full verification. No desktop pass is implied by a working development GPU.
 
-```python
-from wmk.transcriber import Transcriber
-from wmk.endpoint import EndpointSession
+Use `scripts/dist-python.sh` to run the worker. `load()` chooses short for ordered PRO with OpenAI; it checks the build but does not run the [CPU gate](install.md#check-the-short-frontend-on-this-cpu). If unchecked or failed, explicitly request `load(frontend="eager")` or `--frontend eager`. The low-level `Transcriber()` still defaults to eager.
 
-engine = Transcriber(encoder="openai")               # resident; create once
+```python
+from whisper_megakernel import load, EndpointSession
+
+engine = load(encoder="openai")               # resident; create once
 text = engine.transcribe_file("utterance.flac")     # offline string API
 report = engine.transcribe_result(pcm, sample_rate=16000)
 print(report.text, report.stop_reason, report.decisions, report.truncated,
@@ -124,7 +128,8 @@ The [next trial](../python/wmk/short_mel.py) used **56 extra hops = 8,960 sample
 [Isolated pair](../results/live/board-b/frontend/screen/summary.json), one RTX PRO 6000 Blackwell Server Edition, `70f30488af60a521416114e481a340dfc739c593`. Two development clips, 12 paired timing blocks, 96 timed requests. Full-file median 125.07 → **119.85 ms** (4.17% reduction [3.81, 4.42]); identical-PCM 122.60 → **117.25 ms** (4.36% [3.90, 5.01]). The paired intervals are across timing blocks. They are not the 27-speaker result or the frozen desktop trial.
 
 ```bash
-# With the prepared development environment and verified debug audio
+# Full checkout only: the comparison harness is not part of the client archive.
+# With the prepared development environment and both verified debug clips
 source scripts/env.sh
 D="$WMK_RUN/short-screen"; mkdir -p "$D"
 "$PYTHON" -m bench.short_mel "$D/mels.json"
