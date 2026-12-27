@@ -1,0 +1,16 @@
+ordered grid, active/SM, registers: 564 3 70
+clock grid, active/SM, registers: 564 4 55
+p 4 n 10 cross_values cycles median 1251783.5 median share 17.18% top phase cross_values
+p 32 n 10 cross_values cycles median 1256979.0 median share 16.91% top phase cross_values
+p 128 n 10 cross_values cycles median 1254441.5 median share 16.61% top phase cross_values
+p 447 n 10 cross_values cycles median 1247073.0 median share 15.93% top phase cross_values
+PASS owners: grids 1..40, 564; larger grids add idle CTAs only
+PASS V: all offsets and ordered FMA operands; [188, 188, 188, 188, 187, 187, 187, 187] per column
+PASS: every half bit pattern in each pair position
+probability read expressions per layer (warp count): 60000 -> 8480
+rejected natural write with packed read
+rejected transpose incomplete tail
+rejected reverse packed halves
+rejected drop last position
+rejected no grid stride
+reorder / delayed half-cast counterexamples: 0 vs 0.000244140625 in both cases

@@ -1,0 +1,114 @@
+--- a/csrc/decoder.cu
++++ b/csrc/decoder.cu
+@@ -214,6 +214,11 @@
+     }
+ }
+
++// Optional, ordered VALUES8 cross attention only. No change to global KV.
++#ifndef WMK_PACK_CROSS_PROBS
++#define WMK_PACK_CROSS_PROBS 0
++#endif
++template<bool Pack = false>
+ __device__ __forceinline__ void probabilities(const half *scores, half *out, int length, float *buf) {
+     float m = -CUDART_INF_F;
+     for (int t = threadIdx.x; t < length; t += kThreads) m = fmaxf(m, f(scores[t]));
+@@ -221,7 +226,14 @@
+     float z = 0.f;
+     for (int t = threadIdx.x; t < length; t += kThreads) z += expf(f(scores[t]) - m);
+     float inv = 1.f / block_reduce(z, buf);
+-    for (int t = threadIdx.x; t < length; t += kThreads) out[t] = h(expf(f(scores[t]) - m) * inv);
++    for (int t = threadIdx.x; t < length; t += kThreads) {
++        // Transpose each complete 8x8 probability chunk at the final store.
++        // Pack requires nonaliasing scores and out. Keep the scalar tail intact.
++        int dst = t;
++        if constexpr (Pack)
++            if (t < 1472) dst = (t & ~63) + (t & 7)*8 + ((t >> 3) & 7);
++        out[dst] = h(expf(f(scores[t]) - m) * inv);
++    }
+ }
+
+ template<int W, int D, bool Cross>
+@@ -294,6 +306,10 @@
+     if constexpr (!private_self) grid.sync();
+     WMK_STAMP(phase);
+     constexpr bool local_probs = WMK_FUSED_PROBS && D >= WMK_TILE;
++    constexpr bool pack = WMK_PACK_CROSS_PROBS && Cross && W == 1280;
++    static_assert(!pack || (local_probs && D == 64 && WMK_TILE == 32 &&
++                  kThreads == 256 && WMK_VALUES8 && !WMK_SPLIT_V),
++                  "packed probabilities require ordered cross VALUES8");
+     if constexpr (!local_probs) {
+         for (int head = blockIdx.x; head < heads; head += gridDim.x) {
+             half *s = scores + head * length;
+@@ -337,7 +353,7 @@
+                 __syncthreads();
+                 s=probs;
+             }
+-            probabilities(s,probs,length,buf);
++            probabilities<pack>(s,probs,length,buf);
+             __syncthreads();
+             s = probs;
+         }
+@@ -350,11 +366,25 @@
+             for (int chunk = 0; chunk < 23; ++chunk) {
+                 uint4 r = reinterpret_cast<const uint4*>(v)[(chunk*8 + group)*W + col];
+                 unsigned pairs[4] = {r.x,r.y,r.z,r.w};
++                unsigned pp[4];
++                if constexpr (pack) {
++                    // Warp-uniform, aligned, CTA-local; published by the existing barrier.
++                    unsigned addr = static_cast<unsigned>(__cvta_generic_to_shared(
++                        s + chunk*64 + group*8));
++                    asm("ld.shared.v4.b32 {%0,%1,%2,%3}, [%4];"
++                        : "=r"(pp[0]), "=r"(pp[1]), "=r"(pp[2]), "=r"(pp[3])
++                        : "r"(addr) : "memory");
++                }
+                 #pragma unroll
+                 for (int j = 0; j < 4; ++j) {
+-                    int t = 64*chunk + group + j*16;
+-                    a = fmaf(f(s[t]), f(__ushort_as_half(pairs[j] & 65535)), a);
+-                    a = fmaf(f(s[t+8]), f(__ushort_as_half(pairs[j] >> 16)), a);
++                    if constexpr (pack) {
++                        a = fmaf(f(__ushort_as_half(pp[j] & 65535)), f(__ushort_as_half(pairs[j] & 65535)), a);
++                        a = fmaf(f(__ushort_as_half(pp[j] >> 16)), f(__ushort_as_half(pairs[j] >> 16)), a);
++                    } else {
++                        int t = 64*chunk + group + j*16;
++                        a = fmaf(f(s[t]), f(__ushort_as_half(pairs[j] & 65535)), a);
++                        a = fmaf(f(s[t+8]), f(__ushort_as_half(pairs[j] >> 16)), a);
++                    }
+                 }
+             }
+             for (int t = 1472 + group; t < 1500; t += 8) a = fmaf(f(s[t]), f(v[t*W+col]), a);
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -45,6 +45,8 @@
+ target_compile_definitions(_wmk PRIVATE WMK_KEY_TILE=$<BOOL:${WMK_KEY_TILE}>
+   WMK_NO_ALLOC=$<BOOL:${WMK_NO_ALLOC}> WMK_HINT=$<BOOL:${WMK_HINT}>)
+ set(WMK_GRID_FACTOR 3 CACHE STRING "Requested CTAs per detected SM, subject to occupancy")
++option(WMK_PACK_CROSS_PROBS "Trial: transpose CTA-local cross probabilities" OFF)
++target_compile_definitions(_wmk PRIVATE WMK_PACK_CROSS_PROBS=$<BOOL:${WMK_PACK_CROSS_PROBS}>)
+ option(WMK_VALUES8 "Vectorize cross V within an existing ordered group" ON)
+ if(NOT WMK_GRID_FACTOR MATCHES "^[123]$" OR (WMK_VALUES8 AND (NOT WMK_THREADS STREQUAL "256" OR NOT WMK_TILE STREQUAL "32")))
+   message(FATAL_ERROR "invalid grid or value layout")
+--- a/csrc/bindings.cpp
++++ b/csrc/bindings.cpp
+@@ -78,6 +78,7 @@
+ #if WMK_BALANCE_UP
+             "trial_balance_up"_a=true,
+ #endif
++            "trial_pack_cross_probs"_a=bool(WMK_PACK_CROSS_PROBS),
+             "keys4"_a=bool(WMK_KEYS4), "norm_early"_a=bool(WMK_NORM_EARLY), "local_self"_a=bool(WMK_LOCAL_SELF),
+             "paired_down"_a=bool(WMK_PAIR_DOWN), "striped_input"_a=bool(WMK_VECTOR_X), "split_v"_a=bool(WMK_SPLIT_V),
+             "fused_probabilities"_a=bool(WMK_FUSED_PROBS), "down_lookahead"_a=bool(WMK_DOWN_LOOKAHEAD),
+--- a/scripts/build.sh
++++ b/scripts/build.sh
+@@ -24,7 +24,10 @@
+ if [[ ${WMK_BALANCE_UP:-OFF} != OFF && -z ${WMK_TRIAL:-} ]]; then
+     echo 'MLP redistribution is a trial only; set a distinct WMK_TRIAL' >&2; exit 2
+ fi
+-cmake -DWMK_BALANCE_UP="${WMK_BALANCE_UP:-OFF}" -DWMK_NORM_EARLY="${WMK_NORM_EARLY:-$algorithm}" -DWMK_LOCAL_SELF="${WMK_LOCAL_SELF:-OFF}" \
++# This checkout is experimental, even for the disabled arm. No release symlinks.
++[[ ${WMK_PRESET:-} == ordered && ${WMK_TRIAL:-} =~ ^prob-(on|off)$ ]] || exit 2
++if [[ $WMK_TRIAL == prob-on ]]; then pack=ON; else pack=OFF; fi
++cmake -DWMK_PACK_CROSS_PROBS="$pack" -DWMK_BALANCE_UP="${WMK_BALANCE_UP:-OFF}" -DWMK_NORM_EARLY="${WMK_NORM_EARLY:-$algorithm}" -DWMK_LOCAL_SELF="${WMK_LOCAL_SELF:-OFF}" \
+     -DWMK_PAIR_DOWN="${WMK_PAIR_DOWN:-$algorithm}" -DWMK_VECTOR_X="${WMK_VECTOR_X:-OFF}" -DWMK_SPLIT_V="${WMK_SPLIT_V:-OFF}" \
+     -DWMK_FUSED_PROBS="${WMK_FUSED_PROBS:-$algorithm}" -DWMK_DOWN_LOOKAHEAD="${WMK_DOWN_LOOKAHEAD:-OFF}" \
+     -DWMK_KEYS4="${WMK_KEYS4:-OFF}" -DWMK_GRID_FACTOR="${WMK_GRID_FACTOR:-$factor}" -DWMK_VALUES8="${WMK_VALUES8:-$algorithm}" \
