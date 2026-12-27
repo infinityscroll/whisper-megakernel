@@ -8,7 +8,6 @@ from pathlib import Path
 from statistics import median
 
 import torch
-from faster_whisper.audio import pad_or_trim
 from faster_whisper.tokenizer import Tokenizer
 from whisper.normalizers import EnglishTextNormalizer
 
@@ -16,27 +15,14 @@ from wmk.audio import load_pcm
 from wmk.contract import clips, write_json, sha
 from wmk.holdout import HOLDOUT, files as holdout_files
 from wmk.environment import identity, configure
-from wmk.inference import Pipeline
+from wmk.ct2 import FromFeatures, encode_pcm
 from wmk.models import load_faster, load_openai
 from wmk.options import FASTER
 from .benchmark import rotate, wall, assert_verified
 
 
-class FromFeatures(Pipeline):
-    def _features(self, storage, phases):
-        # The StorageView remains alive through the complete synchronous decode.
-        # CT2 returns a ready buffer; wall() also waits on the whole device.
-        features=torch.as_tensor(storage,device='cuda')
-        if (features.shape!=(1,1500,1280) or features.dtype!=torch.float16
-                or features.data_ptr()!=storage.__cuda_array_interface__['data'][0]):
-            raise RuntimeError('expected a zero-copy FP16 CT2 view on this device')
-        return features
-
-
-def encode(fw,path):
-    features=fw.feature_extractor(load_pcm(path))
-    length=min(fw.feature_extractor.nb_max_frames,features.shape[-1]-1)
-    return fw.encode(pad_or_trim(features[:,:length]))
+def encode(fw, path):
+    return encode_pcm(fw, load_pcm(path))
 
 
 @torch.inference_mode()

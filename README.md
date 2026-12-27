@@ -14,6 +14,21 @@ The [six-mode study](docs/pro-pilot.md) put all engines in one Python process. F
 
 The first experiment [lost to faster-whisper](docs/first-study.md). A faster weight mapping also [failed a chain gate](docs/tuning.md). The selected schedule uses an order-preserving permutation instead; no numerical threshold was widened. This is a fixed batch-one research result, not a claim of general superiority or first publication.
 
+## Use from Python
+
+After [building the extension and preparing the weights](#real-audio), run `source scripts/env.sh` in the checkout. Load one model per worker, then reuse it:
+
+```python
+from wmk.transcriber import Transcriber
+
+asr = Transcriber()  # or Transcriber(encoder="faster-whisper")
+text = asr.transcribe_file("clip.wav")
+# For an existing mono float32 NumPy array:
+# text = asr.transcribe(samples, sample_rate=16000)
+```
+
+Both paths use the single-launch decoder. The optional hybrid reads the faster-whisper encoder’s GPU output directly, without replacing the installed CTranslate2 library. It needs **both** weight sets resident. One English clip per request, up to 30 seconds; no chunking, translation, word times or streaming API. [Integration notes and parity check](docs/clients.md) · [Voxtral BF16 counterpart](https://github.com/infinityscroll/voxtral-megakernel).
+
 ## What is fused?
 
 ```text

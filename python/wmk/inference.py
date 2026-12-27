@@ -16,7 +16,11 @@ from .runtime import LARGE, State, Workspace, Weights, step, _control
 
 def mel_for_file(path, loader=load_pcm):
     # Transcribe slices away the appended STFT region before padding in MEL space.
-    audio = loader(str(path))
+    return mel_for_pcm(loader(str(path)))
+
+
+def mel_for_pcm(audio):
+    """Use the same STFT boundary and mel padding for file and memory inputs."""
     check_audio(len(audio))
     mel = whisper.log_mel_spectrogram(audio, n_mels=128, padding=480000)
     content_frames = mel.shape[-1] - 3000
