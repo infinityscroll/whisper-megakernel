@@ -1,0 +1,778 @@
+{
+  "status": "PASS",
+  "qualified": false,
+  "scope": "debug cached decoder only",
+  "task": "trace",
+  "mode": "group8",
+  "probe": null,
+  "seed": 20261227,
+  "stage": "finished",
+  "harness_sha256": {
+    "python/wmk/schedules.py": "4b84c48f121926c647cabf7c947edcdc8a2831376de9c78824a8eec0d82732bf",
+    "python/wmk/doctor.py": "c592f4955c4e5581e3e0f6d1b1b9a9c562be03cfb97b283ea8bd91f361c439cf",
+    "python/wmk/runtime.py": "bf3aa3977f37864a855d840787e2b7d6ec88f18048d15f3745a80bbb22910596",
+    "python/wmk/inference.py": "623108eca6d7660a3907dd22a639d5587d4ccb8d6d6584e64d5bfa3420f49f5c",
+    "python/wmk/trace.py": "c07e0f84c4443b491bbd44925df60fe5c1f951fad428ad02e44261004928d412",
+    "bench/schedule_controls.py": "831fad1f6756967828ef4b1f517a941a2cd889492421e5ea51f021f81c726d32",
+    "bench/schedule_controls_device.py": "dc555b17dca40d9ab2309251296d5015d65840e29e9ab5160baa001e0d46f19a",
+    "bench/schedule_controls_trace.py": "a0e9c6a842fc7982465cdb9afe3436cd1d08767090deb176287711032eb3bc15",
+    "scripts/profile-controls.sh": "5b45d8e8715b2dd6712beda2b9f7dbbf80fe0372d18c687e950cf3d726677e0c",
+    "tests/gpu/test_schedule_controls_cuda.py": "9e3587934da3dfca3d43fc1d9c2c9d27b1546f6d8021d157f170e039f37e172b",
+    "bench/schedule_controls_counters.py": "704d29ad71ef42698204b3bd23cdb9d8cd95da1da6caa09c20ef444d15a1a0cb"
+  },
+  "portable_gates": null,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "role": "development",
+  "visible_gpus": 1,
+  "compute_capability": [
+    12,
+    0
+  ],
+  "revision": "e1b27e0e566a62b5f32f1faf27dff11b12d70ab7",
+  "binary_sha256": "93fc3a0487e146353a0af7b5d0988487b67efa480b890b07bb293b9ad3a0806e",
+  "preset": "ordered",
+  "plan": {
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "total_memory_bytes": 102038896640,
+    "sm_count": 188,
+    "compute_capability": [
+      12,
+      0
+    ],
+    "l2_bytes": 134217728,
+    "warp_size": 32,
+    "registers_per_sm": 65536,
+    "registers_per_block": 65536,
+    "shared_bytes_per_sm": 102400,
+    "shared_bytes_per_block": 49152,
+    "shared_optin_bytes": 101376,
+    "cooperative": true,
+    "threads": 256,
+    "value_tile": 32,
+    "load_bits": 128,
+    "grid": 564,
+    "keys4": false,
+    "norm_early": true,
+    "local_self": false,
+    "paired_down": true,
+    "striped_input": false,
+    "split_v": false,
+    "fused_probabilities": true,
+    "down_lookahead": false,
+    "values8": true,
+    "grid_factor": 3,
+    "key_tile": true,
+    "no_allocate": false,
+    "prefetch": false,
+    "local_norm": true,
+    "striped": true,
+    "unroll": 4,
+    "v_unroll": 1,
+    "clock_probe": false,
+    "active_per_sm": 3,
+    "dynamic_shared_bytes": 0,
+    "kernel_max_threads": 896,
+    "registers_per_thread": 70,
+    "kernel_shared_bytes": 7480,
+    "kernel_local_bytes": 0,
+    "kernel_const_bytes": 0,
+    "kernel_max_dynamic_bytes": 41672,
+    "binary_version": 120,
+    "ptx_version": 120
+  },
+  "extension": "/root/w3/.build/release.mNXXgyZl/_wmk.cpython-312-x86_64-linux-gnu.so",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "driver": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.10",
+  "model": {
+    "repo": "https://github.com/openai/whisper",
+    "revision": "31243bad24cc746f07d4c8bfdd2d974872cb1803",
+    "version": "20250625",
+    "url": "https://openaipublic.azureedge.net/main/whisper/models/e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb/large-v3.pt",
+    "sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb"
+  },
+  "math": {
+    "tf32": false,
+    "cudnn_tf32": false,
+    "reduced_precision_reduction": false,
+    "fp16_accumulation": false,
+    "cudnn_benchmark": false,
+    "flash_sdp": true,
+    "mem_efficient_sdp": true,
+    "math_sdp": true
+  },
+  "gates": {
+    "environment.json": "5802bbc0331c4174b15cde9fd25a99710adf095456a87ee9f9fe13549a4846d0",
+    "correctness.json": "a41b94313c79e61a1b8760078f085d296dda2246abc60e7975ef3cb1ba676688",
+    "fusion/evidence.json": "3e53a8d3b843ff55cd58a0042bd57cc533d3bbd68af624f6373c58ae6e782c69",
+    "memcheck.log": "abeaf30f63cb1aa9bbe8d938e5a3530195eebb81f52f67fdd6bce57b633d2376",
+    "synccheck.log": "2f925784d24b83c406d4ad9f9e6d910698912873981a5c0e816645ba97ad4021",
+    "trace-positive.json": "35be6dceb632da93632615734d7a1afd55cd9b131c65e8fdac48f5dbbac1b965",
+    "trace-negative.json": "56785c8edc098a633dbb5dd07efc4f7f4d7389d80e3b53b638c7c386790867f1",
+    "trace-reference.json": "c1758de33ad74330d0b07ad18c324a2b87f35fbd450ae93837d72cc4501ca821",
+    "trace-layerwise.json": "10ffc65292d15102196b02f9ae3a1434eaf1dd5162dbf5f4795c4ff7e87bc87b",
+    "trace-full.json": "b582c13b2c471d72f30ae410c075a4e942dba5fdddbb5ea15a75c4308089a14c"
+  },
+  "smoke_sha256": {
+    "pytest": "fa7580b3cd4f5362a4fc0f52aae3b736dbe6e2abc47947cd0db0ed7ffcd0f46c",
+    "memcheck": "b4eea91adaf31ff8652fd0f9a3ee4e1a7ff87f32320be9ba9f29e6bc8667c845",
+    "synccheck": "8da309fb78e771d06f89d5f5d99c81710c039997b7840bb9cf9bdbf06f3f5d0d"
+  },
+  "preflight_ms": 2140.197706,
+  "verify_ms": 1604.55675,
+  "load_ms": 6762.215171,
+  "pack_and_pipeline_ms": 106.965094,
+  "fixed_checks": [
+    {
+      "clip_id": "174-84280-0009",
+      "p": 4,
+      "forced": false,
+      "selected": 1128,
+      "oracle": {
+        "updated": {
+          "max_abs": 0.0029296875,
+          "rmse": 0.0003447740870123026,
+          "worst": [
+            16,
+            0,
+            633
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            3.814697265625e-06,
+            0.000244140625,
+            0.0009765625,
+            0.00048828125,
+            0.00048828125,
+            0.001953125,
+            0.001953125,
+            0.0009765625,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.00146484375,
+            0.001953125,
+            0.0029296875,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001708984375,
+            0.001953125,
+            0.002166748046875,
+            0.001953125,
+            0.001953125,
+            0.0029296875,
+            0.001953125,
+            0.00244140625,
+            0.001953125,
+            0.001953125,
+            0.002197265625,
+            0.001953125
+          ]
+        },
+        "hidden": {
+          "max_abs": 0.00341796875,
+          "rmse": 0.0002920597962675721,
+          "worst": [
+            31,
+            36
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            1.52587890625e-05,
+            0.0001220703125,
+            0.000244140625,
+            0.000244140625,
+            0.0003662109375,
+            0.00048828125,
+            0.0006103515625,
+            0.000732421875,
+            0.000732421875,
+            0.000732421875,
+            0.000732421875,
+            0.000732421875,
+            0.000732421875,
+            0.0009765625,
+            0.0009765625,
+            0.0009765625,
+            0.0009765625,
+            0.0010986328125,
+            0.0009765625,
+            0.0009765625,
+            0.001220703125,
+            0.001220703125,
+            0.00146484375,
+            0.001220703125,
+            0.00103759765625,
+            0.0009765625,
+            0.001220703125,
+            0.00146484375,
+            0.001953125,
+            0.0029296875,
+            0.0029296875,
+            0.00341796875
+          ]
+        },
+        "raw": {
+          "max_abs": 0.01171875,
+          "rmse": 0.004012561546650461,
+          "worst": [
+            2494
+          ]
+        },
+        "min_cosine": 0.9999990746979179,
+        "reference": 1128,
+        "actual": 1128,
+        "margin": 7.953125,
+        "failed": []
+      },
+      "raw_sha256": "9eee8f11b075295cbc02c72de8a84fa7584e0b299eae526dd95c4fd06186c4a4",
+      "k": {
+        "max_abs": 0.0029296875,
+        "rmse": 0.00043283022116310263,
+        "worst": [
+          16,
+          633
+        ]
+      },
+      "v": {
+        "max_abs": 0.00146484375,
+        "rmse": 0.00022449129559569395,
+        "worst": [
+          25,
+          1216
+        ]
+      }
+    },
+    {
+      "clip_id": "174-84280-0009",
+      "p": 32,
+      "forced": true,
+      "selected": 8589,
+      "oracle": {
+        "updated": {
+          "max_abs": 0.00390625,
+          "rmse": 0.00042152346898541174,
+          "worst": [
+            8,
+            0,
+            11
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            3.814697265625e-06,
+            0.00048828125,
+            0.0009765625,
+            0.00048828125,
+            0.0009765625,
+            0.001953125,
+            0.001953125,
+            0.0029296875,
+            0.00390625,
+            0.0029296875,
+            0.0029058456420898438,
+            0.001953125,
+            0.0029296875,
+            0.0029296875,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.0029296875,
+            0.002197265625,
+            0.00213623046875,
+            0.00390625,
+            0.0029296875,
+            0.0029296875,
+            0.0020751953125,
+            0.001953125,
+            0.001953125,
+            0.002197265625,
+            0.001953125
+          ]
+        },
+        "hidden": {
+          "max_abs": 0.004638671875,
+          "rmse": 0.00032374818626147874,
+          "worst": [
+            31,
+            1049
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            0.0001220703125,
+            0.000244140625,
+            0.000244140625,
+            0.00048828125,
+            0.000732421875,
+            0.000732421875,
+            0.000732421875,
+            0.0009765625,
+            0.0009765625,
+            0.0009765625,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.001220703125,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.001220703125,
+            0.0010986328125,
+            0.00146484375,
+            0.0015869140625,
+            0.001708984375,
+            0.00244140625,
+            0.00244140625,
+            0.004638671875
+          ]
+        },
+        "raw": {
+          "max_abs": 0.01171875,
+          "rmse": 0.0036188849484763263,
+          "worst": [
+            2477
+          ]
+        },
+        "min_cosine": 0.999998888129624,
+        "reference": 8589,
+        "actual": 8589,
+        "margin": 4.1484375,
+        "failed": []
+      },
+      "raw_sha256": "977837172790ede40bda4aeff9859020d43485130c6e01b06d603859d8fa6a9c",
+      "k": {
+        "max_abs": 0.00390625,
+        "rmse": 0.0005381867863937378,
+        "worst": [
+          8,
+          11
+        ]
+      },
+      "v": {
+        "max_abs": 0.001953125,
+        "rmse": 0.0002563572756177829,
+        "worst": [
+          25,
+          1272
+        ]
+      }
+    },
+    {
+      "clip_id": "174-84280-0009",
+      "p": 128,
+      "forced": true,
+      "selected": 1131,
+      "oracle": {
+        "updated": {
+          "max_abs": 0.0078125,
+          "rmse": 0.0005855646086712417,
+          "worst": [
+            8,
+            0,
+            1
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            0.00048828125,
+            0.0009765625,
+            0.0009765625,
+            0.0009765625,
+            0.001953125,
+            0.00390625,
+            0.005859375,
+            0.005859375,
+            0.0078125,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.004150390625,
+            0.005859375,
+            0.0029296875,
+            0.00390625,
+            0.0029296875,
+            0.002197265625,
+            0.0029296875,
+            0.00244140625,
+            0.001953125,
+            0.00390625,
+            0.00390625,
+            0.00244140625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.0029296875,
+            0.00390625,
+            0.00390625,
+            0.00244140625
+          ]
+        },
+        "hidden": {
+          "max_abs": 0.01171875,
+          "rmse": 0.0003906080300987652,
+          "worst": [
+            31,
+            1049
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            0.0001220703125,
+            0.000244140625,
+            0.000244140625,
+            0.00030517578125,
+            0.00048828125,
+            0.001373291015625,
+            0.0013885498046875,
+            0.001220703125,
+            0.0009765625,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.002197265625,
+            0.001953125,
+            0.001953125,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.001220703125,
+            0.00146484375,
+            0.00146484375,
+            0.001708984375,
+            0.001708984375,
+            0.001708984375,
+            0.00146484375,
+            0.00146484375,
+            0.001953125,
+            0.00244140625,
+            0.00244140625,
+            0.00439453125,
+            0.01171875
+          ]
+        },
+        "raw": {
+          "max_abs": 0.021240234375,
+          "rmse": 0.009236563980861172,
+          "worst": [
+            6900
+          ]
+        },
+        "min_cosine": 0.9999982714621861,
+        "reference": 1131,
+        "actual": 1131,
+        "margin": 6.9375,
+        "failed": []
+      },
+      "raw_sha256": "e3fbfefb71a383d3ca8c22205811803803f9de5d36bda13b8e5a57e80b8f5cb4",
+      "k": {
+        "max_abs": 0.0078125,
+        "rmse": 0.0007646097621001317,
+        "worst": [
+          8,
+          1
+        ]
+      },
+      "v": {
+        "max_abs": 0.002197265625,
+        "rmse": 0.00031803102609303526,
+        "worst": [
+          25,
+          1185
+        ]
+      }
+    },
+    {
+      "clip_id": "174-84280-0009",
+      "p": 447,
+      "forced": true,
+      "selected": 281,
+      "oracle": {
+        "updated": {
+          "max_abs": 0.005859375,
+          "rmse": 0.0006431382436128087,
+          "worst": [
+            25,
+            0,
+            539
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            0.001953125,
+            0.00048828125,
+            0.0009765625,
+            0.001953125,
+            0.001953125,
+            0.00390625,
+            0.001953125,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.001953125,
+            0.00390625,
+            0.002685546875,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.004150390625,
+            0.00390625,
+            0.00390625,
+            0.004150390625,
+            0.005859375,
+            0.00390625,
+            0.00390625,
+            0.00341796875,
+            0.0029296875,
+            0.00439453125,
+            0.0029296875
+          ]
+        },
+        "hidden": {
+          "max_abs": 0.005859375,
+          "rmse": 0.0003882785449920385,
+          "worst": [
+            19,
+            1203
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            0.000244140625,
+            0.00048828125,
+            0.00048828125,
+            0.0009765625,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.005859375,
+            0.005859375,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.0029296875,
+            0.0029296875,
+            0.00311279296875,
+            0.00299072265625,
+            0.002685546875,
+            0.0029296875,
+            0.0029296875,
+            0.00390625
+          ]
+        },
+        "raw": {
+          "max_abs": 0.015625,
+          "rmse": 0.004705369231164653,
+          "worst": [
+            355
+          ]
+        },
+        "min_cosine": 0.9999980096284594,
+        "reference": 281,
+        "actual": 281,
+        "margin": 7.015625,
+        "failed": []
+      },
+      "raw_sha256": "654366a6bddb0680c73af93a0532ff45cff95333eb72f51b8f9b7ea329b48873",
+      "k": {
+        "max_abs": 0.005859375,
+        "rmse": 0.0008463489119437779,
+        "worst": [
+          25,
+          539
+        ]
+      },
+      "v": {
+        "max_abs": 0.0029296875,
+        "rmse": 0.0003330872559049959,
+        "worst": [
+          21,
+          662
+        ]
+      }
+    }
+  ],
+  "chains": {
+    "174-84280-0009": {
+      "positions": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "input_ids": [
+        492,
+        1128,
+        8589,
+        281,
+        1677,
+        11,
+        293,
+        562,
+        321,
+        1131,
+        485
+      ],
+      "selected_ids": [
+        492,
+        1128,
+        8589,
+        281,
+        1677,
+        11,
+        293,
+        562,
+        321,
+        1131,
+        485,
+        50257
+      ],
+      "stop_reason": "eot",
+      "decisions": 12,
+      "steps": 11,
+      "text": "We never planned to meet, and when we met..."
+    }
+  },
+  "clips": {
+    "174-84280-0009": "8c4d188dccb3672dc1af51e52c08c01c82349f182babd0c47dd983711247f40c"
+  },
+  "slots_ms": 8.521726,
+  "captures": {
+    "observed": {
+      "warmup_ms": 9.060794,
+      "capture_and_inspect_ms": 3.324305,
+      "instantiate_ms": 4.263737,
+      "nodes_by_position": {
+        "4": 32,
+        "5": 32,
+        "6": 32,
+        "7": 32,
+        "8": 32,
+        "9": 32,
+        "10": 32,
+        "11": 32,
+        "12": 32,
+        "13": 32,
+        "14": 32,
+        "32": 32,
+        "128": 32,
+        "447": 32
+      }
+    },
+    "plain": {
+      "warmup_ms": 9.02479,
+      "capture_and_inspect_ms": 2.880548,
+      "instantiate_ms": 4.069108,
+      "nodes_by_position": {
+        "4": 32,
+        "5": 32,
+        "6": 32,
+        "7": 32,
+        "8": 32,
+        "9": 32,
+        "10": 32,
+        "11": 32,
+        "12": 32,
+        "13": 32,
+        "14": 32,
+        "32": 32,
+        "128": 32,
+        "447": 32
+      }
+    }
+  },
+  "memory_after_capture": {
+    "torch_peak_bytes": 9043453440,
+    "torch_reserved_peak_bytes": 9323937792,
+    "device_used_now_bytes": 10276306944
+  },
+  "replay_indexes": {
+    "174-84280-0009": "b618bcf8a5f7c9a8804cc5819af3fe64f7abbab39186aba300a5079f39fdf419"
+  },
+  "file_through_prefill_ms": {
+    "174-84280-0009": 538.651841
+  },
+  "validated_schedules": [
+    "full",
+    "group8",
+    "layerwise",
+    "graph32"
+  ],
+  "parity_replays": {
+    "4": 2,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "32": 1,
+    "128": 1,
+    "447": 1
+  },
+  "memory_after_checks": {
+    "torch_peak_bytes": 10608532480,
+    "torch_reserved_peak_bytes": 11039408128,
+    "device_used_now_bytes": 12071469056
+  },
+  "total_replays": {
+    "4": 2,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "32": 1,
+    "128": 1,
+    "447": 1
+  },
+  "memory_end": {
+    "torch_peak_bytes": 10608532480,
+    "torch_reserved_peak_bytes": 11039408128,
+    "device_used_now_bytes": 12071469056
+  }
+}

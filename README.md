@@ -1,5 +1,15 @@
 # whisper-megakernel
 
+## Use a resident large-v3 worker
+
+[Install on Linux](docs/install.md) · [File, PCM and endpoint example](docs/resident.md) · [Decoder controls](docs/resident.md#decoder-partition-control-b-only) · [Raw records](results/live/) · [Host integrations](docs/host-integrations.md)
+
+Load `wmk.transcriber.Transcriber` once. Feed `EndpointSession` a completed utterance in arbitrary chunks, or call `transcribe_file_result` directly. Both paths report EOT vs length stops. This is **not** causal streaming. Encoder, prefill and graph replay are separate from the direct cooperative kernel.
+
+**Hardware:** measured on RTX PRO 6000 Blackwell Server Edition. The captured 32-node decoder beat the direct step on two development utterances. The 20% package comparison on an actual desktop RTX 5090 remains unverified.
+
+## Earlier file and decoder study
+
 **One direct cooperative CUDA launch per cached Whisper large-v3 step worked.** On one NVIDIA RTX PRO 6000 Blackwell Server Edition the optimized wrapper beat the stock faster-whisper file API on all 32 independent dev-clean clips. With separate Python workers, warm median file-to-text latency was **102.11 vs 126.47 ms: 19.26% lower (1.239×)**. The 95% paired speaker interval was 16.88–22.79%. Both produced identical normalized transcripts and **20 errors in 735 words (2.72% WER)**. The point estimate misses 20% in this more conservative check.
 
 The [six-mode study](docs/pro-pilot.md) put all engines in one Python process. Full ranked first in both repeats, but the measured lead over the package was much larger there: **101.06 vs 188.20 ms, 46.30% lower** (1.862×). The [separate-worker check](docs/ct2.md) was added after the first repeat to test this sensitivity. The package's file loader explicitly triggers garbage collection. We did not isolate that cost. **No desktop RTX 5090 or test-clean result is claimed.**

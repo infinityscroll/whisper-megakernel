@@ -1,0 +1,18 @@
+{
+  "whisper-plugin.log": {
+    "output": [
+      "CPU conversion 16000 -> 16000 Hz: 3cb0969c9a99f0124d8f9a7eacfaedbc3ed641dfbffc29a176e039caa680d086",
+      "CPU conversion 8000 -> 16000 Hz: 8131677c1ed078e09c4fec4673379e6b263b8434cd038db1e64b4f5be56fe024",
+      "whisper (plugin == file): We never planned to meet, and when we met..."
+    ],
+    "log_sha256": "5527b96af4b232bb386b693c1c29f51a397b9060915e5aff1904ee13880704f5"
+  },
+  "whisper-ct2-plugin.log": {
+    "output": [
+      "CPU conversion 16000 -> 16000 Hz: 3cb0969c9a99f0124d8f9a7eacfaedbc3ed641dfbffc29a176e039caa680d086",
+      "CPU conversion 8000 -> 16000 Hz: 8131677c1ed078e09c4fec4673379e6b263b8434cd038db1e64b4f5be56fe024",
+      "whisper-ct2 (plugin == file): We never planned to meet, and when we met..."
+    ],
+    "log_sha256": "2b83a9bf14e9484b6c0e062c2cf821ac9ce7bdd131b25786418a373f7aee3a40"
+  }
+}

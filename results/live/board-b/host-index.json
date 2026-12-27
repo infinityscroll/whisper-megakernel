@@ -1,0 +1,17 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "host_driver": "ae4950a99eb50ff9bea20749ca78301e0871dfed8f69e51d1038278b18683168",
+  "host_python_lock": "d27acb47570d2a921251c1be9c3976beae1aa51e055486b95ed1c82324f300a5",
+  "integration_sources": "335bd41490e0fdaba5f912f169ffe39db96ff9ff7872635a9e5427dba0d40023",
+  "raw_bundle": "fa10d61faeea889fce5d7e6946c20f4ccacef71e8651210a39dcd56aa22b877a",
+  "realtime": "7228262e97f30063027695345395497ea49e8013",
+  "revision": "e1b27e0e566a62b5f32f1faf27dff11b12d70ab7",
+  "scope": "Board B. Real CUDA correctness and IPC only. Other build jobs running. Not latency, uptake or an upstream release.",
+  "sha256": {
+    "hosts/eval.json": "42f252ee8fd5fbd5af31d68c150f92c4927d982552c13217e6334942d1165760",
+    "hosts/plugin.json": "2b8040117daa7d9d2e78663aa7bb73223d1d5c7a39fbf44d20efc26ed2b4304f",
+    "hosts/recorder.json": "16c6fa0eeeb136f90073f596f4039a4a9b4a201838c90d777e447f2ff432349e"
+  },
+  "source_date": "2026-12-27",
+  "ultraeval": "af08c094711f2bf2f01a58fedf37c27e792ee528"
+}

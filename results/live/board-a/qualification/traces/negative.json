@@ -1,0 +1,29 @@
+{
+  "mode": "full",
+  "input_ids": [
+    3,
+    4
+  ],
+  "selected_ids": [
+    3,
+    4,
+    50257
+  ],
+  "positions": [
+    4,
+    5
+  ],
+  "stop_reason": "eot",
+  "synthetic": true,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "role": "development",
+  "visible_gpus": 1,
+  "compute_capability": [
+    12,
+    0
+  ],
+  "revision": "adfe6db420eb0b298b45765f1182959843434e1b",
+  "binary_sha256": "4c0d5e9d7e3fb780dd65607300ced1ddfa82d9af83845e309cd8a0a58a10a538",
+  "clip_sha256": "387c4116c7869068fa9be10c786e4db5fe862fe4b64c5c4841640ff473a91aab",
+  "nsys_version": "NVIDIA Nsight Systems version 2025.6.3.541-256337736014v0"
+}

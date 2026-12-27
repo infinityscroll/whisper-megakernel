@@ -1,0 +1,778 @@
+{
+  "status": "PASS",
+  "qualified": false,
+  "scope": "debug cached decoder only",
+  "task": "trace",
+  "mode": "group8",
+  "probe": null,
+  "seed": 20261227,
+  "stage": "finished",
+  "harness_sha256": {
+    "python/wmk/schedules.py": "4b84c48f121926c647cabf7c947edcdc8a2831376de9c78824a8eec0d82732bf",
+    "python/wmk/doctor.py": "c592f4955c4e5581e3e0f6d1b1b9a9c562be03cfb97b283ea8bd91f361c439cf",
+    "python/wmk/runtime.py": "bf3aa3977f37864a855d840787e2b7d6ec88f18048d15f3745a80bbb22910596",
+    "python/wmk/inference.py": "623108eca6d7660a3907dd22a639d5587d4ccb8d6d6584e64d5bfa3420f49f5c",
+    "python/wmk/trace.py": "c07e0f84c4443b491bbd44925df60fe5c1f951fad428ad02e44261004928d412",
+    "bench/schedule_controls.py": "831fad1f6756967828ef4b1f517a941a2cd889492421e5ea51f021f81c726d32",
+    "bench/schedule_controls_device.py": "dc555b17dca40d9ab2309251296d5015d65840e29e9ab5160baa001e0d46f19a",
+    "bench/schedule_controls_trace.py": "f9ee278434aabd082a618b10d0ba8c600dcdb6e998540465c8de6719c3338400",
+    "scripts/profile-controls.sh": "986f247f69a3666a6d5d57be145c5f115821c5806d9540f899290a4550f7f9fc",
+    "tests/gpu/test_schedule_controls_cuda.py": "9e3587934da3dfca3d43fc1d9c2c9d27b1546f6d8021d157f170e039f37e172b",
+    "bench/schedule_controls_counters.py": "704d29ad71ef42698204b3bd23cdb9d8cd95da1da6caa09c20ef444d15a1a0cb"
+  },
+  "portable_gates": null,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "role": "development",
+  "visible_gpus": 1,
+  "compute_capability": [
+    12,
+    0
+  ],
+  "revision": "adfe6db420eb0b298b45765f1182959843434e1b",
+  "binary_sha256": "4c0d5e9d7e3fb780dd65607300ced1ddfa82d9af83845e309cd8a0a58a10a538",
+  "preset": "ordered",
+  "plan": {
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "total_memory_bytes": 102038896640,
+    "sm_count": 188,
+    "compute_capability": [
+      12,
+      0
+    ],
+    "l2_bytes": 134217728,
+    "warp_size": 32,
+    "registers_per_sm": 65536,
+    "registers_per_block": 65536,
+    "shared_bytes_per_sm": 102400,
+    "shared_bytes_per_block": 49152,
+    "shared_optin_bytes": 101376,
+    "cooperative": true,
+    "threads": 256,
+    "value_tile": 32,
+    "load_bits": 128,
+    "grid": 564,
+    "keys4": false,
+    "norm_early": true,
+    "local_self": false,
+    "paired_down": true,
+    "striped_input": false,
+    "split_v": false,
+    "fused_probabilities": true,
+    "down_lookahead": false,
+    "values8": true,
+    "grid_factor": 3,
+    "key_tile": true,
+    "no_allocate": false,
+    "prefetch": false,
+    "local_norm": true,
+    "striped": true,
+    "unroll": 4,
+    "v_unroll": 1,
+    "clock_probe": false,
+    "active_per_sm": 3,
+    "dynamic_shared_bytes": 0,
+    "kernel_max_threads": 896,
+    "registers_per_thread": 70,
+    "kernel_shared_bytes": 7480,
+    "kernel_local_bytes": 0,
+    "kernel_const_bytes": 0,
+    "kernel_max_dynamic_bytes": 41672,
+    "binary_version": 120,
+    "ptx_version": 120
+  },
+  "extension": "/root/w1/.build/release.suhUXWFz/_wmk.cpython-312-x86_64-linux-gnu.so",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "driver": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.10",
+  "model": {
+    "repo": "https://github.com/openai/whisper",
+    "revision": "31243bad24cc746f07d4c8bfdd2d974872cb1803",
+    "version": "20250625",
+    "url": "https://openaipublic.azureedge.net/main/whisper/models/e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb/large-v3.pt",
+    "sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb"
+  },
+  "math": {
+    "tf32": false,
+    "cudnn_tf32": false,
+    "reduced_precision_reduction": false,
+    "fp16_accumulation": false,
+    "cudnn_benchmark": false,
+    "flash_sdp": true,
+    "mem_efficient_sdp": true,
+    "math_sdp": true
+  },
+  "gates": {
+    "environment.json": "6e1300e5c89ac24a3e6fce5ddba5704002814971c5b33ec472a0711cd57bba1b",
+    "correctness.json": "d4b53db5ac0e5875828d2886fb8c6348898ca7c5a5954b8a96700eecedb18077",
+    "fusion/evidence.json": "314cd7933a7ea61af9b05b1968bc01028b519bf56e84f365d99816d8ab36be8a",
+    "memcheck.log": "b083ef32d51db0e4ad1ee978fe0e4fd4976653fc2e09db8e5dade5ba6db05358",
+    "synccheck.log": "ff745129a97d1a8fcdcad02239a8087cd591fd2d333d4edcfc45a6f54e0af04f",
+    "trace-positive.json": "553502435a49897675d89f61b2e8c86ce45fd20ead1b0ab9a615558b25233e5c",
+    "trace-negative.json": "b5b14d7f1c64798fad33d0cc62128738eb5b232e2fce5ce037d8ad67aa80bd49",
+    "trace-reference.json": "82e24d3d3d12d6237bc39987bef6949ebc31af3a3dc018476e3a59ef6671d46f",
+    "trace-layerwise.json": "13c13ea96f5d93f7a8b9bc897449c2ea86880c767d95f84f53a3100e8367d948",
+    "trace-full.json": "7ff578f809cf4d85988b1c3045342dee99e7d15bbf163ee758ffe6059cc334cc"
+  },
+  "smoke_sha256": {
+    "pytest": "ccc775c74db914f3e7924847afaa6b1d44bf0c185419f414336e4bafdf78e33b",
+    "memcheck": "286f85089e8e1a1f574d27289b5038dab4de117c0b9509b92f0ae5b01e37abf2",
+    "synccheck": "3445dee96428f9849e9adcbcbb044c7f14aec0aa2f7a2195e7c4dc25c324c533"
+  },
+  "preflight_ms": 1952.552704,
+  "verify_ms": 1537.1254239999998,
+  "load_ms": 6748.6543759999995,
+  "pack_and_pipeline_ms": 111.974786,
+  "fixed_checks": [
+    {
+      "clip_id": "174-84280-0009",
+      "p": 4,
+      "forced": false,
+      "selected": 1128,
+      "oracle": {
+        "updated": {
+          "max_abs": 0.0029296875,
+          "rmse": 0.0003447740870123026,
+          "worst": [
+            16,
+            0,
+            633
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            3.814697265625e-06,
+            0.000244140625,
+            0.0009765625,
+            0.00048828125,
+            0.00048828125,
+            0.001953125,
+            0.001953125,
+            0.0009765625,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.00146484375,
+            0.001953125,
+            0.0029296875,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001708984375,
+            0.001953125,
+            0.002166748046875,
+            0.001953125,
+            0.001953125,
+            0.0029296875,
+            0.001953125,
+            0.00244140625,
+            0.001953125,
+            0.001953125,
+            0.002197265625,
+            0.001953125
+          ]
+        },
+        "hidden": {
+          "max_abs": 0.00341796875,
+          "rmse": 0.0002920597962675721,
+          "worst": [
+            31,
+            36
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            1.52587890625e-05,
+            0.0001220703125,
+            0.000244140625,
+            0.000244140625,
+            0.0003662109375,
+            0.00048828125,
+            0.0006103515625,
+            0.000732421875,
+            0.000732421875,
+            0.000732421875,
+            0.000732421875,
+            0.000732421875,
+            0.000732421875,
+            0.0009765625,
+            0.0009765625,
+            0.0009765625,
+            0.0009765625,
+            0.0010986328125,
+            0.0009765625,
+            0.0009765625,
+            0.001220703125,
+            0.001220703125,
+            0.00146484375,
+            0.001220703125,
+            0.00103759765625,
+            0.0009765625,
+            0.001220703125,
+            0.00146484375,
+            0.001953125,
+            0.0029296875,
+            0.0029296875,
+            0.00341796875
+          ]
+        },
+        "raw": {
+          "max_abs": 0.01171875,
+          "rmse": 0.004012561546650461,
+          "worst": [
+            2494
+          ]
+        },
+        "min_cosine": 0.9999990746979179,
+        "reference": 1128,
+        "actual": 1128,
+        "margin": 7.953125,
+        "failed": []
+      },
+      "raw_sha256": "9eee8f11b075295cbc02c72de8a84fa7584e0b299eae526dd95c4fd06186c4a4",
+      "k": {
+        "max_abs": 0.0029296875,
+        "rmse": 0.00043283022116310263,
+        "worst": [
+          16,
+          633
+        ]
+      },
+      "v": {
+        "max_abs": 0.00146484375,
+        "rmse": 0.00022449129559569395,
+        "worst": [
+          25,
+          1216
+        ]
+      }
+    },
+    {
+      "clip_id": "174-84280-0009",
+      "p": 32,
+      "forced": true,
+      "selected": 8589,
+      "oracle": {
+        "updated": {
+          "max_abs": 0.00390625,
+          "rmse": 0.00042152346898541174,
+          "worst": [
+            8,
+            0,
+            11
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            3.814697265625e-06,
+            0.00048828125,
+            0.0009765625,
+            0.00048828125,
+            0.0009765625,
+            0.001953125,
+            0.001953125,
+            0.0029296875,
+            0.00390625,
+            0.0029296875,
+            0.0029058456420898438,
+            0.001953125,
+            0.0029296875,
+            0.0029296875,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.0029296875,
+            0.002197265625,
+            0.00213623046875,
+            0.00390625,
+            0.0029296875,
+            0.0029296875,
+            0.0020751953125,
+            0.001953125,
+            0.001953125,
+            0.002197265625,
+            0.001953125
+          ]
+        },
+        "hidden": {
+          "max_abs": 0.004638671875,
+          "rmse": 0.00032374818626147874,
+          "worst": [
+            31,
+            1049
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            0.0001220703125,
+            0.000244140625,
+            0.000244140625,
+            0.00048828125,
+            0.000732421875,
+            0.000732421875,
+            0.000732421875,
+            0.0009765625,
+            0.0009765625,
+            0.0009765625,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.001220703125,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.001220703125,
+            0.0010986328125,
+            0.00146484375,
+            0.0015869140625,
+            0.001708984375,
+            0.00244140625,
+            0.00244140625,
+            0.004638671875
+          ]
+        },
+        "raw": {
+          "max_abs": 0.01171875,
+          "rmse": 0.0036188849484763263,
+          "worst": [
+            2477
+          ]
+        },
+        "min_cosine": 0.999998888129624,
+        "reference": 8589,
+        "actual": 8589,
+        "margin": 4.1484375,
+        "failed": []
+      },
+      "raw_sha256": "977837172790ede40bda4aeff9859020d43485130c6e01b06d603859d8fa6a9c",
+      "k": {
+        "max_abs": 0.00390625,
+        "rmse": 0.0005381867863937378,
+        "worst": [
+          8,
+          11
+        ]
+      },
+      "v": {
+        "max_abs": 0.001953125,
+        "rmse": 0.0002563572756177829,
+        "worst": [
+          25,
+          1272
+        ]
+      }
+    },
+    {
+      "clip_id": "174-84280-0009",
+      "p": 128,
+      "forced": true,
+      "selected": 1131,
+      "oracle": {
+        "updated": {
+          "max_abs": 0.0078125,
+          "rmse": 0.0005855646086712417,
+          "worst": [
+            8,
+            0,
+            1
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            0.00048828125,
+            0.0009765625,
+            0.0009765625,
+            0.0009765625,
+            0.001953125,
+            0.00390625,
+            0.005859375,
+            0.005859375,
+            0.0078125,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.004150390625,
+            0.005859375,
+            0.0029296875,
+            0.00390625,
+            0.0029296875,
+            0.002197265625,
+            0.0029296875,
+            0.00244140625,
+            0.001953125,
+            0.00390625,
+            0.00390625,
+            0.00244140625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.0029296875,
+            0.00390625,
+            0.00390625,
+            0.00244140625
+          ]
+        },
+        "hidden": {
+          "max_abs": 0.01171875,
+          "rmse": 0.0003906080300987652,
+          "worst": [
+            31,
+            1049
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            0.0001220703125,
+            0.000244140625,
+            0.000244140625,
+            0.00030517578125,
+            0.00048828125,
+            0.001373291015625,
+            0.0013885498046875,
+            0.001220703125,
+            0.0009765625,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.002197265625,
+            0.001953125,
+            0.001953125,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.001220703125,
+            0.00146484375,
+            0.00146484375,
+            0.001708984375,
+            0.001708984375,
+            0.001708984375,
+            0.00146484375,
+            0.00146484375,
+            0.001953125,
+            0.00244140625,
+            0.00244140625,
+            0.00439453125,
+            0.01171875
+          ]
+        },
+        "raw": {
+          "max_abs": 0.021240234375,
+          "rmse": 0.009236563980861172,
+          "worst": [
+            6900
+          ]
+        },
+        "min_cosine": 0.9999982714621861,
+        "reference": 1131,
+        "actual": 1131,
+        "margin": 6.9375,
+        "failed": []
+      },
+      "raw_sha256": "e3fbfefb71a383d3ca8c22205811803803f9de5d36bda13b8e5a57e80b8f5cb4",
+      "k": {
+        "max_abs": 0.0078125,
+        "rmse": 0.0007646097621001317,
+        "worst": [
+          8,
+          1
+        ]
+      },
+      "v": {
+        "max_abs": 0.002197265625,
+        "rmse": 0.00031803102609303526,
+        "worst": [
+          25,
+          1185
+        ]
+      }
+    },
+    {
+      "clip_id": "174-84280-0009",
+      "p": 447,
+      "forced": true,
+      "selected": 281,
+      "oracle": {
+        "updated": {
+          "max_abs": 0.005859375,
+          "rmse": 0.0006431382436128087,
+          "worst": [
+            25,
+            0,
+            539
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            0.001953125,
+            0.00048828125,
+            0.0009765625,
+            0.001953125,
+            0.001953125,
+            0.00390625,
+            0.001953125,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.001953125,
+            0.00390625,
+            0.002685546875,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.004150390625,
+            0.00390625,
+            0.00390625,
+            0.004150390625,
+            0.005859375,
+            0.00390625,
+            0.00390625,
+            0.00341796875,
+            0.0029296875,
+            0.00439453125,
+            0.0029296875
+          ]
+        },
+        "hidden": {
+          "max_abs": 0.005859375,
+          "rmse": 0.0003882785449920385,
+          "worst": [
+            19,
+            1203
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            0.000244140625,
+            0.00048828125,
+            0.00048828125,
+            0.0009765625,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.005859375,
+            0.005859375,
+            0.00390625,
+            0.00390625,
+            0.00390625,
+            0.0029296875,
+            0.0029296875,
+            0.00311279296875,
+            0.00299072265625,
+            0.002685546875,
+            0.0029296875,
+            0.0029296875,
+            0.00390625
+          ]
+        },
+        "raw": {
+          "max_abs": 0.015625,
+          "rmse": 0.004705369231164653,
+          "worst": [
+            355
+          ]
+        },
+        "min_cosine": 0.9999980096284594,
+        "reference": 281,
+        "actual": 281,
+        "margin": 7.015625,
+        "failed": []
+      },
+      "raw_sha256": "654366a6bddb0680c73af93a0532ff45cff95333eb72f51b8f9b7ea329b48873",
+      "k": {
+        "max_abs": 0.005859375,
+        "rmse": 0.0008463489119437779,
+        "worst": [
+          25,
+          539
+        ]
+      },
+      "v": {
+        "max_abs": 0.0029296875,
+        "rmse": 0.0003330872559049959,
+        "worst": [
+          21,
+          662
+        ]
+      }
+    }
+  ],
+  "chains": {
+    "174-84280-0009": {
+      "positions": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "input_ids": [
+        492,
+        1128,
+        8589,
+        281,
+        1677,
+        11,
+        293,
+        562,
+        321,
+        1131,
+        485
+      ],
+      "selected_ids": [
+        492,
+        1128,
+        8589,
+        281,
+        1677,
+        11,
+        293,
+        562,
+        321,
+        1131,
+        485,
+        50257
+      ],
+      "stop_reason": "eot",
+      "decisions": 12,
+      "steps": 11,
+      "text": "We never planned to meet, and when we met..."
+    }
+  },
+  "clips": {
+    "174-84280-0009": "8c4d188dccb3672dc1af51e52c08c01c82349f182babd0c47dd983711247f40c"
+  },
+  "slots_ms": 8.449997,
+  "captures": {
+    "observed": {
+      "warmup_ms": 9.110022,
+      "capture_and_inspect_ms": 3.761353,
+      "instantiate_ms": 4.323444,
+      "nodes_by_position": {
+        "4": 32,
+        "5": 32,
+        "6": 32,
+        "7": 32,
+        "8": 32,
+        "9": 32,
+        "10": 32,
+        "11": 32,
+        "12": 32,
+        "13": 32,
+        "14": 32,
+        "32": 32,
+        "128": 32,
+        "447": 32
+      }
+    },
+    "plain": {
+      "warmup_ms": 9.041231,
+      "capture_and_inspect_ms": 3.141535,
+      "instantiate_ms": 4.118471,
+      "nodes_by_position": {
+        "4": 32,
+        "5": 32,
+        "6": 32,
+        "7": 32,
+        "8": 32,
+        "9": 32,
+        "10": 32,
+        "11": 32,
+        "12": 32,
+        "13": 32,
+        "14": 32,
+        "32": 32,
+        "128": 32,
+        "447": 32
+      }
+    }
+  },
+  "memory_after_capture": {
+    "torch_peak_bytes": 9043453440,
+    "torch_reserved_peak_bytes": 9323937792,
+    "device_used_now_bytes": 10276306944
+  },
+  "replay_indexes": {
+    "174-84280-0009": "e2db2f157a33fcaaa7650cd0997353e319273d0879639fed845adadcf5e8a002"
+  },
+  "file_through_prefill_ms": {
+    "174-84280-0009": 538.002475
+  },
+  "validated_schedules": [
+    "full",
+    "group8",
+    "layerwise",
+    "graph32"
+  ],
+  "parity_replays": {
+    "4": 2,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "32": 1,
+    "128": 1,
+    "447": 1
+  },
+  "memory_after_checks": {
+    "torch_peak_bytes": 10608532480,
+    "torch_reserved_peak_bytes": 11039408128,
+    "device_used_now_bytes": 12071469056
+  },
+  "total_replays": {
+    "4": 2,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "32": 1,
+    "128": 1,
+    "447": 1
+  },
+  "memory_end": {
+    "torch_peak_bytes": 10608532480,
+    "torch_reserved_peak_bytes": 11039408128,
+    "device_used_now_bytes": 12071469056
+  }
+}

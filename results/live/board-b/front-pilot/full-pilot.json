@@ -1,0 +1,500 @@
+{
+  "scope": "same model, in-process PCM diagnostic, not isolated production timing",
+  "pilot": true,
+  "status": "PASS",
+  "driver_sha256": "da0b863668e17f07f35b986ceb4a7beb3d670aa800ce274cd444e4001c7ea5ad",
+  "build": {
+    "root": "/root/w5",
+    "client": "/root/w5/python/wmk/transcriber.py",
+    "endpoint": "/root/w5/python/wmk/endpoint.py",
+    "python": "3.12.3",
+    "revision": "70edf329d8494c40c520cce433760f876e963a3c",
+    "data": "/root/data-wmk",
+    "lock_sha256": "e51ab75d9508ee237da6322d42a5badfc47f5308e3d526791e1f474fe92d6d4f",
+    "manifest_sha256": "902937852e27b7c65e4db738af1589f82b12bb03f0eb888b9e9f4aec34cc431b",
+    "ct2_cublas_search_result": "/root/w0/.venv/lib/python3.12/site-packages/nvidia/cublas/lib/libcublas.so.12",
+    "role": "development",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "visible_gpus": 1,
+    "driver": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.10",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "cudnn": 92600,
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Fri_May_08_10:53:34_AM_PDT_2026\nCuda compilation tools, release 13.2, V13.2.86\nBuild cuda_13.2.r13.2/compiler.37953736_0",
+    "nsys": "NVIDIA Nsight Systems version 2025.6.3.541-256337736014v0",
+    "preset": "ordered",
+    "plan": {
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_memory_bytes": 102038896640,
+      "sm_count": 188,
+      "compute_capability": [
+        12,
+        0
+      ],
+      "l2_bytes": 134217728,
+      "warp_size": 32,
+      "registers_per_sm": 65536,
+      "registers_per_block": 65536,
+      "shared_bytes_per_sm": 102400,
+      "shared_bytes_per_block": 49152,
+      "shared_optin_bytes": 101376,
+      "cooperative": true,
+      "threads": 256,
+      "value_tile": 32,
+      "load_bits": 128,
+      "grid": 564,
+      "keys4": false,
+      "norm_early": true,
+      "local_self": false,
+      "paired_down": true,
+      "striped_input": false,
+      "split_v": false,
+      "fused_probabilities": true,
+      "down_lookahead": false,
+      "values8": true,
+      "grid_factor": 3,
+      "key_tile": true,
+      "no_allocate": false,
+      "prefetch": false,
+      "local_norm": true,
+      "striped": true,
+      "unroll": 4,
+      "v_unroll": 1,
+      "clock_probe": false,
+      "active_per_sm": 3,
+      "dynamic_shared_bytes": 0,
+      "kernel_max_threads": 896,
+      "registers_per_thread": 70,
+      "kernel_shared_bytes": 7480,
+      "kernel_local_bytes": 0,
+      "kernel_const_bytes": 0,
+      "kernel_max_dynamic_bytes": 41672,
+      "binary_version": 120,
+      "ptx_version": 120
+    },
+    "math": {
+      "tf32": false,
+      "cudnn_tf32": false,
+      "reduced_precision_reduction": false,
+      "fp16_accumulation": false,
+      "cudnn_benchmark": false,
+      "flash_sdp": true,
+      "mem_efficient_sdp": true,
+      "math_sdp": true
+    },
+    "sources": {
+      "whisper/__init__.py": "79ecbed714783b6230931a3dba6d5da6d386e2d44f9fc27256e4fc72751e1f62",
+      "whisper/model.py": "473491a97554ad1d0beaaef6fe91d965f12785b466b93ebb61024307b50ad683",
+      "whisper/decoding.py": "94084fedc5af74cabf8e1883a85552700057081f00ea669ad49435ecb29039db",
+      "whisper/transcribe.py": "848b82877500d6fb8f0b91bee7a08ac67ef670a113591d11b494848d263ad0f6",
+      "faster_whisper/transcribe.py": "5d5ffb00018561d3d529b2c72e1d9f5fff055bea725f3cccc7c6c67f5cc8ffe4"
+    },
+    "build_flags": {
+      "WMK_GRID_FACTOR": 3,
+      "WMK_CLOCKS": false,
+      "WMK_THREADS": 256,
+      "WMK_TILE": 32,
+      "WMK_STRIPES": true
+    },
+    "extension": "/root/w5/.build/release.5wQUjQNd/_wmk.cpython-312-x86_64-linux-gnu.so",
+    "binary_sha256": "a40490aada75355dfa3bb96480ba84a040e1e2726691082c085b537a231882a9",
+    "build_script_sha256": "f9d23ce44c36db354712c8a92ba9133ba5df6c86020089e9fd500c7bd8fac7f5",
+    "model_revisions": {
+      "openai": "31243bad24cc746f07d4c8bfdd2d974872cb1803",
+      "faster-whisper": "65882eee9f5cdbeeb2d877f1131d48cf241b327d",
+      "ctranslate2": "9682411cc1fe1251617838ea02e70fa91112159b",
+      "systran": "edaa852ec7e145841d8ffdb056a99866b5f0a478"
+    }
+  },
+  "decoder": "full",
+  "graph": {
+    "stages": {
+      "encoder": {
+        "nodes": {
+          "kernel": 950
+        },
+        "warm_ms": 880.358301,
+        "capture_first_replay_ms": 33.31098
+      },
+      "prefill": {
+        "nodes": {
+          "kernel": 1485,
+          "memcpy": 64
+        },
+        "warm_ms": 302.440139,
+        "capture_first_replay_ms": 82.675145
+      }
+    },
+    "requests": 9
+  },
+  "gates": {
+    "174-84280-0009": {
+      "text": "We never planned to meet, and when we met...",
+      "selected_ids": [
+        492,
+        1128,
+        8589,
+        281,
+        1677,
+        11,
+        293,
+        562,
+        321,
+        1131,
+        485,
+        50257
+      ],
+      "decisions": 12,
+      "steps": 11,
+      "stop_reason": "eot"
+    },
+    "1673-143396-0006": {
+      "text": "nor could it seem strange or incredible that the first of these ons the logos or word of god of the same substance with the father should descend upon earth to deliver the human race from vice and error and to conduct them in the paths of life and immortality",
+      "selected_ids": [
+        6051,
+        727,
+        309,
+        1643,
+        5861,
+        420,
+        4651,
+        300,
+        264,
+        700,
+        295,
+        613,
+        18818,
+        264,
+        40654,
+        420,
+        1349,
+        295,
+        3044,
+        295,
+        264,
+        912,
+        12961,
+        365,
+        264,
+        3086,
+        820,
+        16333,
+        3564,
+        4120,
+        281,
+        4239,
+        264,
+        1952,
+        4569,
+        490,
+        11964,
+        293,
+        6713,
+        293,
+        281,
+        6018,
+        552,
+        294,
+        264,
+        14518,
+        295,
+        993,
+        293,
+        44817,
+        1860,
+        50257
+      ],
+      "decisions": 52,
+      "steps": 51,
+      "stop_reason": "eot"
+    }
+  },
+  "input_hashes": {
+    "174-84280-0009": "8c4d188dccb3672dc1af51e52c08c01c82349f182babd0c47dd983711247f40c",
+    "1673-143396-0006": "c505126094ba9bfc874b2a34994cf7426ff926e33681046a0eeaa27567dfad72"
+  },
+  "cases": {
+    "174-84280-0009": [
+      {
+        "pair": 0,
+        "arm": "graph",
+        "pcm_ms": 96.013565
+      },
+      {
+        "pair": 0,
+        "arm": "eager",
+        "pcm_ms": 110.348022
+      }
+    ],
+    "1673-143396-0006": [
+      {
+        "pair": 0,
+        "arm": "eager",
+        "pcm_ms": 380.528187
+      },
+      {
+        "pair": 0,
+        "arm": "graph",
+        "pcm_ms": 327.275503
+      }
+    ]
+  },
+  "profile": [
+    {
+      "phase": "audio",
+      "stream_ms": 6.578080177307129,
+      "host_ms": 6.505087
+    },
+    {
+      "phase": "encoder",
+      "stream_ms": 14.25376033782959,
+      "host_ms": 0.063855
+    },
+    {
+      "phase": "prefill",
+      "stream_ms": 8.192704200744629,
+      "host_ms": 0.022353
+    },
+    {
+      "phase": "filter:0",
+      "stream_ms": 0.0077760000713169575,
+      "host_ms": 0.039969
+    },
+    {
+      "phase": "stop_wait",
+      "stream_ms": 0.034752000123262405,
+      "host_ms": 22.265116
+    },
+    {
+      "phase": "select:0",
+      "stream_ms": 0.05632000043988228,
+      "host_ms": 22.320428
+    },
+    {
+      "phase": "decoder_step:0",
+      "stream_ms": 3.110975980758667,
+      "host_ms": 0.106298
+    },
+    {
+      "phase": "filter:1",
+      "stream_ms": 0.004832000005990267,
+      "host_ms": 0.02662
+    },
+    {
+      "phase": "stop_wait",
+      "stream_ms": 0.017696000635623932,
+      "host_ms": 2.961377
+    },
+    {
+      "phase": "select:1",
+      "stream_ms": 0.03814399987459183,
+      "host_ms": 2.986375
+    },
+    {
+      "phase": "decoder_step:1",
+      "stream_ms": 3.0018560886383057,
+      "host_ms": 0.039068
+    },
+    {
+      "phase": "filter:2",
+      "stream_ms": 0.004832000005990267,
+      "host_ms": 0.01298
+    },
+    {
+      "phase": "stop_wait",
+      "stream_ms": 0.02067199908196926,
+      "host_ms": 2.945244
+    },
+    {
+      "phase": "select:2",
+      "stream_ms": 0.040672000497579575,
+      "host_ms": 2.96317
+    },
+    {
+      "phase": "decoder_step:2",
+      "stream_ms": 2.994271993637085,
+      "host_ms": 0.02697
+    },
+    {
+      "phase": "filter:3",
+      "stream_ms": 0.004832000005990267,
+      "host_ms": 0.009163
+    },
+    {
+      "phase": "stop_wait",
+      "stream_ms": 0.01235199999064207,
+      "host_ms": 2.946896
+    },
+    {
+      "phase": "select:3",
+      "stream_ms": 0.03244800120592117,
+      "host_ms": 2.964331
+    },
+    {
+      "phase": "decoder_step:3",
+      "stream_ms": 2.9847359657287598,
+      "host_ms": 0.023625
+    },
+    {
+      "phase": "filter:4",
+      "stream_ms": 0.004767999984323978,
+      "host_ms": 0.007911
+    },
+    {
+      "phase": "stop_wait",
+      "stream_ms": 0.015359999611973763,
+      "host_ms": 2.944812
+    },
+    {
+      "phase": "select:4",
+      "stream_ms": 0.03519999980926514,
+      "host_ms": 2.962268
+    },
+    {
+      "phase": "decoder_step:4",
+      "stream_ms": 2.991487979888916,
+      "host_ms": 0.024576
+    },
+    {
+      "phase": "filter:5",
+      "stream_ms": 0.004832000005990267,
+      "host_ms": 0.007962
+    },
+    {
+      "phase": "stop_wait",
+      "stream_ms": 0.012415999546647072,
+      "host_ms": 2.949079
+    },
+    {
+      "phase": "select:5",
+      "stream_ms": 0.03340800106525421,
+      "host_ms": 2.966124
+    },
+    {
+      "phase": "decoder_step:5",
+      "stream_ms": 3.0024640560150146,
+      "host_ms": 0.023995
+    },
+    {
+      "phase": "filter:6",
+      "stream_ms": 0.004863999783992767,
+      "host_ms": 0.007682
+    },
+    {
+      "phase": "stop_wait",
+      "stream_ms": 52.360511779785156,
+      "host_ms": 55.277524
+    },
+    {
+      "phase": "select:6",
+      "stream_ms": 52.38371276855469,
+      "host_ms": 55.327368
+    },
+    {
+      "phase": "decoder_step:6",
+      "stream_ms": 3.027776002883911,
+      "host_ms": 0.045387
+    },
+    {
+      "phase": "filter:7",
+      "stream_ms": 0.004767999984323978,
+      "host_ms": 0.025247
+    },
+    {
+      "phase": "stop_wait",
+      "stream_ms": 0.014368000440299511,
+      "host_ms": 2.950181
+    },
+    {
+      "phase": "select:7",
+      "stream_ms": 0.03513599932193756,
+      "host_ms": 2.974416
+    },
+    {
+      "phase": "decoder_step:7",
+      "stream_ms": 3.0073599815368652,
+      "host_ms": 0.025628
+    },
+    {
+      "phase": "filter:8",
+      "stream_ms": 0.00470399996265769,
+      "host_ms": 0.009224
+    },
+    {
+      "phase": "stop_wait",
+      "stream_ms": 0.014047999866306782,
+      "host_ms": 2.960256
+    },
+    {
+      "phase": "select:8",
+      "stream_ms": 0.03372799977660179,
+      "host_ms": 2.978423
+    },
+    {
+      "phase": "decoder_step:8",
+      "stream_ms": 3.0088319778442383,
+      "host_ms": 0.027721
+    },
+    {
+      "phase": "filter:9",
+      "stream_ms": 0.00470399996265769,
+      "host_ms": 0.008353
+    },
+    {
+      "phase": "stop_wait",
+      "stream_ms": 0.02070399932563305,
+      "host_ms": 2.969659
+    },
+    {
+      "phase": "select:9",
+      "stream_ms": 0.04131200164556503,
+      "host_ms": 2.987105
+    },
+    {
+      "phase": "decoder_step:9",
+      "stream_ms": 3.0088961124420166,
+      "host_ms": 0.025297
+    },
+    {
+      "phase": "filter:10",
+      "stream_ms": 0.004736000206321478,
+      "host_ms": 0.008332
+    },
+    {
+      "phase": "stop_wait",
+      "stream_ms": 0.019519999623298645,
+      "host_ms": 2.970401
+    },
+    {
+      "phase": "select:10",
+      "stream_ms": 0.03948799893260002,
+      "host_ms": 2.989028
+    },
+    {
+      "phase": "decoder_step:10",
+      "stream_ms": 3.00598406791687,
+      "host_ms": 0.022923
+    },
+    {
+      "phase": "filter:11",
+      "stream_ms": 0.00470399996265769,
+      "host_ms": 0.008082
+    },
+    {
+      "phase": "stop_wait",
+      "stream_ms": 0.016767999157309532,
+      "host_ms": 2.969329
+    },
+    {
+      "phase": "select:11",
+      "stream_ms": 0.03619199991226196,
+      "host_ms": 2.986384
+    }
+  ],
+  "torch_peak_bytes": 11226118144,
+  "device_used_bytes": 13658947584
+}

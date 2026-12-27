@@ -1,0 +1,106 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "revision": "e1b27e0e566a62b5f32f1faf27dff11b12d70ab7",
+  "binary_sha256": "93fc3a0487e146353a0af7b5d0988487b67efa480b890b07bb293b9ad3a0806e",
+  "role": "development",
+  "visible_gpus": 1,
+  "compute_capability": [
+    12,
+    0
+  ],
+  "preset": "ordered",
+  "captures": [
+    {
+      "p": 4,
+      "clip_id": "1673-143396-0006",
+      "forced": false,
+      "metrics": {
+        "dram__bytes_op_read.sum": 1849704704.0,
+        "dram__bytes_op_write.sum": 5523968.0,
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": 38.57,
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": 7.4,
+        "sm__warps_active.avg.pct_of_peak_sustained_active": 49.83,
+        "smsp__warps_eligible.avg.per_cycle_active": 0.07,
+        "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 59.79,
+        "smsp__warp_issue_stalled_membar_per_warp_active.pct": 0.43,
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 32.71,
+        "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 1.51,
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0
+      },
+      "ncu_sha256": "4845d10303ce96a8ae1d00034a6d00a2d01479d28f2848bd7fcff8e90510b90d",
+      "csv_sha256": "6a9e1e81b7304cfdd53ac2d15ecf92694ca6fbb21e328d6c09af1e021d523801",
+      "log_sha256": "0e0ad87c834b5ba1f5614b55c78913a9dcdfc15becfdb1ce0c7abde3e3f48ae8"
+    },
+    {
+      "p": 32,
+      "clip_id": "1673-143396-0006",
+      "forced": false,
+      "metrics": {
+        "dram__bytes_op_read.sum": 1853704960.0,
+        "dram__bytes_op_write.sum": 5573888.0,
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": 38.66,
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": 7.32,
+        "sm__warps_active.avg.pct_of_peak_sustained_active": 49.49,
+        "smsp__warps_eligible.avg.per_cycle_active": 0.07,
+        "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 59.69,
+        "smsp__warp_issue_stalled_membar_per_warp_active.pct": 0.43,
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 32.8,
+        "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 1.51,
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0
+      },
+      "ncu_sha256": "afe31e8b03c4bbe1d5de586869d455f5ff737f013a0d0af4a900f19175d88ac6",
+      "csv_sha256": "2c7fce4739d4f3cf4ea72b3465d5c86f70fe30fcc00db64c92ec73dd5c5509df",
+      "log_sha256": "a09f8eaf1ac754e525be1109c0150df6857b0508f79fe703f0474439e935b6e4"
+    },
+    {
+      "p": 128,
+      "clip_id": "1673-143396-0006",
+      "forced": true,
+      "metrics": {
+        "dram__bytes_op_read.sum": 1870680576.0,
+        "dram__bytes_op_write.sum": 5657856.0,
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": 38.73,
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": 7.41,
+        "sm__warps_active.avg.pct_of_peak_sustained_active": 49.96,
+        "smsp__warps_eligible.avg.per_cycle_active": 0.08,
+        "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 59.57,
+        "smsp__warp_issue_stalled_membar_per_warp_active.pct": 0.43,
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 32.96,
+        "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 1.54,
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0
+      },
+      "ncu_sha256": "5aae454970580830fd12c1b8be5fbfeeddd2766285f77a9490c3f1bcb27fd4be",
+      "csv_sha256": "d8162e7665056ed3a37e3953abdd3732e32b1f0d79898675fc237aa7f6097c72",
+      "log_sha256": "d09e2f792abf8761ae9917b7e3af2bbeb54430dd200bce7fdfe9053beec1a657"
+    },
+    {
+      "p": 447,
+      "clip_id": "1673-143396-0006",
+      "forced": true,
+      "metrics": {
+        "dram__bytes_op_read.sum": 1921695488.0,
+        "dram__bytes_op_write.sum": 5489408.0,
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": 37.97,
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": 7.58,
+        "sm__warps_active.avg.pct_of_peak_sustained_active": 50.03,
+        "smsp__warps_eligible.avg.per_cycle_active": 0.08,
+        "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 59.51,
+        "smsp__warp_issue_stalled_membar_per_warp_active.pct": 0.42,
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 32.85,
+        "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 1.6,
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0
+      },
+      "ncu_sha256": "589c772995689cdb9fbe7657b23e9f43da9d155539c510e8248ba1d9873103a6",
+      "csv_sha256": "625e9dcbd347ff41092583ac1d1b61bb4861e06b694c1c0a86bb3118eb645dfc",
+      "log_sha256": "a229631d767aac8cb2d046fa1aceffe0037f6b2943b64c2419a8ebd57235cfee"
+    }
+  ],
+  "mode": "full",
+  "clock_control": "none",
+  "qualified": false,
+  "scope": "debug direct-step counters; not timing"
+}

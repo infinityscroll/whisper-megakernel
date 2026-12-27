@@ -1,0 +1,25 @@
+{
+  "status": "FAIL",
+  "qualified": false,
+  "scope": "debug cached decoder only",
+  "task": "probe",
+  "mode": null,
+  "probe": 4,
+  "seed": 20261227,
+  "stage": "preflight",
+  "harness_sha256": {
+    "python/wmk/schedules.py": "4b84c48f121926c647cabf7c947edcdc8a2831376de9c78824a8eec0d82732bf",
+    "python/wmk/doctor.py": "c592f4955c4e5581e3e0f6d1b1b9a9c562be03cfb97b283ea8bd91f361c439cf",
+    "python/wmk/runtime.py": "bf3aa3977f37864a855d840787e2b7d6ec88f18048d15f3745a80bbb22910596",
+    "python/wmk/inference.py": "623108eca6d7660a3907dd22a639d5587d4ccb8d6d6584e64d5bfa3420f49f5c",
+    "python/wmk/trace.py": "c07e0f84c4443b491bbd44925df60fe5c1f951fad428ad02e44261004928d412",
+    "bench/schedule_controls.py": "831fad1f6756967828ef4b1f517a941a2cd889492421e5ea51f021f81c726d32",
+    "bench/schedule_controls_device.py": "dc555b17dca40d9ab2309251296d5015d65840e29e9ab5160baa001e0d46f19a",
+    "bench/schedule_controls_trace.py": "f9ee278434aabd082a618b10d0ba8c600dcdb6e998540465c8de6719c3338400",
+    "scripts/profile-controls.sh": "986f247f69a3666a6d5d57be145c5f115821c5806d9540f899290a4550f7f9fc",
+    "tests/gpu/test_schedule_controls_cuda.py": "9e3587934da3dfca3d43fc1d9c2c9d27b1546f6d8021d157f170e039f37e172b",
+    "bench/schedule_controls_counters.py": "704d29ad71ef42698204b3bd23cdb9d8cd95da1da6caa09c20ef444d15a1a0cb"
+  },
+  "portable_gates": null,
+  "error": "ValueError: missing or reordered library path; use scripts/dist-python.sh"
+}

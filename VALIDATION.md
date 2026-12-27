@@ -1,6 +1,12 @@
 # Validation ledger · 2026-12-27 UTC
 
-**PRO 6000 comparison COMPLETE.** Full ranked first among the six measured paths in both independent-speaker repeats, same normalized outputs. **20% development criterion:** HIT in the primary shared interpreter (46.30% lower median), MISSED by the post-hoc independent workers (19.26%) and shared input loader (13.71%). **Desktop RTX 5090 comparison BLOCKED, stretch UNVERIFIED, v1 unverified.** No 5090, 4090 or Ada timings. No paid machine remains running.
+## Resident application follow-up
+
+[Measurements, commands, failures and limits](docs/resident.md) · [Board A](results/live/board-a/index.json) · [Board B](results/live/board-b/index.json). Two physical RTX PRO 6000 Blackwell Server Edition GPUs used **sequentially**. Keep the visits separate. Neither is an RTX 5090. A completed application smoke is not a release pass.
+
+## Historical studies
+
+**PRO 6000 comparison COMPLETE.** Full ranked first among the six measured paths in both independent-speaker repeats, same normalized outputs. **20% development criterion:** HIT in the primary shared interpreter (46.30% lower median), MISSED by the post-hoc independent workers (19.26%) and shared input loader (13.71%). **Desktop RTX 5090 comparison BLOCKED, stretch UNVERIFIED, v1 unverified.** No 5090, 4090 or Ada timings. The original study ended after off-host verification.
 
 `D` = one NVIDIA RTX PRO 6000 Blackwell Server Edition, Linux x86-64, driver 620.70.10, SM 120, CUDA 13.2.2, PyTorch 2.15.0+cu132, Nsight Systems 2025.6.3.541. `O` = `results/optimized/`. Frozen implementation `f706316601942f55272ca30ac0ec93e519f5085d`, shared binary `1d8abba8a65e7b359aac52561cf54356c5d5a9339a87a2f9e895833214c0cf69`. Later report/analysis commits do not change this binary.
 

@@ -1,0 +1,90 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "role": "development",
+  "visible_gpus": 1,
+  "compute_capability": [
+    12,
+    0
+  ],
+  "revision": "adfe6db420eb0b298b45765f1182959843434e1b",
+  "binary_sha256": "4c0d5e9d7e3fb780dd65607300ced1ddfa82d9af83845e309cd8a0a58a10a538",
+  "plan": "fusion",
+  "repeat": 0,
+  "cold_ms": {
+    "reference": 10257.519953,
+    "layerwise": 10257.519953,
+    "full": 10257.519953
+  },
+  "pack_ms": 249.927486,
+  "matched": false,
+  "comparable": false,
+  "validation": {
+    "reference": "PASS",
+    "layerwise": "PASS",
+    "full": "PASS"
+  },
+  "options": {
+    "decode": {
+      "language": "en",
+      "task": "transcribe",
+      "temperature": 0.0,
+      "without_timestamps": true,
+      "suppress_blank": true,
+      "beam_size": null,
+      "best_of": null,
+      "patience": null,
+      "prefix": null,
+      "fp16": true,
+      "suppress_tokens": "-1",
+      "prompt": null,
+      "sample_len": null
+    },
+    "transcribe": {
+      "language": "en",
+      "task": "transcribe",
+      "temperature": 0.0,
+      "without_timestamps": true,
+      "suppress_blank": true,
+      "beam_size": null,
+      "best_of": null,
+      "patience": null,
+      "prefix": null,
+      "condition_on_previous_text": false,
+      "initial_prompt": null,
+      "word_timestamps": false,
+      "no_speech_threshold": null,
+      "compression_ratio_threshold": null,
+      "fp16": true,
+      "suppress_tokens": "-1",
+      "logprob_threshold": null,
+      "verbose": null
+    },
+    "faster": {
+      "language": "en",
+      "task": "transcribe",
+      "temperature": 0.0,
+      "without_timestamps": true,
+      "suppress_blank": true,
+      "beam_size": 1,
+      "best_of": 1,
+      "patience": 1,
+      "prefix": null,
+      "condition_on_previous_text": false,
+      "initial_prompt": null,
+      "word_timestamps": false,
+      "no_speech_threshold": null,
+      "compression_ratio_threshold": null,
+      "suppress_tokens": [
+        -1
+      ],
+      "vad_filter": false,
+      "log_prob_threshold": null,
+      "max_new_tokens": null,
+      "hotwords": null
+    }
+  },
+  "manifest_sha256": "7dbba1fceb3bccea9f6a648068b0ba10995dd0d2ee89cbee4de6a68aa783164b",
+  "wrapper_pcm": "PyAV s16 mono 16k, per-file",
+  "status": "PASS",
+  "bandwidth_gbs": 1484.709332954814
+}

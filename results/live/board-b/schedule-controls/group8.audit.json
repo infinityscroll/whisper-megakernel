@@ -1,0 +1,37 @@
+{
+  "mode": "group8",
+  "raw_sha256": "472eb45ce197013f5f41aec87c8681822faa611e8e95059bb554afd248da2af0",
+  "sqlite_sha256": "d5ca4ad3088a66a1c8f5604c852c9784ca6868670b91bd822040517d418a600b",
+  "log_sha256": "38654a2e727546e2a32f261f49660712e9fa08bf2d2bb1a7e27a699de5ff2288",
+  "schema": "3.24.8",
+  "positions": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "graph_ids": [],
+  "counts": {
+    "filter_copy": 12,
+    "filter_kernel": 13,
+    "select_kernel": 12,
+    "select_copy": 12,
+    "decoder_kernel": 44
+  },
+  "active_ns_by_kind": {
+    "filter_copy": 13056,
+    "filter_kernel": 17792,
+    "select_kernel": 130272,
+    "select_copy": 8608,
+    "decoder_kernel": 33079447
+  },
+  "gpu_union_ns": 33249175,
+  "gpu_span_ns": 34300503
+}

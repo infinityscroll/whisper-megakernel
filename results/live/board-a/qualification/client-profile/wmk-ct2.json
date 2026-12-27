@@ -1,0 +1,167 @@
+{
+  "clip_id": "174-84280-0009",
+  "clip_sha256": "8c4d188dccb3672dc1af51e52c08c01c82349f182babd0c47dd983711247f40c",
+  "worker": {
+    "mode": "wmk-ct2",
+    "graph_capture_ms": 0.0,
+    "build": {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "role": "development",
+      "visible_gpus": 1,
+      "compute_capability": [
+        12,
+        0
+      ],
+      "revision": "adfe6db420eb0b298b45765f1182959843434e1b",
+      "binary_sha256": "4c0d5e9d7e3fb780dd65607300ced1ddfa82d9af83845e309cd8a0a58a10a538",
+      "plan": {
+        "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "total_memory_bytes": 102038896640,
+        "sm_count": 188,
+        "compute_capability": [
+          12,
+          0
+        ],
+        "l2_bytes": 134217728,
+        "warp_size": 32,
+        "registers_per_sm": 65536,
+        "registers_per_block": 65536,
+        "shared_bytes_per_sm": 102400,
+        "shared_bytes_per_block": 49152,
+        "shared_optin_bytes": 101376,
+        "cooperative": true,
+        "threads": 256,
+        "value_tile": 32,
+        "load_bits": 128,
+        "grid": 564,
+        "keys4": false,
+        "norm_early": true,
+        "local_self": false,
+        "paired_down": true,
+        "striped_input": false,
+        "split_v": false,
+        "fused_probabilities": true,
+        "down_lookahead": false,
+        "values8": true,
+        "grid_factor": 3,
+        "key_tile": true,
+        "no_allocate": false,
+        "prefetch": false,
+        "local_norm": true,
+        "striped": true,
+        "unroll": 4,
+        "v_unroll": 1,
+        "clock_probe": false,
+        "active_per_sm": 3,
+        "dynamic_shared_bytes": 0,
+        "kernel_max_threads": 896,
+        "registers_per_thread": 70,
+        "kernel_shared_bytes": 7480,
+        "kernel_local_bytes": 0,
+        "kernel_const_bytes": 0,
+        "kernel_max_dynamic_bytes": 41672,
+        "binary_version": 120,
+        "ptx_version": 120
+      },
+      "preset": "ordered"
+    },
+    "init_ms": 12412.308299,
+    "digest_scans": [
+      {
+        "file": "large-v3.pt",
+        "sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb",
+        "ms": 1537.141315
+      },
+      {
+        "file": "config.json",
+        "sha256": "a9306624f5ec14270a014b647e5c316b6e03a662c369758d1b90697a7b0655b9",
+        "ms": 0.421904
+      },
+      {
+        "file": "preprocessor_config.json",
+        "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+        "ms": 0.083213
+      },
+      {
+        "file": "tokenizer.json",
+        "sha256": "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca",
+        "ms": 1.557283
+      },
+      {
+        "file": "vocabulary.json",
+        "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1",
+        "ms": 0.698503
+      },
+      {
+        "file": "model.bin",
+        "sha256": "69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1",
+        "ms": 1665.705897
+      }
+    ],
+    "init_excluding_checksums_ms": 9206.700184000001,
+    "modules": {
+      "torch": true,
+      "whisper": true,
+      "ctranslate2": true,
+      "faster_whisper": true
+    },
+    "gc_tracked_after_load": 278470
+  },
+  "profiled": {
+    "mode": "wmk-ct2",
+    "start_ns": 1581201199254,
+    "end_ns": 1581286670846,
+    "latency_ms": 85.471592,
+    "output": {
+      "text": "We never planned to meet, and when we met...",
+      "selected_ids": [
+        492,
+        1128,
+        8589,
+        281,
+        1677,
+        11,
+        293,
+        562,
+        321,
+        1131,
+        485,
+        50257
+      ],
+      "output_ids": [
+        492,
+        1128,
+        8589,
+        281,
+        1677,
+        11,
+        293,
+        562,
+        321,
+        1131,
+        485
+      ],
+      "stop_reason": "eot",
+      "decisions": 12,
+      "steps": 11,
+      "truncated": false,
+      "cap": 224,
+      "mode": "full",
+      "backend": "faster-whisper",
+      "prompt": [
+        50258,
+        50259,
+        50360,
+        50364
+      ],
+      "timings_ms": {
+        "file_read": 1.335625,
+        "input": 0.045317,
+        "lock_wait": 0.003646,
+        "decode": 83.97597,
+        "total": 85.360558
+      }
+    },
+    "torch_peak_mib": 8086.3427734375
+  }
+}

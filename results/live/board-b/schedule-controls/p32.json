@@ -1,0 +1,306 @@
+{
+  "status": "PASS",
+  "qualified": false,
+  "scope": "debug cached decoder only",
+  "task": "probe",
+  "mode": null,
+  "probe": 32,
+  "seed": 20261227,
+  "stage": "finished",
+  "harness_sha256": {
+    "python/wmk/schedules.py": "4b84c48f121926c647cabf7c947edcdc8a2831376de9c78824a8eec0d82732bf",
+    "python/wmk/doctor.py": "c592f4955c4e5581e3e0f6d1b1b9a9c562be03cfb97b283ea8bd91f361c439cf",
+    "python/wmk/runtime.py": "bf3aa3977f37864a855d840787e2b7d6ec88f18048d15f3745a80bbb22910596",
+    "python/wmk/inference.py": "623108eca6d7660a3907dd22a639d5587d4ccb8d6d6584e64d5bfa3420f49f5c",
+    "python/wmk/trace.py": "c07e0f84c4443b491bbd44925df60fe5c1f951fad428ad02e44261004928d412",
+    "bench/schedule_controls.py": "831fad1f6756967828ef4b1f517a941a2cd889492421e5ea51f021f81c726d32",
+    "bench/schedule_controls_device.py": "dc555b17dca40d9ab2309251296d5015d65840e29e9ab5160baa001e0d46f19a",
+    "bench/schedule_controls_trace.py": "a0e9c6a842fc7982465cdb9afe3436cd1d08767090deb176287711032eb3bc15",
+    "scripts/profile-controls.sh": "5b45d8e8715b2dd6712beda2b9f7dbbf80fe0372d18c687e950cf3d726677e0c",
+    "tests/gpu/test_schedule_controls_cuda.py": "9e3587934da3dfca3d43fc1d9c2c9d27b1546f6d8021d157f170e039f37e172b",
+    "bench/schedule_controls_counters.py": "704d29ad71ef42698204b3bd23cdb9d8cd95da1da6caa09c20ef444d15a1a0cb"
+  },
+  "portable_gates": null,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "role": "development",
+  "visible_gpus": 1,
+  "compute_capability": [
+    12,
+    0
+  ],
+  "revision": "e1b27e0e566a62b5f32f1faf27dff11b12d70ab7",
+  "binary_sha256": "93fc3a0487e146353a0af7b5d0988487b67efa480b890b07bb293b9ad3a0806e",
+  "preset": "ordered",
+  "plan": {
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "total_memory_bytes": 102038896640,
+    "sm_count": 188,
+    "compute_capability": [
+      12,
+      0
+    ],
+    "l2_bytes": 134217728,
+    "warp_size": 32,
+    "registers_per_sm": 65536,
+    "registers_per_block": 65536,
+    "shared_bytes_per_sm": 102400,
+    "shared_bytes_per_block": 49152,
+    "shared_optin_bytes": 101376,
+    "cooperative": true,
+    "threads": 256,
+    "value_tile": 32,
+    "load_bits": 128,
+    "grid": 564,
+    "keys4": false,
+    "norm_early": true,
+    "local_self": false,
+    "paired_down": true,
+    "striped_input": false,
+    "split_v": false,
+    "fused_probabilities": true,
+    "down_lookahead": false,
+    "values8": true,
+    "grid_factor": 3,
+    "key_tile": true,
+    "no_allocate": false,
+    "prefetch": false,
+    "local_norm": true,
+    "striped": true,
+    "unroll": 4,
+    "v_unroll": 1,
+    "clock_probe": false,
+    "active_per_sm": 3,
+    "dynamic_shared_bytes": 0,
+    "kernel_max_threads": 896,
+    "registers_per_thread": 70,
+    "kernel_shared_bytes": 7480,
+    "kernel_local_bytes": 0,
+    "kernel_const_bytes": 0,
+    "kernel_max_dynamic_bytes": 41672,
+    "binary_version": 120,
+    "ptx_version": 120
+  },
+  "extension": "/root/w3/.build/release.mNXXgyZl/_wmk.cpython-312-x86_64-linux-gnu.so",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "driver": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.10",
+  "model": {
+    "repo": "https://github.com/openai/whisper",
+    "revision": "31243bad24cc746f07d4c8bfdd2d974872cb1803",
+    "version": "20250625",
+    "url": "https://openaipublic.azureedge.net/main/whisper/models/e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb/large-v3.pt",
+    "sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb"
+  },
+  "math": {
+    "tf32": false,
+    "cudnn_tf32": false,
+    "reduced_precision_reduction": false,
+    "fp16_accumulation": false,
+    "cudnn_benchmark": false,
+    "flash_sdp": true,
+    "mem_efficient_sdp": true,
+    "math_sdp": true
+  },
+  "gates": {
+    "environment.json": "5802bbc0331c4174b15cde9fd25a99710adf095456a87ee9f9fe13549a4846d0",
+    "correctness.json": "a41b94313c79e61a1b8760078f085d296dda2246abc60e7975ef3cb1ba676688",
+    "fusion/evidence.json": "3e53a8d3b843ff55cd58a0042bd57cc533d3bbd68af624f6373c58ae6e782c69",
+    "memcheck.log": "abeaf30f63cb1aa9bbe8d938e5a3530195eebb81f52f67fdd6bce57b633d2376",
+    "synccheck.log": "2f925784d24b83c406d4ad9f9e6d910698912873981a5c0e816645ba97ad4021",
+    "trace-positive.json": "35be6dceb632da93632615734d7a1afd55cd9b131c65e8fdac48f5dbbac1b965",
+    "trace-negative.json": "56785c8edc098a633dbb5dd07efc4f7f4d7389d80e3b53b638c7c386790867f1",
+    "trace-reference.json": "c1758de33ad74330d0b07ad18c324a2b87f35fbd450ae93837d72cc4501ca821",
+    "trace-layerwise.json": "10ffc65292d15102196b02f9ae3a1434eaf1dd5162dbf5f4795c4ff7e87bc87b",
+    "trace-full.json": "b582c13b2c471d72f30ae410c075a4e942dba5fdddbb5ea15a75c4308089a14c"
+  },
+  "preflight_ms": 4427.258889,
+  "verify_ms": 1574.3393039999999,
+  "load_ms": 7178.0713749999995,
+  "pack_and_pipeline_ms": 356.70683499999996,
+  "fixed_checks": [
+    {
+      "clip_id": "1673-143396-0006",
+      "p": 32,
+      "forced": false,
+      "selected": 4120,
+      "oracle": {
+        "updated": {
+          "max_abs": 0.005859375,
+          "rmse": 0.00042057418513449113,
+          "worst": [
+            8,
+            0,
+            63
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            6.103515625e-05,
+            0.0009765625,
+            0.0009765625,
+            0.00048828125,
+            0.0009765625,
+            0.0019683837890625,
+            0.00390625,
+            0.0029296875,
+            0.005859375,
+            0.0029296875,
+            0.0029296875,
+            0.00244140625,
+            0.0029296875,
+            0.0029296875,
+            0.001953125,
+            0.0029296875,
+            0.002197265625,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.00244140625,
+            0.0025634765625,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.002197265625,
+            0.00146484375
+          ]
+        },
+        "hidden": {
+          "max_abs": 0.00244140625,
+          "rmse": 0.0002935951909399956,
+          "worst": [
+            31,
+            681
+          ],
+          "first_failure": null,
+          "layer_max_abs": [
+            0.0001220703125,
+            0.0003662109375,
+            0.00048828125,
+            0.00048828125,
+            0.0009765625,
+            0.0009765625,
+            0.0009765625,
+            0.0009765625,
+            0.0009765625,
+            0.001220703125,
+            0.0010986328125,
+            0.0010986328125,
+            0.001220703125,
+            0.0010986328125,
+            0.0010986328125,
+            0.0009765625,
+            0.0009765625,
+            0.0009765625,
+            0.0009765625,
+            0.001220703125,
+            0.0009765625,
+            0.0009765625,
+            0.00146484375,
+            0.00146484375,
+            0.00146484375,
+            0.0009765625,
+            0.0009765625,
+            0.00146484375,
+            0.001953125,
+            0.001953125,
+            0.001953125,
+            0.00244140625
+          ]
+        },
+        "raw": {
+          "max_abs": 0.015625,
+          "rmse": 0.005601474741841044,
+          "worst": [
+            8284
+          ]
+        },
+        "min_cosine": 0.9999983395971097,
+        "reference": 4120,
+        "actual": 4120,
+        "margin": 4.546875,
+        "failed": []
+      },
+      "raw_sha256": "719b39ed753afce8086241ad72f8f056e8b8012ea9759701fbe8ce2d04c6ddac",
+      "k": {
+        "max_abs": 0.005859375,
+        "rmse": 0.0005336733581389908,
+        "worst": [
+          8,
+          63
+        ]
+      },
+      "v": {
+        "max_abs": 0.00146484375,
+        "rmse": 0.0002625986237887298,
+        "worst": [
+          6,
+          13
+        ]
+      }
+    }
+  ],
+  "chains": {},
+  "clips": {
+    "1673-143396-0006": "c505126094ba9bfc874b2a34994cf7426ff926e33681046a0eeaa27567dfad72"
+  },
+  "slots_ms": 38.942564999999995,
+  "replay_indexes": {
+    "1673-143396-0006": "002e4b2e6b9f4ab04cffc23ba78e21992800d902332686457cd99cd1b1a16037"
+  },
+  "source_model_not_measurement": {
+    "grid_sync_calls": {
+      "full": 321,
+      "group8": 318,
+      "layerwise": 290,
+      "graph32": 290
+    },
+    "logical_bytes_per_step": {
+      "cross_k": 122880000,
+      "cross_v": 122880000,
+      "mlp_weights": 838860800,
+      "vocabulary_weights": 132776960
+    },
+    "jobs_to_ctas_per_invocation": {
+      "self_qkv_rows": {
+        "8": 480,
+        "0": 84
+      },
+      "self_score_keys": {
+        "8": 82,
+        "4": 1,
+        "0": 481
+      },
+      "cross_score_tiles": {
+        "8": 470,
+        "0": 94
+      },
+      "value_tiles": {
+        "1": 40,
+        "0": 524
+      },
+      "mlp_up_rows": {
+        "16": 76,
+        "8": 488
+      },
+      "mlp_down_rows": {
+        "4": 320,
+        "0": 244
+      },
+      "vocabulary_rows": {
+        "96": 279,
+        "90": 1,
+        "88": 284
+      }
+    },
+    "cross_tile_keys": 8
+  },
+  "memory_end": {
+    "torch_peak_bytes": 9540216320,
+    "torch_reserved_peak_bytes": 9820962816,
+    "device_used_now_bytes": 10769072128
+  }
+}

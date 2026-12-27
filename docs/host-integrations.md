@@ -119,3 +119,30 @@ while header := read(4):
 macOS arm64, Python 3.12.9, NumPy 2.2.6. The isolated plugin wheel (uv 0.6.4, setuptools 84.2.1) passed **8 tests** with pytest 8.4.2 and Pluggy 1.7.0. The real FLAC check passed with `flac` 1.5.0. The host checks used prepared dependencies, not full installs. Per SoundFile environment (libsndfile 1.2.2), **11 RealtimeSTT tests passed** (one GPU test skipped) and **7 UltraEval tests passed**.
 
 Separately, with only the clients' device factories replaced by PCM hash probes, both SoundFile versions and Whisper's PyAV 15.1.0 reader agreed on all 49,600 samples. Both Whisper encoder selections and Voxtral accepted the installed plugin's repeated calls and resampled input; empty and oversized buffers failed. RealtimeSTT's factory, warmup and final executor thread preserved the same PCM. A test-only 0.13.1 → 0.14.0 pipe reused one Voxtral worker twice. Each UltraEval registry model reused one subprocess for FLAC → PCM16 WAV → FLAC with identical hashes, rejecting missing and 8 kHz files before startup. **No decoder, model weights or full quality run** were involved.
+
+## Real GPU check of both proposals
+
+[Host results](../results/live/board-b/hosts/) and [pinned sources](../results/live/board-b/host-index.json) were obtained on one Linux RTX PRO 6000 Blackwell Server Edition. Not a desktop result or a measure of adoption. The worker must have the verified **two** public debugging clips and be built following its own project. The real UltraEval English scorer requires its pinned `sacrebleu==1.5.1`; version 2.5.1 failed to expose `TOKENIZERS`. These commands use the two fork revisions linked above, not whatever an upstream branch now contains.
+
+```bash
+# Before sourcing either engine. Set absolute paths to the two prepared checkouts.
+export WMK_ROOT=/absolute/whisper-megakernel VOX_ROOT=/absolute/voxtral-megakernel
+export WMK_DATA=/absolute/wmk-cache VOX_DATA=/absolute/vox-cache
+export WMK_ROLE=development WMK_PRESET=ordered VOX_ROLE=development VOX_FILE_POLICY=3 VOX_FACTOR=3 VOX_PHASES=0
+export ULTRAEVAL_ROOT="$ue"    # full checkout of af08c09; rt is the checkout of 7228262
+verify="$WMK_ROOT/integrations/verify_hosts.py"
+uv pip install --python "$host_python" sacrebleu==1.5.1 editdistance==0.8.1 zhconv==1.4.3 \
+    more-itertools==10.7.0 regex 'setuptools==80.9.0'
+# host_python here is the separate SoundFile 0.13.1 host from above.
+for model in voxtral whisper; do
+    PYTHONPATH="$ue" "$host_python" -BP "$verify" "$model" eval "$PWD/$model-eval.json"
+done
+# Capture absolute output paths before scripts/env.sh changes the directory.
+out=$PWD
+( source "$VOX_ROOT/scripts/env.sh"; PYTHONPATH="$PYTHONPATH:$rt" python -BP "$verify" voxtral recorder "$out/voxtral-recorder.json" )
+# Provide SoundFile in a separate host-only search path when missing from Whisper.
+uv pip install --target "$out/host-sf" soundfile==0.13.1 cffi==1.17.1 pycparser==2.22
+( source "$WMK_ROOT/scripts/env.sh"; PYTHONPATH="$PYTHONPATH:$rt:$out/host-sf" "$PYTHON" -BP "$verify" whisper recorder "$out/whisper-recorder.json" )
+```
+
+`eval` checks each recording against the host PCM digest in a separate interpreter, round-trips WAV/FLAC/WAV-equivalent samples, executes FLAC → WAV → FLAC on the same registered worker and calls UltraEval's `compute_wer`. `recorder` invokes the actual final-utterance factory, not a mocked backend or the full recorder. Compare the `pcm_sha256` and `text` arrays across both JSON files for each engine. Host code used SoundFile 0.13.1 for UltraEval and Whisper; Voxtral used its own 0.14.0 in the final factory. For the separate **live** 0.13.1 → 0.14.0 process boundary see [Voxtral's worker example](https://github.com/infinityscroll/voxtral-megakernel/blob/main/docs/realtime-host.md).

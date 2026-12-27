@@ -1,0 +1,866 @@
+{
+  "split": "debug",
+  "cold": [
+    {
+      "mode": "wmk-openai",
+      "pair": [
+        "wmk-openai",
+        "faster-whisper"
+      ],
+      "repeat": 0,
+      "init_ms": 9889.335751,
+      "verify_ms": 1582.126845,
+      "first_file_ms": 617.275865,
+      "spawn_to_first_ms": 10630.213742,
+      "device_delta_mib": 9379.3125
+    },
+    {
+      "mode": "faster-whisper",
+      "pair": [
+        "wmk-openai",
+        "faster-whisper"
+      ],
+      "repeat": 0,
+      "init_ms": 2685.481565,
+      "verify_ms": 1705.366566,
+      "first_file_ms": 619.426022,
+      "spawn_to_first_ms": 3425.553672,
+      "device_delta_mib": 3671.375
+    },
+    {
+      "mode": "wmk-ct2",
+      "pair": [
+        "wmk-ct2",
+        "direct-ct2"
+      ],
+      "repeat": 0,
+      "init_ms": 12525.2276,
+      "verify_ms": 3318.9140310000003,
+      "first_file_ms": 821.456439,
+      "spawn_to_first_ms": 13475.535723,
+      "device_delta_mib": 12355.3125
+    },
+    {
+      "mode": "direct-ct2",
+      "pair": [
+        "wmk-ct2",
+        "direct-ct2"
+      ],
+      "repeat": 0,
+      "init_ms": 2648.986382,
+      "verify_ms": 1699.2805660000001,
+      "first_file_ms": 581.150148,
+      "spawn_to_first_ms": 3336.403822,
+      "device_delta_mib": 3671.375
+    },
+    {
+      "mode": "direct-ct2",
+      "pair": [
+        "wmk-openai",
+        "direct-ct2"
+      ],
+      "repeat": 0,
+      "init_ms": 2578.634482,
+      "verify_ms": 1651.145683,
+      "first_file_ms": 574.103102,
+      "spawn_to_first_ms": 3252.117572,
+      "device_delta_mib": 3671.3125
+    },
+    {
+      "mode": "wmk-openai",
+      "pair": [
+        "wmk-openai",
+        "direct-ct2"
+      ],
+      "repeat": 0,
+      "init_ms": 9546.007066,
+      "verify_ms": 1586.854583,
+      "first_file_ms": 599.219945,
+      "spawn_to_first_ms": 10260.646874,
+      "device_delta_mib": 9379.375
+    },
+    {
+      "mode": "wmk-ct2",
+      "pair": [
+        "wmk-openai",
+        "wmk-ct2"
+      ],
+      "repeat": 0,
+      "init_ms": 11833.43196,
+      "verify_ms": 3256.4402299999997,
+      "first_file_ms": 795.082946,
+      "spawn_to_first_ms": 12747.288947,
+      "device_delta_mib": 12355.3125
+    },
+    {
+      "mode": "wmk-openai",
+      "pair": [
+        "wmk-openai",
+        "wmk-ct2"
+      ],
+      "repeat": 0,
+      "init_ms": 9211.523258,
+      "verify_ms": 1572.187006,
+      "first_file_ms": 580.065924,
+      "spawn_to_first_ms": 9910.494717,
+      "device_delta_mib": 9379.375
+    },
+    {
+      "mode": "faster-whisper",
+      "pair": [
+        "wmk-ct2",
+        "faster-whisper"
+      ],
+      "repeat": 0,
+      "init_ms": 2640.63103,
+      "verify_ms": 1709.980065,
+      "first_file_ms": 577.012217,
+      "spawn_to_first_ms": 3324.140179,
+      "device_delta_mib": 3671.3125
+    },
+    {
+      "mode": "wmk-ct2",
+      "pair": [
+        "wmk-ct2",
+        "faster-whisper"
+      ],
+      "repeat": 0,
+      "init_ms": 11809.68352,
+      "verify_ms": 3233.018867,
+      "first_file_ms": 791.003978,
+      "spawn_to_first_ms": 12736.224713,
+      "device_delta_mib": 12355.375
+    }
+  ],
+  "profile_medians": [
+    {
+      "mode": "wmk-openai",
+      "repeat": 0,
+      "median_file_read_ms": 2.464636,
+      "host_ms": {
+        "audio": 8.1787575,
+        "encoder": 7.9761875,
+        "prefill": 13.290531000000001,
+        "decoder_step": 0.8763759999999999,
+        "filter": 0.30533750000000004,
+        "select": 92.24144250000002,
+        "top_level_sum": 122.86863200000002
+      },
+      "stream_ms": {
+        "audio": 8.262336015701294,
+        "encoder": 15.150432109832764,
+        "prefill": 8.374799728393555,
+        "decoder_step": 91.01475179195404,
+        "filter": 0.15686399932019413,
+        "select": 1.148064000532031,
+        "top_level_sum": 124.10724764573388
+      }
+    },
+    {
+      "mode": "wmk-ct2",
+      "repeat": 0,
+      "median_file_read_ms": 2.023152,
+      "host_ms": {
+        "audio": 1.5368169999999999,
+        "encoder": 32.127123,
+        "prefill": 11.537098,
+        "decoder_step": 0.7053939999999999,
+        "filter": 0.24069200000000002,
+        "select": 90.94394650000001,
+        "top_level_sum": 137.0910705
+      },
+      "stream_ms": {
+        "audio": 1.5584159791469574,
+        "encoder": 32.20035266876221,
+        "prefill": 11.89027214050293,
+        "decoder_step": 91.22110426425934,
+        "filter": 0.15940799796953797,
+        "select": 1.0588959949091077,
+        "top_level_sum": 138.08844904555008
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "scope": "pcm",
+      "candidate": "wmk-openai",
+      "control": "faster-whisper",
+      "metrics": {
+        "wmk-openai": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 127.661131,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.016170048918179608,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 13754.6875,
+          "sm_mhz": 2351.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 44.5,
+          "power_w": 254.606
+        },
+        "faster-whisper": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 146.607851,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.020255362032946995,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 13754.6875,
+          "sm_mhz": 2355.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 44.5,
+          "power_w": 281.0285
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "1673-143396-0006",
+          "speaker": "1673",
+          "candidate_ms": 192.564891,
+          "control_ms": 208.167607,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 50
+        },
+        {
+          "clip_id": "174-84280-0009",
+          "speaker": "174",
+          "candidate_ms": 62.757371,
+          "control_ms": 85.048095,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 9
+        }
+      ],
+      "reduction": 0.1292340067108685,
+      "speedup": 1.1484141637441707,
+      "reduction_ci95": null,
+      "wer_delta_pp": 0.0,
+      "wer_delta_pp_ci95": null,
+      "wer_qualified": null,
+      "disagreements": {
+        "text": 2,
+        "output_ids": 0,
+        "normalized_text": 0
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "file",
+      "candidate": "wmk-openai",
+      "control": "faster-whisper",
+      "metrics": {
+        "wmk-openai": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 125.319849,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.016096960050859137,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 13754.6875,
+          "sm_mhz": 2355.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 44.0,
+          "power_w": 293.73400000000004
+        },
+        "faster-whisper": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 157.051847,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.022577682290687306,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 13754.6875,
+          "sm_mhz": 2358.5,
+          "mem_mhz": 12481.0,
+          "temp_c": 44.0,
+          "power_w": 292.9175
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "1673-143396-0006",
+          "speaker": "1673",
+          "candidate_ms": 187.312765,
+          "control_ms": 216.226463,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 50
+        },
+        {
+          "clip_id": "174-84280-0009",
+          "speaker": "174",
+          "candidate_ms": 63.326933,
+          "control_ms": 97.877231,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 9
+        }
+      ],
+      "reduction": 0.20204791351482798,
+      "speedup": 1.2532080771977312,
+      "reduction_ci95": null,
+      "wer_delta_pp": 0.0,
+      "wer_delta_pp_ci95": null,
+      "wer_qualified": null,
+      "disagreements": {
+        "text": 2,
+        "output_ids": 0,
+        "normalized_text": 0
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "pcm",
+      "candidate": "wmk-ct2",
+      "control": "direct-ct2",
+      "metrics": {
+        "wmk-ct2": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 140.404589,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.018610918627613875,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 16730.6875,
+          "sm_mhz": 2347.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 44.5,
+          "power_w": 218.73250000000002
+        },
+        "direct-ct2": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 147.203657,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.019186049592721674,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 16730.6875,
+          "sm_mhz": 2347.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 42.5,
+          "power_w": 221.22050000000002
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "1673-143396-0006",
+          "speaker": "1673",
+          "candidate_ms": 205.421997,
+          "control_ms": 217.880234,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 50
+        },
+        {
+          "clip_id": "174-84280-0009",
+          "speaker": "174",
+          "candidate_ms": 75.387181,
+          "control_ms": 76.52708,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 9
+        }
+      ],
+      "reduction": 0.04618817316474688,
+      "speedup": 1.0484248274819565,
+      "reduction_ci95": null,
+      "wer_delta_pp": 0.0,
+      "wer_delta_pp_ci95": null,
+      "wer_qualified": null,
+      "disagreements": {
+        "text": 0,
+        "output_ids": 0,
+        "normalized_text": 0
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "file",
+      "candidate": "wmk-ct2",
+      "control": "direct-ct2",
+      "metrics": {
+        "wmk-ct2": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 137.297575,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.01856485395141028,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 16730.6875,
+          "sm_mhz": 2355.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 44.0,
+          "power_w": 304.29449999999997
+        },
+        "direct-ct2": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 145.60992099999999,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.019641033403306855,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 16730.6875,
+          "sm_mhz": 2358.5,
+          "mem_mhz": 12481.0,
+          "temp_c": 43.0,
+          "power_w": 301.4135
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "1673-143396-0006",
+          "speaker": "1673",
+          "candidate_ms": 198.060019,
+          "control_ms": 210.41898,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 50
+        },
+        {
+          "clip_id": "174-84280-0009",
+          "speaker": "174",
+          "candidate_ms": 76.535131,
+          "control_ms": 80.800862,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 9
+        }
+      ],
+      "reduction": 0.05708639866647547,
+      "speedup": 1.060542555103395,
+      "reduction_ci95": null,
+      "wer_delta_pp": 0.0,
+      "wer_delta_pp_ci95": null,
+      "wer_qualified": null,
+      "disagreements": {
+        "text": 0,
+        "output_ids": 0,
+        "normalized_text": 0
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "pcm",
+      "candidate": "wmk-openai",
+      "control": "direct-ct2",
+      "metrics": {
+        "wmk-openai": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 124.38543899999999,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.015926373191765278,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 13754.6875,
+          "sm_mhz": 2343.5,
+          "mem_mhz": 12481.0,
+          "temp_c": 43.0,
+          "power_w": 272.5875
+        },
+        "direct-ct2": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 149.277949,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.0196037874610958,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 13754.6875,
+          "sm_mhz": 2343.5,
+          "mem_mhz": 12481.0,
+          "temp_c": 43.5,
+          "power_w": 288.0335
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "1673-143396-0006",
+          "speaker": "1673",
+          "candidate_ms": 186.305432,
+          "control_ms": 219.81573,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 50
+        },
+        {
+          "clip_id": "174-84280-0009",
+          "speaker": "174",
+          "candidate_ms": 62.465446,
+          "control_ms": 78.740168,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 9
+        }
+      ],
+      "reduction": 0.16675275998064532,
+      "speedup": 1.2001239871814902,
+      "reduction_ci95": null,
+      "wer_delta_pp": 0.0,
+      "wer_delta_pp_ci95": null,
+      "wer_qualified": null,
+      "disagreements": {
+        "text": 0,
+        "output_ids": 0,
+        "normalized_text": 0
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "file",
+      "candidate": "wmk-openai",
+      "control": "direct-ct2",
+      "metrics": {
+        "wmk-openai": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 125.36068,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.016164521136732047,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 13754.6875,
+          "sm_mhz": 2355.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 44.5,
+          "power_w": 300.641
+        },
+        "direct-ct2": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 152.99515250000002,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.020505217937064352,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 13754.6875,
+          "sm_mhz": 2355.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 44.5,
+          "power_w": 300.1195
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "1673-143396-0006",
+          "speaker": "1673",
+          "candidate_ms": 186.894006,
+          "control_ms": 222.107537,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 50
+        },
+        {
+          "clip_id": "174-84280-0009",
+          "speaker": "174",
+          "candidate_ms": 63.827354,
+          "control_ms": 83.882768,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 9
+        }
+      ],
+      "reduction": 0.18062319000597105,
+      "speedup": 1.220439714430394,
+      "reduction_ci95": null,
+      "wer_delta_pp": 0.0,
+      "wer_delta_pp_ci95": null,
+      "wer_qualified": null,
+      "disagreements": {
+        "text": 0,
+        "output_ids": 0,
+        "normalized_text": 0
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "endpoint",
+      "candidate": "wmk-openai",
+      "control": "wmk-ct2",
+      "metrics": {
+        "wmk-openai": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 123.8744175,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.015904665683254986,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 22438.6875,
+          "sm_mhz": 2362.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 42.0,
+          "power_w": 283.21450000000004,
+          "endpoint_to_receipt_ms": 123.87338600000001,
+          "endpoint_wait_ms": null,
+          "speech_end_to_receipt_ms": null
+        },
+        "wmk-ct2": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 135.8517025,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.018317170300494408,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 22438.6875,
+          "sm_mhz": 2347.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 42.5,
+          "power_w": 268.4955,
+          "endpoint_to_receipt_ms": 135.8501005,
+          "endpoint_wait_ms": null,
+          "speech_end_to_receipt_ms": null
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "1673-143396-0006",
+          "speaker": "1673",
+          "candidate_ms": 185.20338,
+          "control_ms": 196.375993,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 50
+        },
+        {
+          "clip_id": "174-84280-0009",
+          "speaker": "174",
+          "candidate_ms": 62.545455,
+          "control_ms": 75.327412,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 9
+        }
+      ],
+      "reduction": 0.08816440853952479,
+      "speedup": 1.0966889309489587,
+      "reduction_ci95": null,
+      "wer_delta_pp": 0.0,
+      "wer_delta_pp_ci95": null,
+      "wer_qualified": null,
+      "disagreements": {
+        "text": 0,
+        "output_ids": 0,
+        "normalized_text": 0
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "pcm",
+      "candidate": "wmk-ct2",
+      "control": "faster-whisper",
+      "metrics": {
+        "wmk-ct2": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 136.20089000000002,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.018065996522126763,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 16730.6875,
+          "sm_mhz": 2336.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 42.0,
+          "power_w": 240.749
+        },
+        "faster-whisper": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 141.327585,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.018768964342073268,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 16730.6875,
+          "sm_mhz": 2336.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 42.0,
+          "power_w": 234.683
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "1673-143396-0006",
+          "speaker": "1673",
+          "candidate_ms": 199.177084,
+          "control_ms": 206.497539,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 50
+        },
+        {
+          "clip_id": "174-84280-0009",
+          "speaker": "174",
+          "candidate_ms": 73.224696,
+          "control_ms": 76.157631,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 9
+        }
+      ],
+      "reduction": 0.036275260770924356,
+      "speedup": 1.037640686488906,
+      "reduction_ci95": null,
+      "wer_delta_pp": 0.0,
+      "wer_delta_pp_ci95": null,
+      "wer_qualified": null,
+      "disagreements": {
+        "text": 2,
+        "output_ids": 0,
+        "normalized_text": 0
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "file",
+      "candidate": "wmk-ct2",
+      "control": "faster-whisper",
+      "metrics": {
+        "wmk-ct2": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 138.1719455,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.018705247198087208,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 16730.6875,
+          "sm_mhz": 2355.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 43.5,
+          "power_w": 298.291
+        },
+        "faster-whisper": {
+          "speakers": 2,
+          "timed_requests": 2,
+          "median_ms": 152.523518,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.021204539875384988,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 16730.6875,
+          "sm_mhz": 2347.5,
+          "mem_mhz": 12481.0,
+          "temp_c": 44.0,
+          "power_w": 297.402
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "1673-143396-0006",
+          "speaker": "1673",
+          "candidate_ms": 199.150704,
+          "control_ms": 215.551943,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 50
+        },
+        {
+          "clip_id": "174-84280-0009",
+          "speaker": "174",
+          "candidate_ms": 77.193187,
+          "control_ms": 89.495093,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 9
+        }
+      ],
+      "reduction": 0.09409416126895265,
+      "speedup": 1.1038674851690498,
+      "reduction_ci95": null,
+      "wer_delta_pp": 0.0,
+      "wer_delta_pp_ci95": null,
+      "wer_qualified": null,
+      "disagreements": {
+        "text": 2,
+        "output_ids": 0,
+        "normalized_text": 0
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 Ship **source**, not a standalone Python wheel. Build on the target host. Keep `python/wmk/`, `manifests/`, the C++/CUDA build inputs, launchers and notices together. `scripts/dist.py` reads a literal allowlist of regular Git blobs at one `HEAD`, not your working files. It adds `.revision`; no Git history, checkpoints, audio, credentials, environment or binaries travel with it. The only historical output included is `results/optimized/demo.json` for the optional `examples/live_endpoint.py --recorded` CPU replay, **not inference**. Do not move the installation **after** setup: the venv, build link and library paths are host-local.
 
+[Measured outside-checkout Linux installation and first transcripts](resident.md) · The receipts identify the exact archives tested, not every subsequent commit.
+
 ## Make the archive
 
 From the desired committed revision, in Bash:

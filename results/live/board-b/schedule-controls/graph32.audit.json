@@ -1,0 +1,49 @@
+{
+  "mode": "graph32",
+  "raw_sha256": "1d21cd50ca9fc66b676cb670e20f78d89faf8f4bc021521f2078905016a6d5d1",
+  "sqlite_sha256": "632cbb1025020a020583d4ad2b25553081ce3746e2a5689a7043f26c22e8ba15",
+  "log_sha256": "399009c55d7ff66e19a8777387b50dd6cb19313591a059dcc50e26eacd1e9cc6",
+  "schema": "3.24.8",
+  "positions": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "graph_ids": [
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77
+  ],
+  "counts": {
+    "filter_copy": 12,
+    "filter_kernel": 13,
+    "select_kernel": 12,
+    "select_copy": 12,
+    "decoder_kernel": 352
+  },
+  "active_ns_by_kind": {
+    "filter_copy": 12480,
+    "filter_kernel": 17984,
+    "select_kernel": 131648,
+    "select_copy": 8640,
+    "decoder_kernel": 32263888
+  },
+  "gpu_union_ns": 32434640,
+  "gpu_span_ns": 33294001
+}

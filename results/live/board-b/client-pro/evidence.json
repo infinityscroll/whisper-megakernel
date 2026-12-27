@@ -1,0 +1,68 @@
+{
+  "status": "COMPLETE",
+  "started_utc": "2026-12-27T20:52:56.646626+00:00",
+  "sources_sha256": {
+    "manifests/client-study.json": "9e0cc93f9269315bf61c583a3e63733a7187ee49cd696925c8b05ab35492c38c",
+    "tests/gpu/test_endpoint_cuda.py": "4abec03ba0c0cc25d5dc194b307046f92dc71e9e6d32edef90a7c25539f56a24",
+    "scripts/client-study.sh": "ac45718cadacaf28ba63108e1aad7a229406ff8bdabc7ebba458d88fcf6c5228",
+    "bench/client_activity.py": "1f44f75d7fa0b8ee3f7726bd399669026eb6242940bbc81862efbbe8c666dc30",
+    "bench/client_corpus.py": "f7b04bca083f97a93e8c72697ed71f9c6e700ec2f2f730e7cf85d5006a9ff3cf",
+    "bench/client_history.py": "c924a1d2d45ad7f51d1bcc296aecae226ddd7cf2d5ef1a20169e93afe4d060b7",
+    "bench/client_plan.py": "51824ebb231c290a03ae2049123aa0ca08a55cb71b8a6f27c00d31065d468b2a",
+    "bench/client_report.py": "b1ec903683b88603fb78c0990210d8f90242dd33383a919a77004264a50c77f6",
+    "bench/client_study.py": "48d56c972e134bd654d77e33db7192da091213cec51fe35527c610fb23e431f7",
+    "bench/client_worker.py": "78b075f6bde0460cc43517b24aebd6368107c47d82cf704af74f7c84293c2089",
+    "python/wmk/__init__.py": "dfce527b622ad977bb5a353414968eb49db6795b86ce0a205c076e32a4227696",
+    "python/wmk/audio.py": "81c4f62fb6109f8ad4d5cbc5dbe950762cbb89e8d26621c8187998aea949badb",
+    "python/wmk/contract.py": "2cdde87d19ee5b49944b153cde61bf48cff89ea6299f5c8f29131c2b6dc3059f",
+    "python/wmk/ct2.py": "baf8180a772ea5a6055ead532c1da23d45f71f63c5820faff50f48dcbe7112c2",
+    "python/wmk/data.py": "18aa5c5f4bb99326817a173a9d7a64c12ccc95a7d3c11ee9bf75a63ef68b9562",
+    "python/wmk/doctor.py": "c592f4955c4e5581e3e0f6d1b1b9a9c562be03cfb97b283ea8bd91f361c439cf",
+    "python/wmk/endpoint.py": "91a5231045c7f5cc579dad06ff17d15a8703af628bda5556577c9c624f9e1c24",
+    "python/wmk/environment.py": "6e208466fb254ce72ddaa308c71d9ae286598c043232fc99cac153133c9539be",
+    "python/wmk/holdout.py": "5d00a1e1408c886dd5061994229f16f174cd347170e724346030f85ce86eae27",
+    "python/wmk/inference.py": "623108eca6d7660a3907dd22a639d5587d4ccb8d6d6584e64d5bfa3420f49f5c",
+    "python/wmk/models.py": "c6ccd28209bf33563dc8e8b6e059ef89d105b90c451d051d579bdcc6506699a5",
+    "python/wmk/options.py": "bff8faead50b023900943292a19a4c98316a7963f27695373965bab245ff911d",
+    "python/wmk/oracle.py": "9ed44ecf1c15265577d0b3dce46006d116865fa9dc5b442ce6a9fa397ab2046c",
+    "python/wmk/replay.py": "8f956ba49154f93e24370b7b20553542dd65c906c0d980c7eb407b844030ab27",
+    "python/wmk/runtime.py": "bf3aa3977f37864a855d840787e2b7d6ec88f18048d15f3745a80bbb22910596",
+    "python/wmk/schedules.py": "4b84c48f121926c647cabf7c947edcdc8a2831376de9c78824a8eec0d82732bf",
+    "python/wmk/trace.py": "c07e0f84c4443b491bbd44925df60fe5c1f951fad428ad02e44261004928d412",
+    "python/wmk/transcriber.py": "045d1d1dcf0e25981e0c171a2f3fe26e437031fccbb28a8be835f16b8a06f4ff",
+    "bench/isolated.py": "fe15602dea4885c6925a4a73cdd33e4396ee02c60b4c3b491e70616d0b74768a",
+    "bench/ct2_bridge.py": "d3fb5fa47123f6b7c7cc82f3e68d621c23392dfa40e5b93a16cc464eca47fb40",
+    "bench/report.py": "90156b2705f435df5767de1d160503e73ee5df6eca4d270a2588012c55ad31cd"
+  },
+  "command": "pro-debug",
+  "splits": [
+    "debug"
+  ],
+  "pcm": {
+    "debug": {
+      "174-84280-0009": "3cb0969c9a99f0124d8f9a7eacfaedbc3ed641dfbffc29a176e039caa680d086",
+      "1673-143396-0006": "2b366761d08ef6fe579a8d604a414f12e2bbe63fb4727f847d545c5f9262f3d8"
+    }
+  },
+  "current": null,
+  "coverage": {
+    "wmk-openai": "tested",
+    "wmk-ct2": "tested",
+    "faster-whisper": "tested",
+    "direct-ct2": "tested"
+  },
+  "unavailable": {
+    "whisper.cpp CUDA F16": "No qualified conversion, policy-equivalence proof or resident adapter in this study.",
+    "NVIDIA DIN Deploy": "No pinned large-v3 FP16 SM120 build and matching greedy client in this study.",
+    "OpenAI transcribe": "See separate original protocol; used here as a correctness reference, not a resident competitor."
+  },
+  "outputs_sha256": {
+    "qualification.json": "38d11ad9e42543cc98aed856fc557a1c61fb34c944ab8402e13a81f71074ec58",
+    "client-tests.log": "50bed1c38de6745795629e2fceb58ed40f10cafe87b31c2cfba847d3731e6fa4",
+    "bridge-debug.json": "97ceb679a8b4c6cba759c4a57b3b80f825e5e23eecaf138623f7f6e34a785d49",
+    "debug.jsonl": "08b783abecafdaec9064488b941172e288df23d6ea4219ec5fce39d164319a9b",
+    "debug.json": "c33992dd2cf9339e0bf792f99a8d6bc24ea3b3b6434ccda064a8672f229d351d",
+    "debug.md": "3d95aceef16bf21570590465d29fdcf04fa7d67b326a511ad64d7b36d36ffc49"
+  },
+  "ended_utc": "2026-12-27T20:55:31.243238+00:00"
+}

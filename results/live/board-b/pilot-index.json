@@ -1,0 +1,11 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "source_date": "2026-12-27",
+  "scope": "Voxtral: vLLM single-request loopback and untimed encoder proof. Whisper: correctness pilots only; concurrent external compilation during these pilots. Do not use for performance.",
+  "sha256": {
+    "front-pilot/build.json": "e54fe5697aaaad075a11fd8b2f5b0ab7da24b647a44ef6abbaed7eedc6ce7ec5",
+    "front-pilot/full-pilot.json": "42e664e838744f55ec0be8d7bb6d01329ae883b7872f845e274ba7f095d07c4b",
+    "front-pilot/graph32-pilot.json": "fe4b30d274fea01537aeadca601f15acaff995de01d319a034184e3cdb7de7b4",
+    "front-pilot/test-front.log": "ae282e726c528e54860e9a74a9ec7565da71551e3934ecd91543cc19a87c19af"
+  }
+}

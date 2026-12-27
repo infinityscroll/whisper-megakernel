@@ -1,0 +1,24 @@
+{
+  "scope": "two debug utterances, final text only",
+  "host": "eval",
+  "backend": "whisper",
+  "soundfile": "0.13.1",
+  "samples": [
+    49600,
+    254720
+  ],
+  "pcm_sha256": [
+    "3cb0969c9a99f0124d8f9a7eacfaedbc3ed641dfbffc29a176e039caa680d086",
+    "2b366761d08ef6fe579a8d604a414f12e2bbe63fb4727f847d545c5f9262f3d8"
+  ],
+  "text": [
+    "We never planned to meet, and when we met...",
+    "nor could it seem strange or incredible that the first of these ons the logos or word of god of the same substance with the father should descend upon earth to deliver the human race from vice and error and to conduct them in the paths of life and immortality"
+  ],
+  "requests": 6,
+  "reference": [
+    "WE NEVER PLANNED TO MEET AND WHEN WE MET",
+    "NOR COULD IT SEEM STRANGE OR INCREDIBLE THAT THE FIRST OF THESE AEONS THE LOGOS OR WORD OF GOD OF THE SAME SUBSTANCE WITH THE FATHER SHOULD DESCEND UPON EARTH TO DELIVER THE HUMAN RACE FROM VICE AND ERROR AND TO CONDUCT THEM IN THE PATHS OF LIFE AND IMMORTALITY"
+  ],
+  "ultraeval_wer": 0.03389830508474576
+}
