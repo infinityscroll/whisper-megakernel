@@ -12,3 +12,4 @@ tokenizers==0.22.2
 
 # CT2 4.9.5 Linux x86-64 wheel dlopens libcublas.so.12, distinct from torch.
 nvidia-cublas-cu12==12.9.3.13
+av==15.1.0
