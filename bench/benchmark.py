@@ -158,7 +158,7 @@ def assert_verified(run,base,role):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--run',type=Path,required=True)
-    ap.add_argument('--plan',choices=['smoke','controls','fusion','evaluation','pro-debug','pro-holdout'],required=True)
+    ap.add_argument('--plan',choices=['smoke','controls','fusion','evaluation','pro-debug','pro-holdout','pro-audio'],required=True)
     ap.add_argument('--repeat',choices=[0,1],type=int,default=0)
     args = ap.parse_args()
     configure()
@@ -175,18 +175,19 @@ def main():
         raise FileExistsError('use a new run directory')
     modes = dict(controls=CONTROLS,fusion=WRAPPER).get(plan,SPEC['modes'])
     if plan=='pro-debug': modes=modes+['full-cli','faster-shared-audio']
-    dataset = list(holdout_files()) if plan=='pro-holdout' else list(clips('test' if plan=='evaluation' else 'debug'))
+    if plan=='pro-audio': modes=['full','faster-shared-audio']
+    dataset = list(holdout_files()) if plan in ('pro-holdout','pro-audio') else list(clips('test' if plan=='evaluation' else 'debug'))
     if plan == 'smoke': dataset=dataset[:1]
     norm, telemetry = EnglishTextNormalizer(), Telemetry()
     model, open_ms = wall(load_openai)
     pipe, pack_ms = wall(lambda: Pipeline(model))
-    fw, fw_ms = wall(load_faster) if 'faster-whisper' in modes else (None,None)
+    fw, fw_ms = wall(load_faster) if any(m.startswith('faster-') for m in modes) else (None,None)
     cold = {m:(fw_ms if m.startswith('faster-') else open_ms+(pack_ms if m in WRAPPER or m=='full-cli' else 0)) for m in modes}
     check = read_json(run/'correctness.json') if (run/'correctness.json').exists() else {}
     validation = {m:(check.get('status','NOT RUN') if m in ['full','layerwise'] else 'NOT RUN') for m in modes}
     evidence = dict(**base,plan=plan,repeat=args.repeat,cold_ms=cold,pack_ms=pack_ms,matched=False,comparable=False,
                     validation=validation,options={'decode':DECODE,'transcribe':TRANSCRIBE,'faster':FASTER},
-                    manifest_sha256=sha(HOLDOUT if plan=='pro-holdout' else ROOT/'manifests/audio.json'),
+                    manifest_sha256=sha(HOLDOUT if plan in ('pro-holdout','pro-audio') else ROOT/'manifests/audio.json'),
                     wrapper_pcm='PyAV s16 mono 16k, per-file',status='INCOMPLETE')
     if (run/'bandwidth.json').exists(): evidence['bandwidth_gbs']=read_json(run/'bandwidth.json')['bandwidth_gbs']
     write_json(dest/'evidence.json',evidence)
@@ -237,11 +238,11 @@ def main():
                     print(mode,'FAIL',str(e)[:200],flush=True)
                 append(dest/'timings.jsonl',fields)
         print(clip['id'],plan,'completed',flush=True)
-        if failed and plan!='pro-holdout': break
+        if failed and plan not in ('pro-holdout','pro-audio'): break
     for m in modes:
         if m in failed: validation[m]='FAIL'
         elif m not in ('full','layerwise') and not failed: validation[m]='PASS'
-    evidence.update(matched=not failed and fw is not None,comparable=not failed and plan in ('evaluation','pro-holdout'),
+    evidence.update(matched=not failed and fw is not None,comparable=not failed and plan in ('evaluation','pro-holdout','pro-audio'),
                     status='FAIL' if failed else 'PASS')
     write_json(dest/'evidence.json',evidence)
     if failed: raise SystemExit('failed modes: '+','.join(sorted(failed)))

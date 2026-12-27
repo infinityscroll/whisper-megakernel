@@ -13,12 +13,13 @@ from faster_whisper.tokenizer import Tokenizer
 from whisper.normalizers import EnglishTextNormalizer
 
 from wmk.audio import load_pcm
-from wmk.contract import clips, write_json
+from wmk.contract import clips, write_json, sha
+from wmk.holdout import HOLDOUT, files as holdout_files
 from wmk.environment import identity, configure
 from wmk.inference import Pipeline
 from wmk.models import load_faster, load_openai
 from wmk.options import FASTER
-from .benchmark import rotate, wall
+from .benchmark import rotate, wall, assert_verified
 
 
 class FromFeatures(Pipeline):
@@ -42,9 +43,11 @@ def encode(fw,path):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--out',type=Path,required=True)
+    ap.add_argument('--holdout',type=Path,help='verified trial directory; use reserved PRO speakers')
     args=ap.parse_args()
     if args.out.exists(): raise FileExistsError(args.out)
     configure()
+    if args.holdout: assert_verified(args.holdout,identity(),'development')
     pipe=FromFeatures(load_openai())
     fw=load_faster()
     tok=Tokenizer(fw.hf_tokenizer,fw.model.is_multilingual,task='transcribe',language='en')
@@ -58,7 +61,8 @@ def main():
               return_no_speech_prob=True,suppress_blank=True,suppress_tokens=pipe.ids['always'],
               max_initial_timestamp_index=50)
     evidence=dict(**identity(),prompt=prompt,ct2_generate=opts,clip_results=[],status='INCOMPLETE')
-    for i,(clip,path) in enumerate(clips('debug')):
+    if args.holdout: evidence['manifest_sha256']=sha(HOLDOUT)
+    for i,(clip,path) in enumerate(holdout_files() if args.holdout else clips('debug')):
         segments,info=fw.transcribe(str(path),**dict(FASTER,suppress_tokens=[-1]))
         segments=list(segments)
         stock_ids=[t for s in segments for t in s.tokens]
@@ -68,7 +72,7 @@ def main():
         torch.cuda.synchronize()
         baseline=pipe._features(shared,None).clone()
         meta=dict(clip_id=clip['id'],clip_sha256=clip['sha256'],stock_ids=stock_ids,
-                  stock_text=''.join(s.text for s in segments),samples=[])
+                  stock_text=''.join(s.text for s in segments),normalized_reference=normalize(clip['text']),samples=[])
         evidence['clip_results'].append(meta)
         def invoke(name,scope):
             x=shared if scope=='encoded' else encode(fw,path)
@@ -79,13 +83,13 @@ def main():
             ids=list(out.sequences_ids[0])
             return ids,tok.decode(ids).strip()
         for scope in ('encoded','file'):
-            for rep in range(-1,10):
+            for rep in range(-1,5 if args.holdout else 10):
                 for name in rotate(['ct2','bridge'],i+rep):
                     (ids,text),ms=wall(lambda:invoke(name,scope))
                     if rep>=0:
                         meta['samples'].append(dict(scope=scope,engine=name,rep=rep,latency_ms=ms,
                                                     ids=ids,text=text,normalized=normalize(text)))
-                    if name=='ct2' and ids!=stock_ids:
+                    if name=='ct2' and ids!=stock_ids and not args.holdout:
                         write_json(args.out,evidence)
                         raise AssertionError('CT2 control failed to reproduce the stock file decode')
             a,b=[median(r['latency_ms'] for r in meta['samples'] if r['scope']==scope and r['engine']==n)
@@ -93,11 +97,13 @@ def main():
             print(clip['id'],scope,'ct2',round(a,2),'bridge',round(b,2),'reduction',round(1-b/a,4),flush=True)
         if not torch.equal(baseline,pipe._features(shared,None)):
             raise AssertionError('encoder features were modified')
+        meta['control_matches_stock']=all(row['ids']==stock_ids for row in meta['samples'] if row['engine']=='ct2')
         meta['same_ids']=all(row['ids']==stock_ids for row in meta['samples'])
         meta['same_normalized']=all(row['normalized']==normalize(meta['stock_text']) for row in meta['samples'])
         write_json(args.out,evidence)
-    evidence['status']='PASS'
+    evidence['status']='PASS' if all(c['control_matches_stock'] for c in evidence['clip_results']) else 'FAIL'
     write_json(args.out,evidence)
+    if evidence['status']!='PASS': raise RuntimeError('CT2 direct control disagreed with stock API; see raw data')
 
 
 if __name__=='__main__': main()
