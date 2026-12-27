@@ -1,0 +1,2 @@
+# Preserve the original SpeechRecognition BSD notice, including CRLF.
+LICENSE.txt -text whitespace=cr-at-eol
