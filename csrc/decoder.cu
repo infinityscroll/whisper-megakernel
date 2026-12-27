@@ -184,6 +184,27 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
             int head = tile / tiles, t = (tile % tiles) * keys;
             int col = head*D + lane;
             float q0 = f(h(f(q[col]) * scale)), q1 = f(h(f(q[col+32]) * scale));
+#if WMK_KEYS4
+            // One 128-bit transaction per lane contains 4 keys × 2 halves.
+            // 1500=375*4. The last logical tile has only one four-key group.
+            #pragma unroll
+            for (int i = 0; i < keys; i += 4) {
+                if (t+i < 1500) {
+                    int packet = ((t+i)/4*heads + head)*32 + lane;
+                    uint4 v4 = reinterpret_cast<const uint4*>(k)[packet];
+                    unsigned bits[4] = {v4.x, v4.y, v4.z, v4.w};
+                    #pragma unroll
+                    for (int j = 0; j < 4; ++j) {
+                        float lo = f(__ushort_as_half(bits[j] & 65535));
+                        float hi = f(__ushort_as_half(bits[j] >> 16));
+                        float y = fmaf(q0, f(h(lo * scale)), 0.f);
+                        y = fmaf(q1, f(h(hi * scale)), y);
+                        y = warp_reduce(y);
+                        if (owner()) scores[head*1500 + t+i+j] = h(y);
+                    }
+                }
+            }
+#else
             #pragma unroll
             for (int i = 0; i < keys; ++i) {
                 if (t+i < 1500) {
@@ -194,6 +215,7 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
                     if (owner()) scores[head*1500 + t+i] = h(y);
                 }
             }
+#endif
         }
     } else for (int r = warp_id(); r < heads * length; r += warps()) {
         int base = r / length * D;

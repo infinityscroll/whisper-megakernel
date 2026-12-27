@@ -40,7 +40,7 @@ def checked(pipe, mode, req, prefix, p, cross_snapshot):
     (step if mode == 'full' else _control)(token,p,state,ws,logits)
     if state.position != p+1 or not same(state.self_kv[:,:,:p],old[:,:,:p]) or not same(state.self_kv[:,:,p+1:],old[:,:,p+1:]):
         raise AssertionError(f'{mode} cache corruption p={p}')
-    if state.weights.values8 and not same(state.native_cross,pack_values(cross_snapshot)):
+    if state.weights.values8 and not same(state.native_cross,pack_values(cross_snapshot,state.weights.keys4)):
         raise AssertionError('modified packed cross cache')
     if not same(state.cross_kv,cross_snapshot) or any(not bool((g == -17.).all()) for g in guards):
         raise AssertionError('modified cross cache or out-of-bounds write')

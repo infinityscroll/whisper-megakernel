@@ -32,3 +32,12 @@ def test_cross_values_permutation_is_lossless_and_preserves_each_group():
             chunks=packed[(np.arange(23)*8+group)*1280+col]
             restored=np.r_[chunks.ravel(),x[1472+group::8,col]]
             np.testing.assert_array_equal(restored,x[group::8,col])
+
+
+def test_packed_cross_key_pairs_and_final_four_rows():
+    x=np.arange(1500*1280,dtype=np.uint32).reshape(1500,20,2,32)
+    packed=x.reshape(375,4,20,2,32).transpose(0,2,4,1,3).copy().reshape(-1,4,2)
+    for head in [0,7,19]:
+        for lane in [0,1,30,31]:
+            blocks=packed[(np.arange(375)*20+head)*32+lane]
+            np.testing.assert_array_equal(blocks.reshape(-1,2),x[:,head,:,lane])

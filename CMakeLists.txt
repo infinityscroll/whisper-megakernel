@@ -50,3 +50,8 @@ if(NOT WMK_GRID_FACTOR MATCHES "^[12]$" OR (WMK_VALUES8 AND (NOT WMK_THREADS STR
   message(FATAL_ERROR "invalid grid or value layout")
 endif()
 target_compile_definitions(_wmk PRIVATE WMK_GRID_FACTOR=${WMK_GRID_FACTOR} WMK_VALUES8=$<BOOL:${WMK_VALUES8}>)
+option(WMK_KEYS4 "Group four adjacent cross keys per vector without changing lane ownership" OFF)
+if(WMK_KEYS4 AND (NOT WMK_KEY_TILE OR NOT WMK_VALUES8))
+  message(FATAL_ERROR "K4 shares the V8 pack and tiled score schedule")
+endif()
+target_compile_definitions(_wmk PRIVATE WMK_KEYS4=$<BOOL:${WMK_KEYS4}>)

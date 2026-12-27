@@ -65,6 +65,7 @@ class Weights:
         self.shape = shape
         self.plan = self.plan_for(shape)
         attributes = self.plan.attributes()
+        self.keys4 = attributes.get('keys4', False) and shape == LARGE
         self.values8 = attributes.get('values8', False) and shape == LARGE
         self.params = pack(state_dict, shape, attributes['striped'])
         if attributes['clock_probe']:
@@ -85,10 +86,14 @@ class Workspace:
                    empty(shape.layers, shape.width) if capture else None)
 
 
-def pack_values(cross):
+def pack_values(cross,keys4=False):
     # Native shape is unchanged. A small row-major tail avoids padding the 1500 keys.
     native = torch.empty_like(cross)
-    native[:,0].copy_(cross[:,0])
+    if keys4:
+        chunks=cross[:,0].view(32,375,4,20,2,32)
+        native[:,0].view(32,375,20,32,4,2).copy_(chunks.permute(0,1,3,5,2,4))
+    else:
+        native[:,0].copy_(cross[:,0])
     tiles=cross[:,1,:1472].view(32,23,8,8,1280)
     native[:,1,:1472].view(32,23,8,1280,8).copy_(tiles.permute(0,1,3,4,2))
     native[:,1,1472:].copy_(cross[:,1,1472:])
@@ -104,7 +109,7 @@ class State:
     first_layer: int = 0
 
     def __post_init__(self):
-        self.native_cross = pack_values(self.cross_kv) if self.weights.values8 else self.cross_kv
+        self.native_cross = pack_values(self.cross_kv,self.weights.keys4) if self.weights.values8 else self.cross_kv
 
     def _range(self, token, p, workspace, logits_out, *, first, count,
                layerwise=False, trace=False):

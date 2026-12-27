@@ -16,7 +16,7 @@ for feature in WMK_NO_ALLOC WMK_HINT; do
         cuobjdump --dump-sass "$build/feature$i.cubin" > "$build/feature$i.sass"
     fi
 done
-cmake -DWMK_GRID_FACTOR="${WMK_GRID_FACTOR:-1}" -DWMK_VALUES8="${WMK_VALUES8:-OFF}" \
+cmake -DWMK_KEYS4="${WMK_KEYS4:-OFF}" -DWMK_GRID_FACTOR="${WMK_GRID_FACTOR:-1}" -DWMK_VALUES8="${WMK_VALUES8:-OFF}" \
     -DWMK_KEY_TILE="${WMK_KEY_TILE:-OFF}" -DWMK_NO_ALLOC="${WMK_NO_ALLOC:-OFF}" -DWMK_HINT="${WMK_HINT:-OFF}" \
     -DWMK_LOCAL_NORM="${WMK_LOCAL_NORM:-OFF}" -DWMK_STRIPES="${WMK_STRIPES:-OFF}" \
     -DWMK_CLOCKS="${WMK_CLOCKS:-OFF}" -DWMK_UNROLL="${WMK_UNROLL:-4}" -DWMK_V_UNROLL="${WMK_V_UNROLL:-1}" \

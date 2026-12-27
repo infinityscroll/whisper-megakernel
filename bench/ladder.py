@@ -48,6 +48,7 @@ def run(args):
         w.plan, version = version_info(name)
         attrs = version['attributes']
         w.values8=attrs.get('values8',False)
+        w.keys4=attrs.get('keys4',False)
         if attrs['striped'] not in packed:
             packed[attrs['striped']] = pack(pipe.model.decoder.state_dict(), LARGE, attrs['striped'])
         w.params = packed[attrs['striped']]
