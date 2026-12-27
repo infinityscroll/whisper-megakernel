@@ -1,0 +1,149 @@
+{
+  "status": "COMPLETE",
+  "arms": {
+    "wmk-openai": {
+      "schema": "3.24.8",
+      "activity": {
+        "KERNEL": {
+          "rows": 2472,
+          "union_ns": 54394487
+        },
+        "MEMCPY": {
+          "rows": 89,
+          "union_ns": 121920,
+          "bytes": 4681024
+        }
+      },
+      "gpu_union_ns": 54516407,
+      "first_to_last_gpu_ns": 61044760,
+      "no_recorded_activity_within_span_ns": 6528353,
+      "clip_sha256": "8c4d188dccb3672dc1af51e52c08c01c82349f182babd0c47dd983711247f40c",
+      "sha256": {
+        "wmk-openai.json": "02b3113144efbadc55247e31735a353069a1b08f6c209c56df9e09be26e0616e",
+        "wmk-openai.sqlite": "fab2ece736a6683985835733b14f1d48c2a9d14f66078de0f4ea29d949c87249",
+        "wmk-openai.nsys-rep": "80ca45ce4faea939712c13253553fdbd7f7f05259a9645fb14f3412f70254be9"
+      }
+    },
+    "wmk-ct2": {
+      "schema": "3.24.8",
+      "activity": {
+        "KERNEL": {
+          "rows": 2106,
+          "union_ns": 67244152
+        },
+        "MEMCPY": {
+          "rows": 89,
+          "union_ns": 106016,
+          "bytes": 3913024
+        },
+        "MEMSET": {
+          "rows": 33,
+          "union_ns": 21056,
+          "bytes": 15840
+        }
+      },
+      "gpu_union_ns": 67371224,
+      "first_to_last_gpu_ns": 79555511,
+      "no_recorded_activity_within_span_ns": 12184287,
+      "clip_sha256": "8c4d188dccb3672dc1af51e52c08c01c82349f182babd0c47dd983711247f40c",
+      "sha256": {
+        "wmk-ct2.json": "cae9f12e394bdc4c02708ce3afda4a79f920e489b6ac15ac6e21706e47c415c5",
+        "wmk-ct2.sqlite": "5aa44097ed09bada32ddfbd5b7c4603bfe20e31dfdf1480af93df6601456d59d",
+        "wmk-ct2.nsys-rep": "b5b3899fe3534b371a143438927da2892ae2e6c936cad3dce08ac25ae012f467"
+      }
+    },
+    "faster-whisper": {
+      "schema": "3.24.8",
+      "activity": {
+        "KERNEL": {
+          "rows": 12546,
+          "union_ns": 67429728
+        },
+        "MEMCPY": {
+          "rows": 65,
+          "union_ns": 44224,
+          "bytes": 4612420
+        },
+        "MEMSET": {
+          "rows": 33,
+          "union_ns": 23296,
+          "bytes": 15840
+        }
+      },
+      "gpu_union_ns": 67497248,
+      "first_to_last_gpu_ns": 93916480,
+      "no_recorded_activity_within_span_ns": 26419232,
+      "clip_sha256": "8c4d188dccb3672dc1af51e52c08c01c82349f182babd0c47dd983711247f40c",
+      "sha256": {
+        "faster-whisper.json": "df4a58ecb3fed5dd81b0aafbda843c2218c0c0e5e263f4f1b0872c4b91aca83a",
+        "faster-whisper.sqlite": "a672e5a70bc0cd07a1584bba3da9177383cbb6795b00b185609a41d060d21521",
+        "faster-whisper.nsys-rep": "2a7bc764ccc634972a860bf9c43a0abe17e240d83747a3edc5e107563beb627f"
+      }
+    },
+    "direct-ct2": {
+      "schema": "3.24.8",
+      "activity": {
+        "KERNEL": {
+          "rows": 12546,
+          "union_ns": 67425788
+        },
+        "MEMCPY": {
+          "rows": 65,
+          "union_ns": 44640,
+          "bytes": 4612420
+        },
+        "MEMSET": {
+          "rows": 33,
+          "union_ns": 23488,
+          "bytes": 15840
+        }
+      },
+      "gpu_union_ns": 67493916,
+      "first_to_last_gpu_ns": 93080633,
+      "no_recorded_activity_within_span_ns": 25586717,
+      "clip_sha256": "8c4d188dccb3672dc1af51e52c08c01c82349f182babd0c47dd983711247f40c",
+      "sha256": {
+        "direct-ct2.json": "bfa6a906ef0e2b6bbc88d64af7ef9eb5646a8de036cad47ac76dbf5b55da0a67",
+        "direct-ct2.sqlite": "a541f15939331426317892688becb18ccc65dc54e2ef3e0c5a71c8d0a9c70c14",
+        "direct-ct2.nsys-rep": "37f4c38fa3281b8675b973657309ab10f4c3dfc0d890fc8a471e0f337708b4c7"
+      }
+    }
+  },
+  "sources_sha256": {
+    "manifests/client-study.json": "9e0cc93f9269315bf61c583a3e63733a7187ee49cd696925c8b05ab35492c38c",
+    "tests/gpu/test_endpoint_cuda.py": "04f99305e2377cdeb20b9861857ea70f53c4df368f76fb4607fde1e0d7808f74",
+    "scripts/client-study.sh": "ac45718cadacaf28ba63108e1aad7a229406ff8bdabc7ebba458d88fcf6c5228",
+    "bench/client_activity.py": "f41daf381b7aba3a8ded1712fa87f9858dfa43ef888414a5f3251b7723850127",
+    "bench/client_corpus.py": "a3ea2cefea4cb4d1d1e32571016b0f96ee7cf0bb85297264ebde0ff74b15a9b2",
+    "bench/client_history.py": "5c63866f5079fa636c10ebf7b1de54121df51136ad2f6c230e0ad8e88ac5193b",
+    "bench/client_plan.py": "726d01d243722bdc3929f49180d40a0da27799ccffe5b062768c6979e655984d",
+    "bench/client_report.py": "57683bad3b030391b0c34707346e8961453fa96333bd10a3635abf4323dde5eb",
+    "bench/client_study.py": "da007e52a499ceeca86676f81859bc789dba63771993b040174d6c5a3c9711c6",
+    "bench/client_worker.py": "2ee11aa7b9d9995fcbb64fb07fbdfb525851f57f63d6d24a7ba29a2833311709",
+    "python/wmk/__init__.py": "dfce527b622ad977bb5a353414968eb49db6795b86ce0a205c076e32a4227696",
+    "python/wmk/audio.py": "81c4f62fb6109f8ad4d5cbc5dbe950762cbb89e8d26621c8187998aea949badb",
+    "python/wmk/contract.py": "2cdde87d19ee5b49944b153cde61bf48cff89ea6299f5c8f29131c2b6dc3059f",
+    "python/wmk/ct2.py": "baf8180a772ea5a6055ead532c1da23d45f71f63c5820faff50f48dcbe7112c2",
+    "python/wmk/data.py": "18aa5c5f4bb99326817a173a9d7a64c12ccc95a7d3c11ee9bf75a63ef68b9562",
+    "python/wmk/doctor.py": "be906a6343dd269dfbbafc5cc2a26be92c7db258282d5c24b753c85c806c56de",
+    "python/wmk/endpoint.py": "91a5231045c7f5cc579dad06ff17d15a8703af628bda5556577c9c624f9e1c24",
+    "python/wmk/environment.py": "6e208466fb254ce72ddaa308c71d9ae286598c043232fc99cac153133c9539be",
+    "python/wmk/graph_front.py": "2509fbd7c69fc3e8fb0e067e562ab84f6998e8cb360ef2d3af822cdae09f8921",
+    "python/wmk/holdout.py": "5d00a1e1408c886dd5061994229f16f174cd347170e724346030f85ce86eae27",
+    "python/wmk/inference.py": "3ee15ed9953c8862299a4585f63eb21024b67e577f8065a901340d20ca09e63f",
+    "python/wmk/models.py": "c6ccd28209bf33563dc8e8b6e059ef89d105b90c451d051d579bdcc6506699a5",
+    "python/wmk/options.py": "bff8faead50b023900943292a19a4c98316a7963f27695373965bab245ff911d",
+    "python/wmk/oracle.py": "9ed44ecf1c15265577d0b3dce46006d116865fa9dc5b442ce6a9fa397ab2046c",
+    "python/wmk/replay.py": "8f956ba49154f93e24370b7b20553542dd65c906c0d980c7eb407b844030ab27",
+    "python/wmk/runtime.py": "bf3aa3977f37864a855d840787e2b7d6ec88f18048d15f3745a80bbb22910596",
+    "python/wmk/schedules.py": "4b84c48f121926c647cabf7c947edcdc8a2831376de9c78824a8eec0d82732bf",
+    "python/wmk/short_mel.py": "e1c4fa323f4e109051772743aab258af92b6303ea99b55de4634c0f30861bac5",
+    "python/wmk/trace.py": "c07e0f84c4443b491bbd44925df60fe5c1f951fad428ad02e44261004928d412",
+    "python/wmk/transcriber.py": "aa21a0a24fd6ae4bf59c4830afa9b590af9d14f6597e18c2db24484c3498a2e8",
+    "bench/isolated.py": "fe15602dea4885c6925a4a73cdd33e4396ee02c60b4c3b491e70616d0b74768a",
+    "bench/ct2_bridge.py": "d3fb5fa47123f6b7c7cc82f3e68d621c23392dfa40e5b93a16cc464eca47fb40",
+    "bench/report.py": "90156b2705f435df5767de1d160503e73ee5df6eca4d270a2588012c55ad31cd"
+  },
+  "qualification_sha256": "911dff37afc64860ae328daa8ae325a46d83e784cfcc1385c1a5ac01db482934",
+  "current": null
+}

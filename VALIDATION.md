@@ -2,6 +2,8 @@
 
 ## Resident application follow-up
 
+**PRO evaluation measured, 20% target missed.** [Paired results](docs/whisper-release.md) · [2,072 primary request records](results/live/board-b/short-study/accented.jsonl) · [separate whisper.cpp comparison](results/live/board-b/independent/evidence.json). No further selection on these speakers. The tested `70f3048` short client was chosen before evaluation. The thin `whisper_megakernel.load` entry point selects that application configuration, not a different decoder.
+
 [Measurements, commands, failures and limits](docs/resident.md) · [Board A](results/live/board-a/index.json) · [Board B](results/live/board-b/index.json). Two physical RTX PRO 6000 Blackwell Server Edition GPUs used **sequentially**. Keep the visits separate. Neither is an RTX 5090. A completed application smoke is not a release pass.
 
 ## Historical studies

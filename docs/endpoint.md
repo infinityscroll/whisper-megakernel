@@ -2,6 +2,8 @@
 
 This is a **completed-utterance adapter**, not causal streaming. It accepts live PCM but runs the encoder and greedy decoder **once**, at the endpoint. No rolling previews, previous text, automatic VAD or background queue. The recorded PRO results predate this client; they do not establish its latency.
 
+The application replay now uses `whisper_megakernel.load()`. The matched ordered PRO build selects `short` for the OpenAI frontend; pass `--frontend eager` for the earlier implementation, or `--frontend graph --decoder graph32` for the captured alternative. `--encoder faster-whisper` keeps its own frontend. The [27-speaker study](whisper-release.md) did not use rolling preview.
+
 ## Replay a public utterance
 
 Run from this checkout. The [example](../examples/live_endpoint.py) paces packets against a monotonic 16 kHz sample clock and prints `ready` and `final` JSON lines. It uses [LibriSpeech](data.md) `dev-clean` debug clip `174-84280-0009` (CC BY 4.0), not the desktop test split. Set `WMK_DATA` to an absolute path before starting Python.

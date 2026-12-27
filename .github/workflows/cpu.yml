@@ -11,3 +11,5 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - run: scripts/setup.sh cpu && scripts/cpu.sh
       - run: python3 -B scripts/check-live.py
+      - run: scripts/client-study.sh check results/live/board-b/short-study
+      - run: source scripts/env.sh && "$PYTHON" -m bench.front_comparison --short --check results/live/board-b/frontend/screen

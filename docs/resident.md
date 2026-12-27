@@ -1,5 +1,7 @@
 # Completed speech: a resident Whisper large-v3 client
 
+[Later evaluation on 27 held-out development speakers and the selected application default](whisper-release.md). The measurements below describe the earlier two-speaker diagnosis, not the final cohort.
+
 **This is endpointed transcription, not a causal streaming decoder.** Buffer one utterance of 1–480,000 mono float32 samples at 16 kHz. A caller-supplied endpoint triggers a single transcription. Split longer recordings explicitly, or handle the error. There is no rolling preview or invisible repeated inference.
 
 ## Try a real recording

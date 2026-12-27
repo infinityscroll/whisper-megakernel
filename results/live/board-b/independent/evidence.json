@@ -1,0 +1,866 @@
+{
+  "status": "COMPLETE",
+  "math_qualified": false,
+  "smoke": false,
+  "application": "short",
+  "source_sha": "a37036e6c5625cb666bae3112d606ef673a8dbc9ca8d2b9fe6235c40a6c342fc",
+  "build": {
+    "whisper_cpp": "96ec4d9823e9d0211944172da35f9f29134af990",
+    "source_tar_sha256": "4d46e659151f31535b3947e322a58b0c604d3cbe93dfb284294e989a19d25ad7",
+    "assets_sha256": {
+      "mel_filters.npz": "7450ae70723a5ef9d341e3cee628c7cb0177f36ce42c44b7ed2bf3325f0f6d4c",
+      "multilingual.tiktoken": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+    },
+    "checkpoint": "large-v3.pt",
+    "checkpoint_sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb",
+    "openai": "31243bad24cc746f07d4c8bfdd2d974872cb1803",
+    "ggml": "ggml-large-v3-f16.bin",
+    "storage": "F16 with selected F32 tensors",
+    "driver_sha256": {
+      "CMakeLists.txt": "a47363a567eb53c1d711588844fb3de5444676ba09fb014d911739b8893c0e6e",
+      "driver.cpp": "24a1b476e76897dc27e4c48eae14f5b6a83f0386f2988f0d3dc9732c7c007c11",
+      "greedy.hpp": "64b85e7b2849d442f0c6240585cc2bffaf00e86b6518b8b18e4b323b33d0c5db",
+      "prepare.py": "78039d8fce637fa6c7b26dbfe6adeff8b94cbd2c4b6de9502de201fb28a588b8"
+    },
+    "verify_checkpoint_s": 1.6258545619998586,
+    "conversion_s": 13.24472800400008,
+    "checked_tensors": {
+      "F32": 744,
+      "F16": 515
+    },
+    "ggml_sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+    "published_ggml_bytes_match": true,
+    "torch": "2.15.0+cu132",
+    "numpy": "2.2.6",
+    "build_s": 958.070749517,
+    "options": [
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_CUDA_ARCHITECTURES=120",
+      "-DCMAKE_CUDA_RUNTIME_LIBRARY=Shared",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DGGML_CUDA_GRAPHS=OFF"
+    ],
+    "graphs_requested": false,
+    "compile_commands_sha256": "70d0f8523419249225fb9748e7b9ca396f6506bb2b540cdb26ac2b972b4a1f88",
+    "binary_sha256": "20eb645486f6756c5a1cdec9dcce220b34a26d75aacd1a83e11edc3c4bf6dec5",
+    "tools": {
+      "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+      "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Fri_May_08_10:53:34_AM_PDT_2026\nCuda compilation tools, release 13.2, V13.2.86\nBuild cuda_13.2.r13.2/compiler.37953736_0\n",
+      "c++": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "ninja": "1.13.0.git.kitware.jobserver-pipe-1\n"
+    },
+    "libraries": "\tlinux-vdso.so.1 (0x00002b9e1cc6e000)\n\tlibcudart.so.13 => /usr/local/lib/python3.12/dist-packages/nvidia/cu13/lib/libcudart.so.13 (0x00002b9e21400000)\n\tlibgomp.so.1 => /usr/lib/x86_64-linux-gnu/libgomp.so.1 (0x00002b9e21281000)\n\tlibcublas.so.13 => /usr/local/lib/python3.12/dist-packages/nvidia/cu13/lib/libcublas.so.13 (0x00002b9e21800000)\n\tlibcublasLt.so.13 => /usr/local/lib/python3.12/dist-packages/nvidia/cu13/lib/libcublasLt.so.13 (0x00002b9e24e00000)\n\tlibcuda.so.1 => /usr/lib/x86_64-linux-gnu/libcuda.so.1 (0x00002b9e492b7000)\n\tlibstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00002b9e4f37e000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00002b9e212d9000)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00002b9e213c2000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00002b9e4f5fc000)\n\tlibdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x00002b9e213f0000)\n\tlibpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x00002b9e213f7000)\n\tlibrt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x00002b9e216bf000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000055c82476f000)\n"
+  },
+  "workers": [
+    {
+      "cuda_weight_mb": 3094.36,
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "flash_attn": true,
+      "ftype": 1,
+      "init_ms": 430.393016,
+      "mode": "whisper.cpp",
+      "threads": 4,
+      "version": "1.9.6"
+    },
+    {
+      "mode": "wmk-openai",
+      "graph_capture_ms": 0.0,
+      "build": {
+        "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "role": "development",
+        "visible_gpus": 1,
+        "compute_capability": [
+          12,
+          0
+        ],
+        "revision": "70f30488af60a521416114e481a340dfc739c593",
+        "binary_sha256": "0b6c69179710169028335d753f71492a5ada67fc7db7915e746e53ed75379bec",
+        "plan": {
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "total_memory_bytes": 102038896640,
+          "sm_count": 188,
+          "compute_capability": [
+            12,
+            0
+          ],
+          "l2_bytes": 134217728,
+          "warp_size": 32,
+          "registers_per_sm": 65536,
+          "registers_per_block": 65536,
+          "shared_bytes_per_sm": 102400,
+          "shared_bytes_per_block": 49152,
+          "shared_optin_bytes": 101376,
+          "cooperative": true,
+          "threads": 256,
+          "value_tile": 32,
+          "load_bits": 128,
+          "grid": 564,
+          "keys4": false,
+          "norm_early": true,
+          "local_self": false,
+          "paired_down": true,
+          "striped_input": false,
+          "split_v": false,
+          "fused_probabilities": true,
+          "down_lookahead": false,
+          "values8": true,
+          "grid_factor": 3,
+          "key_tile": true,
+          "no_allocate": false,
+          "prefetch": false,
+          "local_norm": true,
+          "striped": true,
+          "unroll": 4,
+          "v_unroll": 1,
+          "clock_probe": false,
+          "active_per_sm": 3,
+          "dynamic_shared_bytes": 0,
+          "kernel_max_threads": 896,
+          "registers_per_thread": 70,
+          "kernel_shared_bytes": 7480,
+          "kernel_local_bytes": 0,
+          "kernel_const_bytes": 0,
+          "kernel_max_dynamic_bytes": 41672,
+          "binary_version": 120,
+          "ptx_version": 120
+        },
+        "preset": "ordered"
+      },
+      "frontend": "short",
+      "decoder": "full",
+      "graphs": null,
+      "init_ms": 9938.111517,
+      "digest_scans": [
+        {
+          "file": "large-v3.pt",
+          "sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb",
+          "ms": 1615.788849
+        }
+      ],
+      "init_excluding_checksums_ms": 8322.322667999999,
+      "modules": {
+        "torch": true,
+        "whisper": true,
+        "ctranslate2": false,
+        "faster_whisper": false
+      },
+      "gc_tracked_after_load": 273184
+    },
+    {
+      "mode": "wmk-openai",
+      "graph_capture_ms": 0.0,
+      "build": {
+        "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "role": "development",
+        "visible_gpus": 1,
+        "compute_capability": [
+          12,
+          0
+        ],
+        "revision": "70f30488af60a521416114e481a340dfc739c593",
+        "binary_sha256": "0b6c69179710169028335d753f71492a5ada67fc7db7915e746e53ed75379bec",
+        "plan": {
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "total_memory_bytes": 102038896640,
+          "sm_count": 188,
+          "compute_capability": [
+            12,
+            0
+          ],
+          "l2_bytes": 134217728,
+          "warp_size": 32,
+          "registers_per_sm": 65536,
+          "registers_per_block": 65536,
+          "shared_bytes_per_sm": 102400,
+          "shared_bytes_per_block": 49152,
+          "shared_optin_bytes": 101376,
+          "cooperative": true,
+          "threads": 256,
+          "value_tile": 32,
+          "load_bits": 128,
+          "grid": 564,
+          "keys4": false,
+          "norm_early": true,
+          "local_self": false,
+          "paired_down": true,
+          "striped_input": false,
+          "split_v": false,
+          "fused_probabilities": true,
+          "down_lookahead": false,
+          "values8": true,
+          "grid_factor": 3,
+          "key_tile": true,
+          "no_allocate": false,
+          "prefetch": false,
+          "local_norm": true,
+          "striped": true,
+          "unroll": 4,
+          "v_unroll": 1,
+          "clock_probe": false,
+          "active_per_sm": 3,
+          "dynamic_shared_bytes": 0,
+          "kernel_max_threads": 896,
+          "registers_per_thread": 70,
+          "kernel_shared_bytes": 7480,
+          "kernel_local_bytes": 0,
+          "kernel_const_bytes": 0,
+          "kernel_max_dynamic_bytes": 41672,
+          "binary_version": 120,
+          "ptx_version": 120
+        },
+        "preset": "ordered"
+      },
+      "frontend": "short",
+      "decoder": "full",
+      "graphs": null,
+      "init_ms": 10000.70341,
+      "digest_scans": [
+        {
+          "file": "large-v3.pt",
+          "sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb",
+          "ms": 1582.727154
+        }
+      ],
+      "init_excluding_checksums_ms": 8417.976256,
+      "modules": {
+        "torch": true,
+        "whisper": true,
+        "ctranslate2": false,
+        "faster_whisper": false
+      },
+      "gc_tracked_after_load": 273184
+    },
+    {
+      "cuda_weight_mb": 3094.36,
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "flash_attn": true,
+      "ftype": 1,
+      "init_ms": 425.629243,
+      "mode": "whisper.cpp",
+      "threads": 4,
+      "version": "1.9.6"
+    }
+  ],
+  "debug_prior": "911dff37afc64860ae328daa8ae325a46d83e784cfcc1385c1a5ac01db482934",
+  "scope": "Predeclared secondary PRO comparison to the fastest working whisper.cpp configuration on debug.\n\nNever a desktop or math-qualified win. Two fresh process pairs. For every speaker and each of\nPCM and files: one warmup pair, then two timed pairs. Mirrored launch/arm order on the second\nvisit. The existing corpus WER, bootstrap and thermal rules apply. Never resample repeated\nrequests as independent subjects. No alternative decoding options or holdout tuning.\n",
+  "summary": {
+    "pcm": {
+      "scope": "pcm",
+      "candidate": "wmk-openai",
+      "control": "whisper.cpp",
+      "metrics": {
+        "wmk-openai": {
+          "speakers": 27,
+          "timed_requests": 108,
+          "median_ms": 139.8110825,
+          "p95_clip_ms": 222.56324915,
+          "p99_request_ms": 239.58025177999997,
+          "median_rtf": 0.00950141121167406,
+          "errors": 58,
+          "words": 945,
+          "wer": 0.061375661375661375,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 14282.6875,
+          "sm_mhz": 2407.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 45.0,
+          "power_w": 254.829
+        },
+        "whisper.cpp": {
+          "speakers": 27,
+          "timed_requests": 108,
+          "median_ms": 165.318351,
+          "p95_clip_ms": 261.98742775,
+          "p99_request_ms": 278.45710273,
+          "median_rtf": 0.011494678500220935,
+          "errors": 57,
+          "words": 945,
+          "wer": 0.06031746031746032,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 14282.6875,
+          "sm_mhz": 2407.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 45.0,
+          "power_w": 254.829
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "clip_001",
+          "speaker": "voxpopuli:28176",
+          "candidate_ms": 167.06467,
+          "control_ms": 191.578451,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 41
+        },
+        {
+          "clip_id": "clip_003",
+          "speaker": "voxpopuli:101465",
+          "candidate_ms": 102.793214,
+          "control_ms": 117.267568,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 21
+        },
+        {
+          "clip_id": "clip_005",
+          "speaker": "voxpopuli:96785",
+          "candidate_ms": 153.041957,
+          "control_ms": 190.576932,
+          "candidate_edits": 3,
+          "control_edits": 2,
+          "words": 42
+        },
+        {
+          "clip_id": "clip_007",
+          "speaker": "voxpopuli:96774",
+          "candidate_ms": 134.3189665,
+          "control_ms": 160.27156250000002,
+          "candidate_edits": 2,
+          "control_edits": 1,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_009",
+          "speaker": "voxpopuli:28141",
+          "candidate_ms": 128.796424,
+          "control_ms": 150.81334149999998,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_011",
+          "speaker": "voxpopuli:124746",
+          "candidate_ms": 109.2482705,
+          "control_ms": 129.7812755,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_013",
+          "speaker": "voxpopuli:23820",
+          "candidate_ms": 117.6002845,
+          "control_ms": 133.0410795,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 23
+        },
+        {
+          "clip_id": "clip_015",
+          "speaker": "voxpopuli:2054",
+          "candidate_ms": 200.644428,
+          "control_ms": 234.5667855,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 50
+        },
+        {
+          "clip_id": "clip_017",
+          "speaker": "voxpopuli:1472",
+          "candidate_ms": 159.10380350000003,
+          "control_ms": 188.231671,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 39
+        },
+        {
+          "clip_id": "clip_019",
+          "speaker": "voxpopuli:96651",
+          "candidate_ms": 139.8110825,
+          "control_ms": 165.318351,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 33
+        },
+        {
+          "clip_id": "clip_021",
+          "speaker": "voxpopuli:124737",
+          "candidate_ms": 135.785873,
+          "control_ms": 154.748794,
+          "candidate_edits": 0,
+          "control_edits": 1,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_023",
+          "speaker": "voxpopuli:28124",
+          "candidate_ms": 164.6099,
+          "control_ms": 196.9542785,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 37
+        },
+        {
+          "clip_id": "clip_025",
+          "speaker": "voxpopuli:124802",
+          "candidate_ms": 174.216262,
+          "control_ms": 204.71819,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 44
+        },
+        {
+          "clip_id": "clip_027",
+          "speaker": "voxpopuli:96656",
+          "candidate_ms": 84.130027,
+          "control_ms": 100.4966095,
+          "candidate_edits": 5,
+          "control_edits": 6,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_029",
+          "speaker": "voxpopuli:23781",
+          "candidate_ms": 142.077064,
+          "control_ms": 171.7661785,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_031",
+          "speaker": "voxpopuli:95113",
+          "candidate_ms": 90.9048035,
+          "control_ms": 104.70755299999999,
+          "candidate_edits": 6,
+          "control_edits": 8,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_033",
+          "speaker": "voxpopuli:97228",
+          "candidate_ms": 226.338245,
+          "control_ms": 266.6391835,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 51
+        },
+        {
+          "clip_id": "clip_036",
+          "speaker": "voxpopuli:103381",
+          "candidate_ms": 213.7549255,
+          "control_ms": 251.133331,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 52
+        },
+        {
+          "clip_id": "clip_038",
+          "speaker": "voxpopuli:28353",
+          "candidate_ms": 119.22802899999999,
+          "control_ms": 146.2079665,
+          "candidate_edits": 8,
+          "control_edits": 8,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_045",
+          "speaker": "voxpopuli:124706",
+          "candidate_ms": 193.44136650000002,
+          "control_ms": 224.537244,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 45
+        },
+        {
+          "clip_id": "clip_047",
+          "speaker": "voxpopuli:28266",
+          "candidate_ms": 111.038407,
+          "control_ms": 133.288765,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 25
+        },
+        {
+          "clip_id": "clip_053",
+          "speaker": "voxpopuli:28167",
+          "candidate_ms": 123.5486315,
+          "control_ms": 149.68571500000002,
+          "candidate_edits": 1,
+          "control_edits": 2,
+          "words": 26
+        },
+        {
+          "clip_id": "clip_055",
+          "speaker": "voxpopuli:96734",
+          "candidate_ms": 169.5171435,
+          "control_ms": 184.899888,
+          "candidate_edits": 3,
+          "control_edits": 0,
+          "words": 43
+        },
+        {
+          "clip_id": "clip_059",
+          "speaker": "voxpopuli:96842",
+          "candidate_ms": 237.215017,
+          "control_ms": 276.8331385,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 59
+        },
+        {
+          "clip_id": "clip_064",
+          "speaker": "voxpopuli:97136",
+          "candidate_ms": 151.21374500000002,
+          "control_ms": 172.927344,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 29
+        },
+        {
+          "clip_id": "clip_068",
+          "speaker": "voxpopuli:124896",
+          "candidate_ms": 126.5062225,
+          "control_ms": 149.338064,
+          "candidate_edits": 3,
+          "control_edits": 2,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_073",
+          "speaker": "voxpopuli:124879",
+          "candidate_ms": 104.10740849999999,
+          "control_ms": 122.283181,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 24
+        }
+      ],
+      "reduction": 0.15429181543191173,
+      "speedup": 1.1824409627899133,
+      "reduction_ci95": [
+        0.1225400244476218,
+        0.18694895398341338
+      ],
+      "wer_delta_pp": 0.10582010582010581,
+      "wer_delta_pp_ci95": [
+        -0.7927519818799547,
+        1.0183818945093304
+      ],
+      "wer_qualified": false,
+      "disagreements": {
+        "text": 27,
+        "output_ids": 14,
+        "normalized_text": 8,
+        "stop_reason": 0
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    "file": {
+      "scope": "file",
+      "candidate": "wmk-openai",
+      "control": "whisper.cpp",
+      "metrics": {
+        "wmk-openai": {
+          "speakers": 27,
+          "timed_requests": 108,
+          "median_ms": 143.846058,
+          "p95_clip_ms": 226.72106945000002,
+          "p99_request_ms": 240.78916213000002,
+          "median_rtf": 0.009844958477653048,
+          "errors": 58,
+          "words": 945,
+          "wer": 0.061375661375661375,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 14282.6875,
+          "sm_mhz": 2415.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 46.0,
+          "power_w": 249.365
+        },
+        "whisper.cpp": {
+          "speakers": 27,
+          "timed_requests": 108,
+          "median_ms": 165.404955,
+          "p95_clip_ms": 262.62734224999997,
+          "p99_request_ms": 274.64631477,
+          "median_rtf": 0.01145131953223008,
+          "errors": 57,
+          "words": 945,
+          "wer": 0.06031746031746032,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 14282.6875,
+          "sm_mhz": 2415.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 46.0,
+          "power_w": 249.1735
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "clip_001",
+          "speaker": "voxpopuli:28176",
+          "candidate_ms": 170.72220149999998,
+          "control_ms": 189.6967395,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 41
+        },
+        {
+          "clip_id": "clip_003",
+          "speaker": "voxpopuli:101465",
+          "candidate_ms": 104.815373,
+          "control_ms": 117.1394225,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 21
+        },
+        {
+          "clip_id": "clip_005",
+          "speaker": "voxpopuli:96785",
+          "candidate_ms": 159.44944950000001,
+          "control_ms": 194.1260595,
+          "candidate_edits": 3,
+          "control_edits": 2,
+          "words": 42
+        },
+        {
+          "clip_id": "clip_007",
+          "speaker": "voxpopuli:96774",
+          "candidate_ms": 139.7399,
+          "control_ms": 159.9260725,
+          "candidate_edits": 2,
+          "control_edits": 1,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_009",
+          "speaker": "voxpopuli:28141",
+          "candidate_ms": 132.994803,
+          "control_ms": 151.973963,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_011",
+          "speaker": "voxpopuli:124746",
+          "candidate_ms": 112.334235,
+          "control_ms": 127.986115,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_013",
+          "speaker": "voxpopuli:23820",
+          "candidate_ms": 122.3961035,
+          "control_ms": 132.993101,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 23
+        },
+        {
+          "clip_id": "clip_015",
+          "speaker": "voxpopuli:2054",
+          "candidate_ms": 204.363077,
+          "control_ms": 237.94692350000003,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 50
+        },
+        {
+          "clip_id": "clip_017",
+          "speaker": "voxpopuli:1472",
+          "candidate_ms": 163.3949655,
+          "control_ms": 186.8955365,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 39
+        },
+        {
+          "clip_id": "clip_019",
+          "speaker": "voxpopuli:96651",
+          "candidate_ms": 143.846058,
+          "control_ms": 165.404955,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 33
+        },
+        {
+          "clip_id": "clip_021",
+          "speaker": "voxpopuli:124737",
+          "candidate_ms": 141.33320600000002,
+          "control_ms": 155.5141255,
+          "candidate_edits": 0,
+          "control_edits": 1,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_023",
+          "speaker": "voxpopuli:28124",
+          "candidate_ms": 171.192027,
+          "control_ms": 196.864578,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 37
+        },
+        {
+          "clip_id": "clip_025",
+          "speaker": "voxpopuli:124802",
+          "candidate_ms": 178.118718,
+          "control_ms": 203.6292345,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 44
+        },
+        {
+          "clip_id": "clip_027",
+          "speaker": "voxpopuli:96656",
+          "candidate_ms": 88.4680275,
+          "control_ms": 100.899129,
+          "candidate_edits": 5,
+          "control_edits": 6,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_029",
+          "speaker": "voxpopuli:23781",
+          "candidate_ms": 146.99744850000002,
+          "control_ms": 170.094466,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_031",
+          "speaker": "voxpopuli:95113",
+          "candidate_ms": 96.0615555,
+          "control_ms": 104.443142,
+          "candidate_edits": 6,
+          "control_edits": 8,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_033",
+          "speaker": "voxpopuli:97228",
+          "candidate_ms": 230.70566150000002,
+          "control_ms": 268.7528585,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 51
+        },
+        {
+          "clip_id": "clip_036",
+          "speaker": "voxpopuli:103381",
+          "candidate_ms": 217.423688,
+          "control_ms": 248.334471,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 52
+        },
+        {
+          "clip_id": "clip_038",
+          "speaker": "voxpopuli:28353",
+          "candidate_ms": 123.9193285,
+          "control_ms": 143.73631849999998,
+          "candidate_edits": 8,
+          "control_edits": 8,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_045",
+          "speaker": "voxpopuli:124706",
+          "candidate_ms": 197.6316235,
+          "control_ms": 220.8557945,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 45
+        },
+        {
+          "clip_id": "clip_047",
+          "speaker": "voxpopuli:28266",
+          "candidate_ms": 115.4239695,
+          "control_ms": 133.0092575,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 25
+        },
+        {
+          "clip_id": "clip_053",
+          "speaker": "voxpopuli:28167",
+          "candidate_ms": 127.879477,
+          "control_ms": 148.90365500000001,
+          "candidate_edits": 1,
+          "control_edits": 2,
+          "words": 26
+        },
+        {
+          "clip_id": "clip_055",
+          "speaker": "voxpopuli:96734",
+          "candidate_ms": 173.836846,
+          "control_ms": 185.7964965,
+          "candidate_edits": 3,
+          "control_edits": 0,
+          "words": 43
+        },
+        {
+          "clip_id": "clip_059",
+          "speaker": "voxpopuli:96842",
+          "candidate_ms": 240.7713425,
+          "control_ms": 274.4717395,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 59
+        },
+        {
+          "clip_id": "clip_064",
+          "speaker": "voxpopuli:97136",
+          "candidate_ms": 155.634322,
+          "control_ms": 173.89666699999998,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 29
+        },
+        {
+          "clip_id": "clip_068",
+          "speaker": "voxpopuli:124896",
+          "candidate_ms": 131.61774450000001,
+          "control_ms": 151.69352350000003,
+          "candidate_edits": 3,
+          "control_edits": 2,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_073",
+          "speaker": "voxpopuli:124879",
+          "candidate_ms": 108.50408350000001,
+          "control_ms": 126.5879915,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 24
+        }
+      ],
+      "reduction": 0.1303400916858869,
+      "speedup": 1.1498747848898299,
+      "reduction_ci95": [
+        0.09118734040657928,
+        0.14685255471577285
+      ],
+      "wer_delta_pp": 0.10582010582010581,
+      "wer_delta_pp_ci95": [
+        -0.7927519818799547,
+        1.0183818945093304
+      ],
+      "wer_qualified": false,
+      "disagreements": {
+        "text": 27,
+        "output_ids": 14,
+        "normalized_text": 8,
+        "stop_reason": 0
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    }
+  },
+  "raw": {
+    "0.jsonl": "2a2f14abb1981cc1296eef93977b7b53fb253cd7a49342299a882fb3a6ae8326",
+    "1.jsonl": "a0222819dcb12a12265439484164605726662201b638cb0a7e95be7ce8a6ea5a"
+  }
+}

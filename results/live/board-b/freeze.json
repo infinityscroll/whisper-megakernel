@@ -1,0 +1,17 @@
+{
+  "scope": "PRO development only: freeze both engines, no tuning or exclusions after this point",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "driver": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.10",
+  "vox_revision": "2094ed6f84cd4c0684527b2575b03c04357b4f19",
+  "wmk_revision": "70f30488af60a521416114e481a340dfc739c593",
+  "vox_sha": "de4538222dc5663dacba2ba02ff893be0df3e2cc3690331cd7f82985a5ea8431",
+  "wmk_sha": "0b6c69179710169028335d753f71492a5ada67fc7db7915e746e53ed75379bec",
+  "live": "fused/full/cached",
+  "file": "short",
+  "speaker_lock": "8e7d53dcc295445e05abea17123f0fe73d0d285d3290806fe126926140920a9f",
+  "corpus": "2255cc1ddbc8a3faf8b0f5f8fb8bfadec988fa526d0e41f400dc45f69428ec79",
+  "whisper_protocol": "9e0cc93f9269315bf61c583a3e63733a7187ee49cd696925c8b05ab35492c38c",
+  "whisper_debug": "ce2ad147035ac77a1f5fa3bb0d70f7b69584b073229b3c43cf07bad650745139",
+  "installed": "19bbe40b3c255c805654b8f39c5089929ade5254c5edae918b381eb05545be60",
+  "epoch": "2026-12-27T22:19:38Z"
+}

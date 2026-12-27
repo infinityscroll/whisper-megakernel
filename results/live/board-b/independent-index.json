@@ -1,0 +1,14 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "identity": {
+    "build": "e1b27e0e566a62b5f32f1faf27dff11b12d70ab7",
+    "harness": "31d2a47b85fbf88d8d833d25b9bc0d14c75bdf58",
+    "wmk": "70f30488af60a521416114e481a340dfc739c593"
+  },
+  "scope": "Secondary crossover after the protected PRO study. Two fresh 27-speaker visits. F16 converted file, matching prompts and filters, math_qualified false.",
+  "sha256": {
+    "independent/0.jsonl": "2a2f14abb1981cc1296eef93977b7b53fb253cd7a49342299a882fb3a6ae8326",
+    "independent/1.jsonl": "a0222819dcb12a12265439484164605726662201b638cb0a7e95be7ce8a6ea5a",
+    "independent/evidence.json": "240da6af557d68eccb1e4b4e6d5e336d349773e57f28c318a239201c2c652670"
+  }
+}

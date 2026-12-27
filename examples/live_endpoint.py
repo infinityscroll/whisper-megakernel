@@ -10,7 +10,7 @@ import numpy as np
 from wmk.audio import load_pcm
 from wmk.contract import DATA, ROOT, read_json, sha
 from wmk.endpoint import EndpointSession
-from wmk.transcriber import Transcriber, TranscriptionResult
+from whisper_megakernel import load, TranscriptionResult
 
 
 FIXTURE = next(c for c in read_json(ROOT / 'manifests/audio.json')['clips']
@@ -84,10 +84,14 @@ def main():
     modes.add_argument('--encoder', choices=['openai', 'faster-whisper'], default='openai')
     modes.add_argument('--recorded', action='store_true',
                        help='CPU diagnostic: verified fixture + archived text, NOT inference')
+    parser.add_argument('--frontend', choices=['short','eager','graph'], help='explicit frontend override')
+    parser.add_argument('--decoder', choices=['full','graph32'], default='full')
     parser.add_argument('--audio', type=Path, help='one complete utterance, default: public debug FLAC')
     parser.add_argument('--chunk-samples', type=int, default=320)
     parser.add_argument('--speech-end-sample', type=int, help='exclusive end offset at 16 kHz')
     args = parser.parse_args()
+    if args.recorded and (args.frontend is not None or args.decoder!='full'):
+        parser.error('recorded playback does not select a CUDA schedule')
     path = args.audio or DATA / FIXTURE['file']
     digest = sha(path)
     fixture = digest == FIXTURE['sha256']
@@ -103,8 +107,10 @@ def main():
         pause_ms = 350
     pcm = load_pcm(path)
     label = 'recorded fixture, NOT inference' if args.recorded else 'CUDA inference'
-    engine = RecordedFixture(digest) if args.recorded else Transcriber(encoder=args.encoder)
+    engine = RecordedFixture(digest) if args.recorded else load(encoder=args.encoder, frontend=args.frontend, decoder=args.decoder)
     print(json.dumps(dict(event='ready', source=label, clip_sha256=digest, samples=len(pcm),
+                          frontend=None if args.recorded else engine.frontend,
+                          decoder=None if args.recorded else engine.decoder,
                           chunk_samples=args.chunk_samples, speech_end_sample=marker,
                           speech_end_basis=basis, pause_ms=pause_ms)), flush=True)
     final, receipt = replay(engine, pcm, chunk_samples=args.chunk_samples,

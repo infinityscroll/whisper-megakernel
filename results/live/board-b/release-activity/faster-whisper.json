@@ -1,0 +1,102 @@
+{
+  "clip_id": "174-84280-0009",
+  "clip_sha256": "8c4d188dccb3672dc1af51e52c08c01c82349f182babd0c47dd983711247f40c",
+  "worker": {
+    "mode": "faster-whisper",
+    "graph_capture_ms": null,
+    "prompt": [
+      50258,
+      50259,
+      50360,
+      50364
+    ],
+    "compute_type": "float16",
+    "max_length": 448,
+    "options": {
+      "language": "en",
+      "task": "transcribe",
+      "temperature": 0.0,
+      "without_timestamps": true,
+      "suppress_blank": true,
+      "beam_size": 1,
+      "best_of": 1,
+      "patience": 1,
+      "prefix": null,
+      "condition_on_previous_text": false,
+      "initial_prompt": null,
+      "word_timestamps": false,
+      "no_speech_threshold": null,
+      "compression_ratio_threshold": null,
+      "suppress_tokens": [
+        -1
+      ],
+      "vad_filter": false,
+      "log_prob_threshold": null,
+      "max_new_tokens": null,
+      "hotwords": null
+    },
+    "init_ms": 2815.721221,
+    "digest_scans": [
+      {
+        "file": "config.json",
+        "sha256": "a9306624f5ec14270a014b647e5c316b6e03a662c369758d1b90697a7b0655b9",
+        "ms": 0.359332
+      },
+      {
+        "file": "preprocessor_config.json",
+        "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+        "ms": 0.166336
+      },
+      {
+        "file": "tokenizer.json",
+        "sha256": "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca",
+        "ms": 1.482777
+      },
+      {
+        "file": "vocabulary.json",
+        "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1",
+        "ms": 0.680799
+      },
+      {
+        "file": "model.bin",
+        "sha256": "69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1",
+        "ms": 1702.400626
+      }
+    ],
+    "init_excluding_checksums_ms": 1110.6313509999998,
+    "modules": {
+      "torch": false,
+      "whisper": false,
+      "ctranslate2": true,
+      "faster_whisper": true
+    },
+    "gc_tracked_after_load": 37868
+  },
+  "profiled": {
+    "mode": "faster-whisper",
+    "start_ns": 6108654101311,
+    "end_ns": 6108763016839,
+    "latency_ms": 108.915528,
+    "output": {
+      "text": " We never planned to meet, and when we met...",
+      "output_ids": [
+        492,
+        1128,
+        8589,
+        281,
+        1677,
+        11,
+        293,
+        562,
+        321,
+        1131,
+        485
+      ],
+      "selected_ids": null,
+      "decisions": null,
+      "steps": null,
+      "stop_reason": "unobservable",
+      "truncated": null
+    }
+  }
+}

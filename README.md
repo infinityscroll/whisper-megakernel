@@ -1,10 +1,12 @@
 # whisper-megakernel
 
+**[New 27-speaker PRO study](docs/whisper-release.md): 142.29 ms vs 175.06 ms** for stock faster-whisper (18.72% lower, 95% paired interval 16.32–18.89%). One fewer normalized word error than stock, one more than whisper.cpp. The 20% goal was missed here; no RTX 5090 result.
+
 ## Use a resident large-v3 worker
 
 [Install on Linux](docs/install.md) · [File, PCM and endpoint example](docs/resident.md) · [Decoder controls](docs/resident.md#decoder-partition-control-b-only) · [Raw records](results/live/) · [Host integrations](docs/host-integrations.md)
 
-Load `wmk.transcriber.Transcriber` once. Feed `EndpointSession` a completed utterance in arbitrary chunks, or call `transcribe_file_result` directly. Both paths report EOT vs length stops. This is **not** causal streaming. Encoder, prefill and graph replay are separate from the direct cooperative kernel.
+From a [prepared installation](docs/install.md), use `from whisper_megakernel import load; model = load()` once. The checked PRO default uses the short silent extension and the original direct decoder. The low-level `wmk.transcriber.Transcriber` keeps its original defaults. Feed `EndpointSession` a completed utterance in arbitrary chunks, or call `transcribe_file_result` directly. Both paths report EOT vs length stops. This is **not** causal streaming. Encoder, prefill and graph replay are separate from the direct cooperative kernel.
 
 **Hardware:** measured on RTX PRO 6000 Blackwell Server Edition. The captured 32-node decoder beat the direct step on two development utterances. The 20% package comparison on an actual desktop RTX 5090 remains unverified.
 

@@ -1,0 +1,146 @@
+{
+  "clip_id": "174-84280-0009",
+  "clip_sha256": "8c4d188dccb3672dc1af51e52c08c01c82349f182babd0c47dd983711247f40c",
+  "worker": {
+    "mode": "wmk-openai",
+    "graph_capture_ms": 0.0,
+    "build": {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "role": "development",
+      "visible_gpus": 1,
+      "compute_capability": [
+        12,
+        0
+      ],
+      "revision": "70f30488af60a521416114e481a340dfc739c593",
+      "binary_sha256": "0b6c69179710169028335d753f71492a5ada67fc7db7915e746e53ed75379bec",
+      "plan": {
+        "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "total_memory_bytes": 102038896640,
+        "sm_count": 188,
+        "compute_capability": [
+          12,
+          0
+        ],
+        "l2_bytes": 134217728,
+        "warp_size": 32,
+        "registers_per_sm": 65536,
+        "registers_per_block": 65536,
+        "shared_bytes_per_sm": 102400,
+        "shared_bytes_per_block": 49152,
+        "shared_optin_bytes": 101376,
+        "cooperative": true,
+        "threads": 256,
+        "value_tile": 32,
+        "load_bits": 128,
+        "grid": 564,
+        "keys4": false,
+        "norm_early": true,
+        "local_self": false,
+        "paired_down": true,
+        "striped_input": false,
+        "split_v": false,
+        "fused_probabilities": true,
+        "down_lookahead": false,
+        "values8": true,
+        "grid_factor": 3,
+        "key_tile": true,
+        "no_allocate": false,
+        "prefetch": false,
+        "local_norm": true,
+        "striped": true,
+        "unroll": 4,
+        "v_unroll": 1,
+        "clock_probe": false,
+        "active_per_sm": 3,
+        "dynamic_shared_bytes": 0,
+        "kernel_max_threads": 896,
+        "registers_per_thread": 70,
+        "kernel_shared_bytes": 7480,
+        "kernel_local_bytes": 0,
+        "kernel_const_bytes": 0,
+        "kernel_max_dynamic_bytes": 41672,
+        "binary_version": 120,
+        "ptx_version": 120
+      },
+      "preset": "ordered"
+    },
+    "frontend": "short",
+    "decoder": "full",
+    "graphs": null,
+    "init_ms": 9997.82177,
+    "digest_scans": [
+      {
+        "file": "large-v3.pt",
+        "sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb",
+        "ms": 1608.801664
+      }
+    ],
+    "init_excluding_checksums_ms": 8389.020106,
+    "modules": {
+      "torch": true,
+      "whisper": true,
+      "ctranslate2": false,
+      "faster_whisper": false
+    },
+    "gc_tracked_after_load": 273562
+  },
+  "profiled": {
+    "mode": "wmk-openai",
+    "start_ns": 6083693108397,
+    "end_ns": 6083757123020,
+    "latency_ms": 64.014623,
+    "output": {
+      "text": "We never planned to meet, and when we met...",
+      "selected_ids": [
+        492,
+        1128,
+        8589,
+        281,
+        1677,
+        11,
+        293,
+        562,
+        321,
+        1131,
+        485,
+        50257
+      ],
+      "output_ids": [
+        492,
+        1128,
+        8589,
+        281,
+        1677,
+        11,
+        293,
+        562,
+        321,
+        1131,
+        485
+      ],
+      "stop_reason": "eot",
+      "decisions": 12,
+      "steps": 11,
+      "truncated": false,
+      "cap": 224,
+      "mode": "full",
+      "frontend": "short",
+      "backend": "openai",
+      "prompt": [
+        50258,
+        50259,
+        50360,
+        50364
+      ],
+      "timings_ms": {
+        "file_read": 1.335849,
+        "input": 0.052678,
+        "lock_wait": 0.001813,
+        "decode": 62.527649,
+        "total": 63.917989
+      }
+    },
+    "torch_peak_mib": 8090.0048828125
+  }
+}

@@ -78,6 +78,10 @@ for encoder in openai faster-whisper; do
 done
 ```
 
+## Run the selected application
+
+`from whisper_megakernel import load; engine = load()` performs an explicit build check. The qualified ordered PRO path selects `frontend='short'` with the OpenAI encoder. The release role starts with the unmodified `frontend='eager'` and portable control. Explicit overrides are not retried as another backend. See [the population and quality limits](whisper-release.md).
+
 ## Run your own worker on the desktop build
 
 ```bash

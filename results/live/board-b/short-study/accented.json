@@ -1,0 +1,3122 @@
+{
+  "split": "accented",
+  "cold": [
+    {
+      "mode": "wmk-openai",
+      "pair": [
+        "wmk-openai",
+        "direct-ct2"
+      ],
+      "repeat": 0,
+      "init_ms": 9345.536692,
+      "verify_ms": 1603.046732,
+      "first_file_ms": 596.634924,
+      "spawn_to_first_ms": 10065.824093,
+      "device_delta_mib": 9379.3125
+    },
+    {
+      "mode": "direct-ct2",
+      "pair": [
+        "wmk-openai",
+        "direct-ct2"
+      ],
+      "repeat": 0,
+      "init_ms": 2778.897125,
+      "verify_ms": 1773.0486919999998,
+      "first_file_ms": 564.62285,
+      "spawn_to_first_ms": 3449.700447,
+      "device_delta_mib": 3671.375
+    },
+    {
+      "mode": "wmk-openai",
+      "pair": [
+        "wmk-openai",
+        "faster-whisper"
+      ],
+      "repeat": 0,
+      "init_ms": 9868.590208,
+      "verify_ms": 1575.364895,
+      "first_file_ms": 613.386306,
+      "spawn_to_first_ms": 10607.629708,
+      "device_delta_mib": 9379.3125
+    },
+    {
+      "mode": "faster-whisper",
+      "pair": [
+        "wmk-openai",
+        "faster-whisper"
+      ],
+      "repeat": 0,
+      "init_ms": 2646.460001,
+      "verify_ms": 1679.842302,
+      "first_file_ms": 614.667475,
+      "spawn_to_first_ms": 3381.65759,
+      "device_delta_mib": 3671.375
+    },
+    {
+      "mode": "wmk-ct2",
+      "pair": [
+        "wmk-ct2",
+        "direct-ct2"
+      ],
+      "repeat": 0,
+      "init_ms": 11817.049133,
+      "verify_ms": 3259.226161,
+      "first_file_ms": 799.321263,
+      "spawn_to_first_ms": 12746.810571,
+      "device_delta_mib": 12355.3125
+    },
+    {
+      "mode": "direct-ct2",
+      "pair": [
+        "wmk-ct2",
+        "direct-ct2"
+      ],
+      "repeat": 0,
+      "init_ms": 2554.054121,
+      "verify_ms": 1676.845871,
+      "first_file_ms": 557.969177,
+      "spawn_to_first_ms": 3216.108466,
+      "device_delta_mib": 3671.375
+    },
+    {
+      "mode": "wmk-openai",
+      "pair": [
+        "wmk-openai",
+        "wmk-ct2"
+      ],
+      "repeat": 0,
+      "init_ms": 9654.138346,
+      "verify_ms": 1586.949558,
+      "first_file_ms": 600.07467,
+      "spawn_to_first_ms": 10373.229724,
+      "device_delta_mib": 9379.3125
+    },
+    {
+      "mode": "wmk-ct2",
+      "pair": [
+        "wmk-openai",
+        "wmk-ct2"
+      ],
+      "repeat": 0,
+      "init_ms": 11956.199815,
+      "verify_ms": 3254.768933,
+      "first_file_ms": 810.486693,
+      "spawn_to_first_ms": 12887.310187,
+      "device_delta_mib": 12355.375
+    },
+    {
+      "mode": "wmk-ct2",
+      "pair": [
+        "wmk-ct2",
+        "faster-whisper"
+      ],
+      "repeat": 0,
+      "init_ms": 11943.070967,
+      "verify_ms": 3277.499397,
+      "first_file_ms": 826.661286,
+      "spawn_to_first_ms": 12903.910149,
+      "device_delta_mib": 12355.3125
+    },
+    {
+      "mode": "faster-whisper",
+      "pair": [
+        "wmk-ct2",
+        "faster-whisper"
+      ],
+      "repeat": 0,
+      "init_ms": 2534.062729,
+      "verify_ms": 1648.7686569999998,
+      "first_file_ms": 581.406329,
+      "spawn_to_first_ms": 3224.583045,
+      "device_delta_mib": 3671.375
+    },
+    {
+      "mode": "wmk-ct2",
+      "pair": [
+        "wmk-ct2",
+        "faster-whisper"
+      ],
+      "repeat": 1,
+      "init_ms": 11905.611191,
+      "verify_ms": 3272.2729019999997,
+      "first_file_ms": 850.895218,
+      "spawn_to_first_ms": 12883.515587,
+      "device_delta_mib": 12355.3125
+    },
+    {
+      "mode": "faster-whisper",
+      "pair": [
+        "wmk-ct2",
+        "faster-whisper"
+      ],
+      "repeat": 1,
+      "init_ms": 2583.774235,
+      "verify_ms": 1674.601088,
+      "first_file_ms": 596.557709,
+      "spawn_to_first_ms": 3293.381648,
+      "device_delta_mib": 3671.375
+    },
+    {
+      "mode": "wmk-openai",
+      "pair": [
+        "wmk-openai",
+        "faster-whisper"
+      ],
+      "repeat": 1,
+      "init_ms": 9530.495402,
+      "verify_ms": 1601.554029,
+      "first_file_ms": 632.23593,
+      "spawn_to_first_ms": 10277.065645,
+      "device_delta_mib": 9379.3125
+    },
+    {
+      "mode": "faster-whisper",
+      "pair": [
+        "wmk-openai",
+        "faster-whisper"
+      ],
+      "repeat": 1,
+      "init_ms": 2585.080888,
+      "verify_ms": 1666.8530039999998,
+      "first_file_ms": 589.685461,
+      "spawn_to_first_ms": 3283.48572,
+      "device_delta_mib": 3671.375
+    },
+    {
+      "mode": "direct-ct2",
+      "pair": [
+        "wmk-openai",
+        "direct-ct2"
+      ],
+      "repeat": 1,
+      "init_ms": 2507.083099,
+      "verify_ms": 1635.953281,
+      "first_file_ms": 576.320183,
+      "spawn_to_first_ms": 3179.429876,
+      "device_delta_mib": 3671.3125
+    },
+    {
+      "mode": "wmk-openai",
+      "pair": [
+        "wmk-openai",
+        "direct-ct2"
+      ],
+      "repeat": 1,
+      "init_ms": 9838.134814,
+      "verify_ms": 1568.948463,
+      "first_file_ms": 626.871258,
+      "spawn_to_first_ms": 10586.978331,
+      "device_delta_mib": 9379.375
+    },
+    {
+      "mode": "wmk-ct2",
+      "pair": [
+        "wmk-ct2",
+        "direct-ct2"
+      ],
+      "repeat": 1,
+      "init_ms": 11836.682975,
+      "verify_ms": 3257.3618539999998,
+      "first_file_ms": 814.143199,
+      "spawn_to_first_ms": 12772.271998,
+      "device_delta_mib": 12355.3125
+    },
+    {
+      "mode": "direct-ct2",
+      "pair": [
+        "wmk-ct2",
+        "direct-ct2"
+      ],
+      "repeat": 1,
+      "init_ms": 2468.382746,
+      "verify_ms": 1644.5956270000001,
+      "first_file_ms": 576.130976,
+      "spawn_to_first_ms": 3149.845399,
+      "device_delta_mib": 3671.375
+    },
+    {
+      "mode": "wmk-openai",
+      "pair": [
+        "wmk-openai",
+        "wmk-ct2"
+      ],
+      "repeat": 1,
+      "init_ms": 9956.764432,
+      "verify_ms": 1574.50134,
+      "first_file_ms": 636.911427,
+      "spawn_to_first_ms": 10726.239153,
+      "device_delta_mib": 9379.3125
+    },
+    {
+      "mode": "wmk-ct2",
+      "pair": [
+        "wmk-openai",
+        "wmk-ct2"
+      ],
+      "repeat": 1,
+      "init_ms": 12178.054736,
+      "verify_ms": 3328.806334,
+      "first_file_ms": 810.901924,
+      "spawn_to_first_ms": 13125.802866,
+      "device_delta_mib": 12355.375
+    }
+  ],
+  "profile_medians": [
+    {
+      "mode": "wmk-openai",
+      "repeat": 0,
+      "median_file_read_ms": 5.592558,
+      "host_ms": {
+        "audio": 3.501362,
+        "encoder": 6.915125,
+        "prefill": 12.454483,
+        "decoder_step": 0.9827770000000001,
+        "filter": 0.35412399999999994,
+        "select": 111.609925,
+        "top_level_sum": 136.37987
+      },
+      "stream_ms": {
+        "audio": 3.5260798931121826,
+        "encoder": 14.425151824951172,
+        "prefill": 8.181280136108398,
+        "decoder_step": 109.612863779068,
+        "filter": 0.18121600057929754,
+        "select": 1.3876480031758547,
+        "top_level_sum": 137.6119359275326
+      }
+    },
+    {
+      "mode": "wmk-ct2",
+      "repeat": 0,
+      "median_file_read_ms": 5.313837,
+      "host_ms": {
+        "audio": 2.460914,
+        "encoder": 27.749792,
+        "prefill": 13.339788,
+        "decoder_step": 0.889964,
+        "filter": 0.320025,
+        "select": 108.910074,
+        "top_level_sum": 152.272448
+      },
+      "stream_ms": {
+        "audio": 2.4920639991760254,
+        "encoder": 27.813440322875977,
+        "prefill": 13.69164752960205,
+        "decoder_step": 109.36572790145874,
+        "filter": 0.18460800079628825,
+        "select": 1.2792960051447153,
+        "top_level_sum": 153.46543921949342
+      }
+    },
+    {
+      "mode": "wmk-ct2",
+      "repeat": 1,
+      "median_file_read_ms": 5.423279,
+      "host_ms": {
+        "audio": 2.436568,
+        "encoder": 27.839526,
+        "prefill": 12.026896,
+        "decoder_step": 0.890916,
+        "filter": 0.3161999999999999,
+        "select": 108.903642,
+        "top_level_sum": 153.07689100000002
+      },
+      "stream_ms": {
+        "audio": 2.4559359550476074,
+        "encoder": 27.873920440673828,
+        "prefill": 12.381952285766602,
+        "decoder_step": 109.44726467132568,
+        "filter": 0.19449599739164114,
+        "select": 1.3151680026203394,
+        "top_level_sum": 154.26707337703556
+      }
+    },
+    {
+      "mode": "wmk-openai",
+      "repeat": 1,
+      "median_file_read_ms": 5.035636,
+      "host_ms": {
+        "audio": 3.104046,
+        "encoder": 6.575776,
+        "prefill": 11.889113,
+        "decoder_step": 0.8393919999999999,
+        "filter": 0.305354,
+        "select": 112.57505200000001,
+        "top_level_sum": 135.16836400000003
+      },
+      "stream_ms": {
+        "audio": 3.1199679374694824,
+        "encoder": 14.26806354522705,
+        "prefill": 8.176192283630371,
+        "decoder_step": 109.39059162139893,
+        "filter": 0.19174399925395846,
+        "select": 1.2383999917656183,
+        "top_level_sum": 136.31859127571806
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "scope": "pcm",
+      "candidate": "wmk-openai",
+      "control": "direct-ct2",
+      "metrics": {
+        "wmk-openai": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 139.00678299999998,
+          "p95_clip_ms": 222.01004015,
+          "p99_request_ms": null,
+          "median_rtf": 0.00945430083969796,
+          "errors": 58,
+          "words": 945,
+          "wer": 0.061375661375661375,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 13744.6875,
+          "sm_mhz": 2407.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 45.0,
+          "power_w": 263.55550000000005
+        },
+        "direct-ct2": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 162.4631335,
+          "p95_clip_ms": 250.4705299,
+          "p99_request_ms": null,
+          "median_rtf": 0.011491992559516656,
+          "errors": 59,
+          "words": 945,
+          "wer": 0.06243386243386243,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 13744.6875,
+          "sm_mhz": 2407.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 45.0,
+          "power_w": 263.1675
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "clip_001",
+          "speaker": "voxpopuli:28176",
+          "candidate_ms": 166.7590485,
+          "control_ms": 192.5104655,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 41
+        },
+        {
+          "clip_id": "clip_003",
+          "speaker": "voxpopuli:101465",
+          "candidate_ms": 101.9415535,
+          "control_ms": 123.9259455,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 21
+        },
+        {
+          "clip_id": "clip_005",
+          "speaker": "voxpopuli:96785",
+          "candidate_ms": 152.9065645,
+          "control_ms": 176.9725375,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 42
+        },
+        {
+          "clip_id": "clip_007",
+          "speaker": "voxpopuli:96774",
+          "candidate_ms": 135.999708,
+          "control_ms": 158.972893,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_009",
+          "speaker": "voxpopuli:28141",
+          "candidate_ms": 128.4530665,
+          "control_ms": 151.49003199999999,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_011",
+          "speaker": "voxpopuli:124746",
+          "candidate_ms": 107.7399975,
+          "control_ms": 129.6735435,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_013",
+          "speaker": "voxpopuli:23820",
+          "candidate_ms": 116.718226,
+          "control_ms": 142.4795145,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 23
+        },
+        {
+          "clip_id": "clip_015",
+          "speaker": "voxpopuli:2054",
+          "candidate_ms": 200.99627099999998,
+          "control_ms": 229.3416145,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 50
+        },
+        {
+          "clip_id": "clip_017",
+          "speaker": "voxpopuli:1472",
+          "candidate_ms": 158.7735045,
+          "control_ms": 185.4943075,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 39
+        },
+        {
+          "clip_id": "clip_019",
+          "speaker": "voxpopuli:96651",
+          "candidate_ms": 139.00678299999998,
+          "control_ms": 162.4631335,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 33
+        },
+        {
+          "clip_id": "clip_021",
+          "speaker": "voxpopuli:124737",
+          "candidate_ms": 136.4985665,
+          "control_ms": 157.49706350000002,
+          "candidate_edits": 0,
+          "control_edits": 1,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_023",
+          "speaker": "voxpopuli:28124",
+          "candidate_ms": 165.89112949999998,
+          "control_ms": 193.4648305,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 37
+        },
+        {
+          "clip_id": "clip_025",
+          "speaker": "voxpopuli:124802",
+          "candidate_ms": 174.06116400000002,
+          "control_ms": 198.95070700000002,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 44
+        },
+        {
+          "clip_id": "clip_027",
+          "speaker": "voxpopuli:96656",
+          "candidate_ms": 83.4699715,
+          "control_ms": 104.2064815,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_029",
+          "speaker": "voxpopuli:23781",
+          "candidate_ms": 141.0550465,
+          "control_ms": 169.877136,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_031",
+          "speaker": "voxpopuli:95113",
+          "candidate_ms": 91.341543,
+          "control_ms": 111.04940049999999,
+          "candidate_edits": 6,
+          "control_edits": 6,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_033",
+          "speaker": "voxpopuli:97228",
+          "candidate_ms": 225.83565950000002,
+          "control_ms": 254.73033550000002,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 51
+        },
+        {
+          "clip_id": "clip_036",
+          "speaker": "voxpopuli:103381",
+          "candidate_ms": 213.083595,
+          "control_ms": 240.5309835,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 52
+        },
+        {
+          "clip_id": "clip_038",
+          "speaker": "voxpopuli:28353",
+          "candidate_ms": 118.739213,
+          "control_ms": 139.42657,
+          "candidate_edits": 8,
+          "control_edits": 8,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_045",
+          "speaker": "voxpopuli:124706",
+          "candidate_ms": 192.519363,
+          "control_ms": 223.789562,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 45
+        },
+        {
+          "clip_id": "clip_047",
+          "speaker": "voxpopuli:28266",
+          "candidate_ms": 111.064151,
+          "control_ms": 132.2490555,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 25
+        },
+        {
+          "clip_id": "clip_053",
+          "speaker": "voxpopuli:28167",
+          "candidate_ms": 122.9360465,
+          "control_ms": 149.432534,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 26
+        },
+        {
+          "clip_id": "clip_055",
+          "speaker": "voxpopuli:96734",
+          "candidate_ms": 169.2051205,
+          "control_ms": 195.457626,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 43
+        },
+        {
+          "clip_id": "clip_059",
+          "speaker": "voxpopuli:96842",
+          "candidate_ms": 236.766559,
+          "control_ms": 268.471696,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 59
+        },
+        {
+          "clip_id": "clip_064",
+          "speaker": "voxpopuli:97136",
+          "candidate_ms": 151.9587505,
+          "control_ms": 180.071164,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 29
+        },
+        {
+          "clip_id": "clip_068",
+          "speaker": "voxpopuli:124896",
+          "candidate_ms": 126.924313,
+          "control_ms": 153.1125525,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_073",
+          "speaker": "voxpopuli:124879",
+          "candidate_ms": 104.733097,
+          "control_ms": 123.9705285,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 24
+        }
+      ],
+      "reduction": 0.14437952780222607,
+      "speedup": 1.1687424886309326,
+      "reduction_ci95": [
+        0.1333262762705415,
+        0.17103914128790976
+      ],
+      "wer_delta_pp": -0.10582010582010581,
+      "wer_delta_pp_ci95": [
+        -0.34324942791762014,
+        0.0
+      ],
+      "wer_qualified": true,
+      "disagreements": {
+        "text": 1,
+        "output_ids": 1,
+        "normalized_text": 1
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "file",
+      "candidate": "wmk-openai",
+      "control": "direct-ct2",
+      "metrics": {
+        "wmk-openai": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 143.2536065,
+          "p95_clip_ms": 226.89716090000002,
+          "p99_request_ms": null,
+          "median_rtf": 0.009802530994804158,
+          "errors": 58,
+          "words": 945,
+          "wer": 0.061375661375661375,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 13744.6875,
+          "sm_mhz": 2415.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 46.0,
+          "power_w": 257.31399999999996
+        },
+        "direct-ct2": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 170.306163,
+          "p95_clip_ms": 266.45499095,
+          "p99_request_ms": null,
+          "median_rtf": 0.011902424115545058,
+          "errors": 59,
+          "words": 945,
+          "wer": 0.06243386243386243,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 13744.6875,
+          "sm_mhz": 2415.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 46.0,
+          "power_w": 257.5585
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "clip_001",
+          "speaker": "voxpopuli:28176",
+          "candidate_ms": 170.0835375,
+          "control_ms": 199.85521849999998,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 41
+        },
+        {
+          "clip_id": "clip_003",
+          "speaker": "voxpopuli:101465",
+          "candidate_ms": 106.3350645,
+          "control_ms": 126.40411750000001,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 21
+        },
+        {
+          "clip_id": "clip_005",
+          "speaker": "voxpopuli:96785",
+          "candidate_ms": 159.61451,
+          "control_ms": 197.5621135,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 42
+        },
+        {
+          "clip_id": "clip_007",
+          "speaker": "voxpopuli:96774",
+          "candidate_ms": 140.526293,
+          "control_ms": 164.785398,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_009",
+          "speaker": "voxpopuli:28141",
+          "candidate_ms": 132.365511,
+          "control_ms": 160.593754,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_011",
+          "speaker": "voxpopuli:124746",
+          "candidate_ms": 112.79118700000001,
+          "control_ms": 141.59380900000002,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_013",
+          "speaker": "voxpopuli:23820",
+          "candidate_ms": 121.5362365,
+          "control_ms": 145.4244135,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 23
+        },
+        {
+          "clip_id": "clip_015",
+          "speaker": "voxpopuli:2054",
+          "candidate_ms": 204.55945450000002,
+          "control_ms": 242.775289,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 50
+        },
+        {
+          "clip_id": "clip_017",
+          "speaker": "voxpopuli:1472",
+          "candidate_ms": 164.596182,
+          "control_ms": 199.982325,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 39
+        },
+        {
+          "clip_id": "clip_019",
+          "speaker": "voxpopuli:96651",
+          "candidate_ms": 143.2536065,
+          "control_ms": 170.306163,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 33
+        },
+        {
+          "clip_id": "clip_021",
+          "speaker": "voxpopuli:124737",
+          "candidate_ms": 141.443266,
+          "control_ms": 169.5233365,
+          "candidate_edits": 0,
+          "control_edits": 1,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_023",
+          "speaker": "voxpopuli:28124",
+          "candidate_ms": 170.76441599999998,
+          "control_ms": 199.561011,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 37
+        },
+        {
+          "clip_id": "clip_025",
+          "speaker": "voxpopuli:124802",
+          "candidate_ms": 178.024034,
+          "control_ms": 205.141512,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 44
+        },
+        {
+          "clip_id": "clip_027",
+          "speaker": "voxpopuli:96656",
+          "candidate_ms": 87.9887325,
+          "control_ms": 113.290287,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_029",
+          "speaker": "voxpopuli:23781",
+          "candidate_ms": 147.28086000000002,
+          "control_ms": 172.805372,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_031",
+          "speaker": "voxpopuli:95113",
+          "candidate_ms": 96.6076515,
+          "control_ms": 121.8143865,
+          "candidate_edits": 6,
+          "control_edits": 6,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_033",
+          "speaker": "voxpopuli:97228",
+          "candidate_ms": 230.31532850000002,
+          "control_ms": 268.674386,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 51
+        },
+        {
+          "clip_id": "clip_036",
+          "speaker": "voxpopuli:103381",
+          "candidate_ms": 218.9214365,
+          "control_ms": 261.2764025,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 52
+        },
+        {
+          "clip_id": "clip_038",
+          "speaker": "voxpopuli:28353",
+          "candidate_ms": 124.23577449999999,
+          "control_ms": 154.39257700000002,
+          "candidate_edits": 8,
+          "control_edits": 8,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_045",
+          "speaker": "voxpopuli:124706",
+          "candidate_ms": 197.5128545,
+          "control_ms": 226.99458149999998,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 45
+        },
+        {
+          "clip_id": "clip_047",
+          "speaker": "voxpopuli:28266",
+          "candidate_ms": 116.203483,
+          "control_ms": 144.26705099999998,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 25
+        },
+        {
+          "clip_id": "clip_053",
+          "speaker": "voxpopuli:28167",
+          "candidate_ms": 127.4641485,
+          "control_ms": 149.9160335,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 26
+        },
+        {
+          "clip_id": "clip_055",
+          "speaker": "voxpopuli:96734",
+          "candidate_ms": 174.0260535,
+          "control_ms": 199.32552850000002,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 43
+        },
+        {
+          "clip_id": "clip_059",
+          "speaker": "voxpopuli:96842",
+          "candidate_ms": 240.52432299999998,
+          "control_ms": 271.300395,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 59
+        },
+        {
+          "clip_id": "clip_064",
+          "speaker": "voxpopuli:97136",
+          "candidate_ms": 156.1439305,
+          "control_ms": 192.89980500000001,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 29
+        },
+        {
+          "clip_id": "clip_068",
+          "speaker": "voxpopuli:124896",
+          "candidate_ms": 132.534558,
+          "control_ms": 165.787828,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_073",
+          "speaker": "voxpopuli:124879",
+          "candidate_ms": 109.2604965,
+          "control_ms": 138.38498850000002,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 24
+        }
+      ],
+      "reduction": 0.15884660909188597,
+      "speedup": 1.1888438075728307,
+      "reduction_ci95": [
+        0.14721635105071618,
+        0.20057727036510775
+      ],
+      "wer_delta_pp": -0.10582010582010581,
+      "wer_delta_pp_ci95": [
+        -0.34324942791762014,
+        0.0
+      ],
+      "wer_qualified": true,
+      "disagreements": {
+        "text": 1,
+        "output_ids": 1,
+        "normalized_text": 1
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "pcm",
+      "candidate": "wmk-openai",
+      "control": "faster-whisper",
+      "metrics": {
+        "wmk-openai": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 138.27824950000002,
+          "p95_clip_ms": 221.87565794999998,
+          "p99_request_ms": null,
+          "median_rtf": 0.009382618723293807,
+          "errors": 58,
+          "words": 945,
+          "wer": 0.061375661375661375,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 13744.6875,
+          "sm_mhz": 2407.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 45.0,
+          "power_w": 263.35
+        },
+        "faster-whisper": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 164.9003115,
+          "p95_clip_ms": 252.23440519999997,
+          "p99_request_ms": null,
+          "median_rtf": 0.011083675214250353,
+          "errors": 59,
+          "words": 945,
+          "wer": 0.06243386243386243,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 13744.6875,
+          "sm_mhz": 2407.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 45.0,
+          "power_w": 263.35
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "clip_001",
+          "speaker": "voxpopuli:28176",
+          "candidate_ms": 166.298821,
+          "control_ms": 193.7415105,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 41
+        },
+        {
+          "clip_id": "clip_003",
+          "speaker": "voxpopuli:101465",
+          "candidate_ms": 102.02331849999999,
+          "control_ms": 127.462385,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 21
+        },
+        {
+          "clip_id": "clip_005",
+          "speaker": "voxpopuli:96785",
+          "candidate_ms": 154.0532945,
+          "control_ms": 179.226944,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 42
+        },
+        {
+          "clip_id": "clip_007",
+          "speaker": "voxpopuli:96774",
+          "candidate_ms": 136.06499250000002,
+          "control_ms": 160.806783,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_009",
+          "speaker": "voxpopuli:28141",
+          "candidate_ms": 127.4907515,
+          "control_ms": 151.024483,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_011",
+          "speaker": "voxpopuli:124746",
+          "candidate_ms": 107.4627605,
+          "control_ms": 131.72909149999998,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_013",
+          "speaker": "voxpopuli:23820",
+          "candidate_ms": 117.573139,
+          "control_ms": 141.44642800000003,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 23
+        },
+        {
+          "clip_id": "clip_015",
+          "speaker": "voxpopuli:2054",
+          "candidate_ms": 199.88440100000003,
+          "control_ms": 229.374023,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 50
+        },
+        {
+          "clip_id": "clip_017",
+          "speaker": "voxpopuli:1472",
+          "candidate_ms": 159.57714149999998,
+          "control_ms": 186.06348300000002,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 39
+        },
+        {
+          "clip_id": "clip_019",
+          "speaker": "voxpopuli:96651",
+          "candidate_ms": 138.27824950000002,
+          "control_ms": 164.9003115,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 33
+        },
+        {
+          "clip_id": "clip_021",
+          "speaker": "voxpopuli:124737",
+          "candidate_ms": 136.002467,
+          "control_ms": 158.0874925,
+          "candidate_edits": 0,
+          "control_edits": 1,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_023",
+          "speaker": "voxpopuli:28124",
+          "candidate_ms": 166.0322985,
+          "control_ms": 192.4487415,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 37
+        },
+        {
+          "clip_id": "clip_025",
+          "speaker": "voxpopuli:124802",
+          "candidate_ms": 172.991006,
+          "control_ms": 199.92134049999999,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 44
+        },
+        {
+          "clip_id": "clip_027",
+          "speaker": "voxpopuli:96656",
+          "candidate_ms": 83.2832475,
+          "control_ms": 104.916956,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_029",
+          "speaker": "voxpopuli:23781",
+          "candidate_ms": 141.4654365,
+          "control_ms": 166.593237,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_031",
+          "speaker": "voxpopuli:95113",
+          "candidate_ms": 90.2595185,
+          "control_ms": 110.66393350000001,
+          "candidate_edits": 6,
+          "control_edits": 6,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_033",
+          "speaker": "voxpopuli:97228",
+          "candidate_ms": 225.96098849999998,
+          "control_ms": 255.603932,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 51
+        },
+        {
+          "clip_id": "clip_036",
+          "speaker": "voxpopuli:103381",
+          "candidate_ms": 212.34322,
+          "control_ms": 244.372176,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 52
+        },
+        {
+          "clip_id": "clip_038",
+          "speaker": "voxpopuli:28353",
+          "candidate_ms": 118.203166,
+          "control_ms": 141.23749750000002,
+          "candidate_edits": 8,
+          "control_edits": 8,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_045",
+          "speaker": "voxpopuli:124706",
+          "candidate_ms": 192.631419,
+          "control_ms": 220.907296,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 45
+        },
+        {
+          "clip_id": "clip_047",
+          "speaker": "voxpopuli:28266",
+          "candidate_ms": 111.029573,
+          "control_ms": 133.39802450000002,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 25
+        },
+        {
+          "clip_id": "clip_053",
+          "speaker": "voxpopuli:28167",
+          "candidate_ms": 122.0039505,
+          "control_ms": 144.123107,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 26
+        },
+        {
+          "clip_id": "clip_055",
+          "speaker": "voxpopuli:96734",
+          "candidate_ms": 169.7422595,
+          "control_ms": 201.652155,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 43
+        },
+        {
+          "clip_id": "clip_059",
+          "speaker": "voxpopuli:96842",
+          "candidate_ms": 237.64112999999998,
+          "control_ms": 272.50561700000003,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 59
+        },
+        {
+          "clip_id": "clip_064",
+          "speaker": "voxpopuli:97136",
+          "candidate_ms": 150.6583165,
+          "control_ms": 175.8576435,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 29
+        },
+        {
+          "clip_id": "clip_068",
+          "speaker": "voxpopuli:124896",
+          "candidate_ms": 127.624896,
+          "control_ms": 154.58581450000003,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_073",
+          "speaker": "voxpopuli:124879",
+          "candidate_ms": 103.4190745,
+          "control_ms": 125.681063,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 24
+        }
+      ],
+      "reduction": 0.16144336998417363,
+      "speedup": 1.1925253038439714,
+      "reduction_ci95": [
+        0.13970128281970184,
+        0.17440745509026
+      ],
+      "wer_delta_pp": -0.10582010582010581,
+      "wer_delta_pp_ci95": [
+        -0.34324942791762014,
+        0.0
+      ],
+      "wer_qualified": true,
+      "disagreements": {
+        "text": 27,
+        "output_ids": 1,
+        "normalized_text": 1
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "file",
+      "candidate": "wmk-openai",
+      "control": "faster-whisper",
+      "metrics": {
+        "wmk-openai": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 142.2897815,
+          "p95_clip_ms": 225.9608106,
+          "p99_request_ms": null,
+          "median_rtf": 0.009748192630305054,
+          "errors": 58,
+          "words": 945,
+          "wer": 0.061375661375661375,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 13744.6875,
+          "sm_mhz": 2415.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 46.0,
+          "power_w": 257.946
+        },
+        "faster-whisper": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 175.059655,
+          "p95_clip_ms": 262.5343163,
+          "p99_request_ms": null,
+          "median_rtf": 0.011945674204882456,
+          "errors": 59,
+          "words": 945,
+          "wer": 0.06243386243386243,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 13744.6875,
+          "sm_mhz": 2415.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 46.0,
+          "power_w": 257.603
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "clip_001",
+          "speaker": "voxpopuli:28176",
+          "candidate_ms": 169.52695699999998,
+          "control_ms": 203.0770105,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 41
+        },
+        {
+          "clip_id": "clip_003",
+          "speaker": "voxpopuli:101465",
+          "candidate_ms": 105.428962,
+          "control_ms": 132.7214925,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 21
+        },
+        {
+          "clip_id": "clip_005",
+          "speaker": "voxpopuli:96785",
+          "candidate_ms": 158.64236799999998,
+          "control_ms": 195.58225499999998,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 42
+        },
+        {
+          "clip_id": "clip_007",
+          "speaker": "voxpopuli:96774",
+          "candidate_ms": 139.1743315,
+          "control_ms": 168.83916499999998,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_009",
+          "speaker": "voxpopuli:28141",
+          "candidate_ms": 132.2131165,
+          "control_ms": 161.3989505,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_011",
+          "speaker": "voxpopuli:124746",
+          "candidate_ms": 112.2148665,
+          "control_ms": 142.55912849999999,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_013",
+          "speaker": "voxpopuli:23820",
+          "candidate_ms": 121.21822,
+          "control_ms": 150.67075799999998,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 23
+        },
+        {
+          "clip_id": "clip_015",
+          "speaker": "voxpopuli:2054",
+          "candidate_ms": 204.3522245,
+          "control_ms": 241.68147199999999,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 50
+        },
+        {
+          "clip_id": "clip_017",
+          "speaker": "voxpopuli:1472",
+          "candidate_ms": 163.10112700000002,
+          "control_ms": 196.88266299999998,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 39
+        },
+        {
+          "clip_id": "clip_019",
+          "speaker": "voxpopuli:96651",
+          "candidate_ms": 142.2897815,
+          "control_ms": 175.059655,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 33
+        },
+        {
+          "clip_id": "clip_021",
+          "speaker": "voxpopuli:124737",
+          "candidate_ms": 139.4579155,
+          "control_ms": 171.1335555,
+          "candidate_edits": 0,
+          "control_edits": 1,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_023",
+          "speaker": "voxpopuli:28124",
+          "candidate_ms": 170.14021150000002,
+          "control_ms": 202.580558,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 37
+        },
+        {
+          "clip_id": "clip_025",
+          "speaker": "voxpopuli:124802",
+          "candidate_ms": 177.2653875,
+          "control_ms": 210.841831,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 44
+        },
+        {
+          "clip_id": "clip_027",
+          "speaker": "voxpopuli:96656",
+          "candidate_ms": 87.5984775,
+          "control_ms": 113.309863,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_029",
+          "speaker": "voxpopuli:23781",
+          "candidate_ms": 146.708332,
+          "control_ms": 177.026822,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_031",
+          "speaker": "voxpopuli:95113",
+          "candidate_ms": 94.911519,
+          "control_ms": 122.6732635,
+          "candidate_edits": 6,
+          "control_edits": 6,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_033",
+          "speaker": "voxpopuli:97228",
+          "candidate_ms": 229.5317475,
+          "control_ms": 266.211464,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 51
+        },
+        {
+          "clip_id": "clip_036",
+          "speaker": "voxpopuli:103381",
+          "candidate_ms": 217.6286245,
+          "control_ms": 253.954305,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 52
+        },
+        {
+          "clip_id": "clip_038",
+          "speaker": "voxpopuli:28353",
+          "candidate_ms": 124.405236,
+          "control_ms": 152.27455500000002,
+          "candidate_edits": 8,
+          "control_edits": 8,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_045",
+          "speaker": "voxpopuli:124706",
+          "candidate_ms": 197.0784735,
+          "control_ms": 232.642294,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 45
+        },
+        {
+          "clip_id": "clip_047",
+          "speaker": "voxpopuli:28266",
+          "candidate_ms": 115.183482,
+          "control_ms": 142.8872515,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 25
+        },
+        {
+          "clip_id": "clip_053",
+          "speaker": "voxpopuli:28167",
+          "candidate_ms": 126.62686500000001,
+          "control_ms": 155.3318415,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 26
+        },
+        {
+          "clip_id": "clip_055",
+          "speaker": "voxpopuli:96734",
+          "candidate_ms": 173.5122855,
+          "control_ms": 209.65529800000002,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 43
+        },
+        {
+          "clip_id": "clip_059",
+          "speaker": "voxpopuli:96842",
+          "candidate_ms": 240.324716,
+          "control_ms": 289.0149265,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 59
+        },
+        {
+          "clip_id": "clip_064",
+          "speaker": "voxpopuli:97136",
+          "candidate_ms": 155.3467945,
+          "control_ms": 185.84490599999998,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 29
+        },
+        {
+          "clip_id": "clip_068",
+          "speaker": "voxpopuli:124896",
+          "candidate_ms": 131.02982,
+          "control_ms": 160.236705,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_073",
+          "speaker": "voxpopuli:124879",
+          "candidate_ms": 108.08931050000001,
+          "control_ms": 136.2016145,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 24
+        }
+      ],
+      "reduction": 0.18719260871386956,
+      "speedup": 1.2303037727273478,
+      "reduction_ci95": [
+        0.16316275029709426,
+        0.18887136258859483
+      ],
+      "wer_delta_pp": -0.10582010582010581,
+      "wer_delta_pp_ci95": [
+        -0.34324942791762014,
+        0.0
+      ],
+      "wer_qualified": true,
+      "disagreements": {
+        "text": 27,
+        "output_ids": 1,
+        "normalized_text": 1
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "pcm",
+      "candidate": "wmk-ct2",
+      "control": "direct-ct2",
+      "metrics": {
+        "wmk-ct2": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 154.4219655,
+          "p95_clip_ms": 239.5299698,
+          "p99_request_ms": null,
+          "median_rtf": 0.010934094774838863,
+          "errors": 58,
+          "words": 945,
+          "wer": 0.061375661375661375,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 16720.6875,
+          "sm_mhz": 2407.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 45.0,
+          "power_w": 264.3465
+        },
+        "direct-ct2": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 161.53227099999998,
+          "p95_clip_ms": 254.33558484999998,
+          "p99_request_ms": null,
+          "median_rtf": 0.011496303271793934,
+          "errors": 59,
+          "words": 945,
+          "wer": 0.06243386243386243,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 16720.6875,
+          "sm_mhz": 2407.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 45.0,
+          "power_w": 264.624
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "clip_001",
+          "speaker": "voxpopuli:28176",
+          "candidate_ms": 184.964581,
+          "control_ms": 193.404491,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 41
+        },
+        {
+          "clip_id": "clip_003",
+          "speaker": "voxpopuli:101465",
+          "candidate_ms": 121.5986875,
+          "control_ms": 122.1474645,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 21
+        },
+        {
+          "clip_id": "clip_005",
+          "speaker": "voxpopuli:96785",
+          "candidate_ms": 171.7317385,
+          "control_ms": 180.9351175,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 42
+        },
+        {
+          "clip_id": "clip_007",
+          "speaker": "voxpopuli:96774",
+          "candidate_ms": 153.43514,
+          "control_ms": 156.6132795,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_009",
+          "speaker": "voxpopuli:28141",
+          "candidate_ms": 146.02914750000002,
+          "control_ms": 152.489342,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_011",
+          "speaker": "voxpopuli:124746",
+          "candidate_ms": 123.9461995,
+          "control_ms": 128.97136849999998,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_013",
+          "speaker": "voxpopuli:23820",
+          "candidate_ms": 135.717726,
+          "control_ms": 138.958139,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 23
+        },
+        {
+          "clip_id": "clip_015",
+          "speaker": "voxpopuli:2054",
+          "candidate_ms": 219.00526250000001,
+          "control_ms": 230.104072,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 50
+        },
+        {
+          "clip_id": "clip_017",
+          "speaker": "voxpopuli:1472",
+          "candidate_ms": 175.648831,
+          "control_ms": 183.332471,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 39
+        },
+        {
+          "clip_id": "clip_019",
+          "speaker": "voxpopuli:96651",
+          "candidate_ms": 154.4219655,
+          "control_ms": 161.53227099999998,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 33
+        },
+        {
+          "clip_id": "clip_021",
+          "speaker": "voxpopuli:124737",
+          "candidate_ms": 152.13879550000001,
+          "control_ms": 154.883208,
+          "candidate_edits": 0,
+          "control_edits": 1,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_023",
+          "speaker": "voxpopuli:28124",
+          "candidate_ms": 181.9275515,
+          "control_ms": 190.3748975,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 37
+        },
+        {
+          "clip_id": "clip_025",
+          "speaker": "voxpopuli:124802",
+          "candidate_ms": 192.53692,
+          "control_ms": 199.9615655,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 44
+        },
+        {
+          "clip_id": "clip_027",
+          "speaker": "voxpopuli:96656",
+          "candidate_ms": 103.4802665,
+          "control_ms": 104.21455850000001,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_029",
+          "speaker": "voxpopuli:23781",
+          "candidate_ms": 160.5004235,
+          "control_ms": 167.758307,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_031",
+          "speaker": "voxpopuli:95113",
+          "candidate_ms": 108.490543,
+          "control_ms": 113.84736749999999,
+          "candidate_edits": 6,
+          "control_edits": 6,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_033",
+          "speaker": "voxpopuli:97228",
+          "candidate_ms": 242.85232100000002,
+          "control_ms": 257.850577,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 51
+        },
+        {
+          "clip_id": "clip_036",
+          "speaker": "voxpopuli:103381",
+          "candidate_ms": 231.777817,
+          "control_ms": 246.1339365,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 52
+        },
+        {
+          "clip_id": "clip_038",
+          "speaker": "voxpopuli:28353",
+          "candidate_ms": 135.214211,
+          "control_ms": 140.7683095,
+          "candidate_edits": 8,
+          "control_edits": 8,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_045",
+          "speaker": "voxpopuli:124706",
+          "candidate_ms": 212.26904100000002,
+          "control_ms": 222.7130085,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 45
+        },
+        {
+          "clip_id": "clip_047",
+          "speaker": "voxpopuli:28266",
+          "candidate_ms": 128.234576,
+          "control_ms": 133.50226450000002,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 25
+        },
+        {
+          "clip_id": "clip_053",
+          "speaker": "voxpopuli:28167",
+          "candidate_ms": 142.1780845,
+          "control_ms": 149.488587,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 26
+        },
+        {
+          "clip_id": "clip_055",
+          "speaker": "voxpopuli:96734",
+          "candidate_ms": 188.47175349999998,
+          "control_ms": 198.3682335,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 43
+        },
+        {
+          "clip_id": "clip_059",
+          "speaker": "voxpopuli:96842",
+          "candidate_ms": 255.849232,
+          "control_ms": 267.80562399999997,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 59
+        },
+        {
+          "clip_id": "clip_064",
+          "speaker": "voxpopuli:97136",
+          "candidate_ms": 169.5184045,
+          "control_ms": 181.846979,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 29
+        },
+        {
+          "clip_id": "clip_068",
+          "speaker": "voxpopuli:124896",
+          "candidate_ms": 143.538128,
+          "control_ms": 149.527919,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_073",
+          "speaker": "voxpopuli:124879",
+          "candidate_ms": 123.6099905,
+          "control_ms": 126.51668849999999,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 24
+        }
+      ],
+      "reduction": 0.0440178637741061,
+      "speedup": 1.0460446509470183,
+      "reduction_ci95": [
+        0.017719238485814248,
+        0.06779642184762391
+      ],
+      "wer_delta_pp": -0.10582010582010581,
+      "wer_delta_pp_ci95": [
+        -0.34324942791762014,
+        0.0
+      ],
+      "wer_qualified": true,
+      "disagreements": {
+        "text": 1,
+        "output_ids": 1,
+        "normalized_text": 1
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "file",
+      "candidate": "wmk-ct2",
+      "control": "direct-ct2",
+      "metrics": {
+        "wmk-ct2": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 160.803596,
+          "p95_clip_ms": 245.0640214,
+          "p99_request_ms": null,
+          "median_rtf": 0.011220761768239548,
+          "errors": 58,
+          "words": 945,
+          "wer": 0.061375661375661375,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 16720.6875,
+          "sm_mhz": 2411.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 46.0,
+          "power_w": 260.59299999999996
+        },
+        "direct-ct2": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 166.73539499999998,
+          "p95_clip_ms": 262.38685095,
+          "p99_request_ms": null,
+          "median_rtf": 0.011740054352057909,
+          "errors": 59,
+          "words": 945,
+          "wer": 0.06243386243386243,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 16720.6875,
+          "sm_mhz": 2415.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 46.0,
+          "power_w": 260.20849999999996
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "clip_001",
+          "speaker": "voxpopuli:28176",
+          "candidate_ms": 189.16263600000002,
+          "control_ms": 196.12303,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 41
+        },
+        {
+          "clip_id": "clip_003",
+          "speaker": "voxpopuli:101465",
+          "candidate_ms": 125.944446,
+          "control_ms": 128.2018275,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 21
+        },
+        {
+          "clip_id": "clip_005",
+          "speaker": "voxpopuli:96785",
+          "candidate_ms": 176.1884435,
+          "control_ms": 183.16124200000002,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 42
+        },
+        {
+          "clip_id": "clip_007",
+          "speaker": "voxpopuli:96774",
+          "candidate_ms": 158.4762475,
+          "control_ms": 163.25011,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_009",
+          "speaker": "voxpopuli:28141",
+          "candidate_ms": 151.0340385,
+          "control_ms": 161.2056015,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_011",
+          "speaker": "voxpopuli:124746",
+          "candidate_ms": 134.306714,
+          "control_ms": 132.68600600000002,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_013",
+          "speaker": "voxpopuli:23820",
+          "candidate_ms": 143.203091,
+          "control_ms": 147.7408585,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 23
+        },
+        {
+          "clip_id": "clip_015",
+          "speaker": "voxpopuli:2054",
+          "candidate_ms": 223.42648250000002,
+          "control_ms": 234.2654045,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 50
+        },
+        {
+          "clip_id": "clip_017",
+          "speaker": "voxpopuli:1472",
+          "candidate_ms": 185.51178099999998,
+          "control_ms": 188.57484599999998,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 39
+        },
+        {
+          "clip_id": "clip_019",
+          "speaker": "voxpopuli:96651",
+          "candidate_ms": 160.709374,
+          "control_ms": 166.73539499999998,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 33
+        },
+        {
+          "clip_id": "clip_021",
+          "speaker": "voxpopuli:124737",
+          "candidate_ms": 160.803596,
+          "control_ms": 161.53423800000002,
+          "candidate_edits": 0,
+          "control_edits": 1,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_023",
+          "speaker": "voxpopuli:28124",
+          "candidate_ms": 191.581356,
+          "control_ms": 197.37593049999998,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 37
+        },
+        {
+          "clip_id": "clip_025",
+          "speaker": "voxpopuli:124802",
+          "candidate_ms": 196.27828899999997,
+          "control_ms": 205.1445095,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 44
+        },
+        {
+          "clip_id": "clip_027",
+          "speaker": "voxpopuli:96656",
+          "candidate_ms": 107.6110795,
+          "control_ms": 108.391445,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_029",
+          "speaker": "voxpopuli:23781",
+          "candidate_ms": 165.45989300000002,
+          "control_ms": 174.026158,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_031",
+          "speaker": "voxpopuli:95113",
+          "candidate_ms": 116.2698805,
+          "control_ms": 117.18183450000001,
+          "candidate_edits": 6,
+          "control_edits": 6,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_033",
+          "speaker": "voxpopuli:97228",
+          "candidate_ms": 248.5096765,
+          "control_ms": 267.103347,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 51
+        },
+        {
+          "clip_id": "clip_036",
+          "speaker": "voxpopuli:103381",
+          "candidate_ms": 237.0241595,
+          "control_ms": 251.38169349999998,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 52
+        },
+        {
+          "clip_id": "clip_038",
+          "speaker": "voxpopuli:28353",
+          "candidate_ms": 143.5599,
+          "control_ms": 146.877946,
+          "candidate_edits": 8,
+          "control_edits": 8,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_045",
+          "speaker": "voxpopuli:124706",
+          "candidate_ms": 216.6669935,
+          "control_ms": 225.340985,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 45
+        },
+        {
+          "clip_id": "clip_047",
+          "speaker": "voxpopuli:28266",
+          "candidate_ms": 136.0047495,
+          "control_ms": 137.617453,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 25
+        },
+        {
+          "clip_id": "clip_053",
+          "speaker": "voxpopuli:28167",
+          "candidate_ms": 145.8837305,
+          "control_ms": 152.658128,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 26
+        },
+        {
+          "clip_id": "clip_055",
+          "speaker": "voxpopuli:96734",
+          "candidate_ms": 192.63503,
+          "control_ms": 200.83346699999998,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 43
+        },
+        {
+          "clip_id": "clip_059",
+          "speaker": "voxpopuli:96842",
+          "candidate_ms": 259.045481,
+          "control_ms": 273.3770325,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 59
+        },
+        {
+          "clip_id": "clip_064",
+          "speaker": "voxpopuli:97136",
+          "candidate_ms": 172.756575,
+          "control_ms": 184.026544,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 29
+        },
+        {
+          "clip_id": "clip_068",
+          "speaker": "voxpopuli:124896",
+          "candidate_ms": 149.544789,
+          "control_ms": 155.060114,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_073",
+          "speaker": "voxpopuli:124879",
+          "candidate_ms": 126.283859,
+          "control_ms": 130.02283699999998,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 24
+        }
+      ],
+      "reduction": 0.035576123473962995,
+      "speedup": 1.0368884723199845,
+      "reduction_ci95": [
+        0.00452314016549249,
+        0.06309683351790973
+      ],
+      "wer_delta_pp": -0.10582010582010581,
+      "wer_delta_pp_ci95": [
+        -0.34324942791762014,
+        0.0
+      ],
+      "wer_qualified": true,
+      "disagreements": {
+        "text": 1,
+        "output_ids": 1,
+        "normalized_text": 1
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "endpoint",
+      "candidate": "wmk-openai",
+      "control": "wmk-ct2",
+      "metrics": {
+        "wmk-openai": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 140.101003,
+          "p95_clip_ms": 223.83176174999997,
+          "p99_request_ms": null,
+          "median_rtf": 0.009610127862879774,
+          "errors": 58,
+          "words": 945,
+          "wer": 0.061375661375661375,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 22428.6875,
+          "sm_mhz": 2370.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 43.0,
+          "power_w": 217.835,
+          "endpoint_to_receipt_ms": 140.1000765,
+          "endpoint_wait_ms": 131.94459799999998,
+          "speech_end_to_receipt_ms": 290.587214
+        },
+        "wmk-ct2": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 158.5171945,
+          "p95_clip_ms": 242.12070345,
+          "p99_request_ms": null,
+          "median_rtf": 0.011289618620863907,
+          "errors": 58,
+          "words": 945,
+          "wer": 0.061375661375661375,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 22428.6875,
+          "sm_mhz": 2370.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 43.0,
+          "power_w": 215.88799999999998,
+          "endpoint_to_receipt_ms": 158.5161925,
+          "endpoint_wait_ms": 132.67543,
+          "speech_end_to_receipt_ms": 308.027663
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "clip_001",
+          "speaker": "voxpopuli:28176",
+          "candidate_ms": 168.6822335,
+          "control_ms": 188.03981349999998,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 41
+        },
+        {
+          "clip_id": "clip_003",
+          "speaker": "voxpopuli:101465",
+          "candidate_ms": 102.7754645,
+          "control_ms": 120.8030645,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 21
+        },
+        {
+          "clip_id": "clip_005",
+          "speaker": "voxpopuli:96785",
+          "candidate_ms": 156.1050545,
+          "control_ms": 174.2532915,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 42
+        },
+        {
+          "clip_id": "clip_007",
+          "speaker": "voxpopuli:96774",
+          "candidate_ms": 137.091682,
+          "control_ms": 157.52252750000002,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_009",
+          "speaker": "voxpopuli:28141",
+          "candidate_ms": 129.55692649999997,
+          "control_ms": 148.47332799999998,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_011",
+          "speaker": "voxpopuli:124746",
+          "candidate_ms": 109.6645745,
+          "control_ms": 127.1927405,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_013",
+          "speaker": "voxpopuli:23820",
+          "candidate_ms": 118.914568,
+          "control_ms": 136.669671,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 23
+        },
+        {
+          "clip_id": "clip_015",
+          "speaker": "voxpopuli:2054",
+          "candidate_ms": 203.010693,
+          "control_ms": 221.4960155,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 50
+        },
+        {
+          "clip_id": "clip_017",
+          "speaker": "voxpopuli:1472",
+          "candidate_ms": 160.75805250000002,
+          "control_ms": 183.22402799999998,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 39
+        },
+        {
+          "clip_id": "clip_019",
+          "speaker": "voxpopuli:96651",
+          "candidate_ms": 140.101003,
+          "control_ms": 158.5171945,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 33
+        },
+        {
+          "clip_id": "clip_021",
+          "speaker": "voxpopuli:124737",
+          "candidate_ms": 137.05724600000002,
+          "control_ms": 154.257621,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_023",
+          "speaker": "voxpopuli:28124",
+          "candidate_ms": 168.14293750000002,
+          "control_ms": 185.9550125,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 37
+        },
+        {
+          "clip_id": "clip_025",
+          "speaker": "voxpopuli:124802",
+          "candidate_ms": 176.079779,
+          "control_ms": 193.5628185,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 44
+        },
+        {
+          "clip_id": "clip_027",
+          "speaker": "voxpopuli:96656",
+          "candidate_ms": 84.82907900000001,
+          "control_ms": 103.76431249999999,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_029",
+          "speaker": "voxpopuli:23781",
+          "candidate_ms": 142.932831,
+          "control_ms": 162.30091099999999,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_031",
+          "speaker": "voxpopuli:95113",
+          "candidate_ms": 91.8093585,
+          "control_ms": 109.1610475,
+          "candidate_edits": 6,
+          "control_edits": 6,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_033",
+          "speaker": "voxpopuli:97228",
+          "candidate_ms": 227.692593,
+          "control_ms": 244.791198,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 51
+        },
+        {
+          "clip_id": "clip_036",
+          "speaker": "voxpopuli:103381",
+          "candidate_ms": 214.82315549999998,
+          "control_ms": 235.8895495,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 52
+        },
+        {
+          "clip_id": "clip_038",
+          "speaker": "voxpopuli:28353",
+          "candidate_ms": 120.324544,
+          "control_ms": 141.79091,
+          "candidate_edits": 8,
+          "control_edits": 8,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_045",
+          "speaker": "voxpopuli:124706",
+          "candidate_ms": 194.924452,
+          "control_ms": 213.390531,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 45
+        },
+        {
+          "clip_id": "clip_047",
+          "speaker": "voxpopuli:28266",
+          "candidate_ms": 112.96472,
+          "control_ms": 136.8393505,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 25
+        },
+        {
+          "clip_id": "clip_053",
+          "speaker": "voxpopuli:28167",
+          "candidate_ms": 124.9622945,
+          "control_ms": 145.1543245,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 26
+        },
+        {
+          "clip_id": "clip_055",
+          "speaker": "voxpopuli:96734",
+          "candidate_ms": 171.81632100000002,
+          "control_ms": 189.80975999999998,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 43
+        },
+        {
+          "clip_id": "clip_059",
+          "speaker": "voxpopuli:96842",
+          "candidate_ms": 240.17622,
+          "control_ms": 257.61895300000003,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 59
+        },
+        {
+          "clip_id": "clip_064",
+          "speaker": "voxpopuli:97136",
+          "candidate_ms": 153.3384615,
+          "control_ms": 170.9812215,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 29
+        },
+        {
+          "clip_id": "clip_068",
+          "speaker": "voxpopuli:124896",
+          "candidate_ms": 127.791767,
+          "control_ms": 146.05994950000002,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_073",
+          "speaker": "voxpopuli:124879",
+          "candidate_ms": 105.6758385,
+          "control_ms": 123.22482,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 24
+        }
+      ],
+      "reduction": 0.11617787936563562,
+      "speedup": 1.1314493908369807,
+      "reduction_ci95": [
+        0.09578701192580108,
+        0.13910732642347146
+      ],
+      "wer_delta_pp": 0.0,
+      "wer_delta_pp_ci95": [
+        0.0,
+        0.0
+      ],
+      "wer_qualified": true,
+      "disagreements": {
+        "text": 0,
+        "output_ids": 0,
+        "normalized_text": 0
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "pcm",
+      "candidate": "wmk-ct2",
+      "control": "faster-whisper",
+      "metrics": {
+        "wmk-ct2": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 159.24717249999998,
+          "p95_clip_ms": 241.11231,
+          "p99_request_ms": null,
+          "median_rtf": 0.01091837782082278,
+          "errors": 58,
+          "words": 945,
+          "wer": 0.061375661375661375,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 16720.6875,
+          "sm_mhz": 2400.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 45.0,
+          "power_w": 265.43
+        },
+        "faster-whisper": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 167.048304,
+          "p95_clip_ms": 260.6938975,
+          "p99_request_ms": null,
+          "median_rtf": 0.011520966436862215,
+          "errors": 59,
+          "words": 945,
+          "wer": 0.06243386243386243,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 16720.6875,
+          "sm_mhz": 2400.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 45.0,
+          "power_w": 265.868
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "clip_001",
+          "speaker": "voxpopuli:28176",
+          "candidate_ms": 185.9918955,
+          "control_ms": 196.3334205,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 41
+        },
+        {
+          "clip_id": "clip_003",
+          "speaker": "voxpopuli:101465",
+          "candidate_ms": 124.103478,
+          "control_ms": 126.7935605,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 21
+        },
+        {
+          "clip_id": "clip_005",
+          "speaker": "voxpopuli:96785",
+          "candidate_ms": 172.4804875,
+          "control_ms": 180.947192,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 42
+        },
+        {
+          "clip_id": "clip_007",
+          "speaker": "voxpopuli:96774",
+          "candidate_ms": 152.9735635,
+          "control_ms": 160.5458385,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_009",
+          "speaker": "voxpopuli:28141",
+          "candidate_ms": 147.6145055,
+          "control_ms": 158.9111595,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_011",
+          "speaker": "voxpopuli:124746",
+          "candidate_ms": 124.73755799999999,
+          "control_ms": 129.614228,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_013",
+          "speaker": "voxpopuli:23820",
+          "candidate_ms": 134.52466299999998,
+          "control_ms": 142.3784145,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 23
+        },
+        {
+          "clip_id": "clip_015",
+          "speaker": "voxpopuli:2054",
+          "candidate_ms": 218.663546,
+          "control_ms": 229.4057795,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 50
+        },
+        {
+          "clip_id": "clip_017",
+          "speaker": "voxpopuli:1472",
+          "candidate_ms": 178.289135,
+          "control_ms": 187.08246350000002,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 39
+        },
+        {
+          "clip_id": "clip_019",
+          "speaker": "voxpopuli:96651",
+          "candidate_ms": 161.599968,
+          "control_ms": 167.048304,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 33
+        },
+        {
+          "clip_id": "clip_021",
+          "speaker": "voxpopuli:124737",
+          "candidate_ms": 155.78607799999997,
+          "control_ms": 158.37439899999998,
+          "candidate_edits": 0,
+          "control_edits": 1,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_023",
+          "speaker": "voxpopuli:28124",
+          "candidate_ms": 183.851532,
+          "control_ms": 192.2042315,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 37
+        },
+        {
+          "clip_id": "clip_025",
+          "speaker": "voxpopuli:124802",
+          "candidate_ms": 189.8671925,
+          "control_ms": 199.958862,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 44
+        },
+        {
+          "clip_id": "clip_027",
+          "speaker": "voxpopuli:96656",
+          "candidate_ms": 103.029786,
+          "control_ms": 105.335189,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_029",
+          "speaker": "voxpopuli:23781",
+          "candidate_ms": 159.24717249999998,
+          "control_ms": 168.85709,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_031",
+          "speaker": "voxpopuli:95113",
+          "candidate_ms": 112.589382,
+          "control_ms": 114.34419,
+          "candidate_edits": 6,
+          "control_edits": 6,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_033",
+          "speaker": "voxpopuli:97228",
+          "candidate_ms": 244.15002900000002,
+          "control_ms": 255.977693,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 51
+        },
+        {
+          "clip_id": "clip_036",
+          "speaker": "voxpopuli:103381",
+          "candidate_ms": 234.02429899999998,
+          "control_ms": 262.715128,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 52
+        },
+        {
+          "clip_id": "clip_038",
+          "speaker": "voxpopuli:28353",
+          "candidate_ms": 139.910955,
+          "control_ms": 146.412404,
+          "candidate_edits": 8,
+          "control_edits": 8,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_045",
+          "speaker": "voxpopuli:124706",
+          "candidate_ms": 212.404791,
+          "control_ms": 225.329059,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 45
+        },
+        {
+          "clip_id": "clip_047",
+          "speaker": "voxpopuli:28266",
+          "candidate_ms": 131.93086649999998,
+          "control_ms": 139.643474,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 25
+        },
+        {
+          "clip_id": "clip_053",
+          "speaker": "voxpopuli:28167",
+          "candidate_ms": 141.973714,
+          "control_ms": 145.791642,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 26
+        },
+        {
+          "clip_id": "clip_055",
+          "speaker": "voxpopuli:96734",
+          "candidate_ms": 190.492346,
+          "control_ms": 196.748989,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 43
+        },
+        {
+          "clip_id": "clip_059",
+          "speaker": "voxpopuli:96842",
+          "candidate_ms": 254.0555845,
+          "control_ms": 272.093161,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 59
+        },
+        {
+          "clip_id": "clip_064",
+          "speaker": "voxpopuli:97136",
+          "candidate_ms": 168.735969,
+          "control_ms": 175.81372249999998,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 29
+        },
+        {
+          "clip_id": "clip_068",
+          "speaker": "voxpopuli:124896",
+          "candidate_ms": 146.237256,
+          "control_ms": 151.64871799999997,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_073",
+          "speaker": "voxpopuli:124879",
+          "candidate_ms": 121.39149,
+          "control_ms": 126.50493499999999,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 24
+        }
+      ],
+      "reduction": 0.0466998545522499,
+      "speedup": 1.0489875667965158,
+      "reduction_ci95": [
+        0.016343051758005434,
+        0.07108785837032416
+      ],
+      "wer_delta_pp": -0.10582010582010581,
+      "wer_delta_pp_ci95": [
+        -0.34324942791762014,
+        0.0
+      ],
+      "wer_qualified": true,
+      "disagreements": {
+        "text": 27,
+        "output_ids": 1,
+        "normalized_text": 1
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    {
+      "scope": "file",
+      "candidate": "wmk-ct2",
+      "control": "faster-whisper",
+      "metrics": {
+        "wmk-ct2": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 159.1070545,
+          "p95_clip_ms": 244.24665075,
+          "p99_request_ms": null,
+          "median_rtf": 0.011164580415378923,
+          "errors": 58,
+          "words": 945,
+          "wer": 0.061375661375661375,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 16720.6875,
+          "sm_mhz": 2407.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 46.0,
+          "power_w": 257.6735
+        },
+        "faster-whisper": {
+          "speakers": 27,
+          "timed_requests": 54,
+          "median_ms": 172.8149305,
+          "p95_clip_ms": 267.61035855,
+          "p99_request_ms": null,
+          "median_rtf": 0.012362550297763529,
+          "errors": 59,
+          "words": 945,
+          "wer": 0.06243386243386243,
+          "observed_truncated_clips": null,
+          "max_sampled_device_mib": 16720.6875,
+          "sm_mhz": 2415.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 46.0,
+          "power_w": 257.3415
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "clip_001",
+          "speaker": "voxpopuli:28176",
+          "candidate_ms": 189.25957799999998,
+          "control_ms": 205.19764400000003,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 41
+        },
+        {
+          "clip_id": "clip_003",
+          "speaker": "voxpopuli:101465",
+          "candidate_ms": 121.762688,
+          "control_ms": 132.71159749999998,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 21
+        },
+        {
+          "clip_id": "clip_005",
+          "speaker": "voxpopuli:96785",
+          "candidate_ms": 178.51073200000002,
+          "control_ms": 189.33559200000002,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 42
+        },
+        {
+          "clip_id": "clip_007",
+          "speaker": "voxpopuli:96774",
+          "candidate_ms": 158.0924195,
+          "control_ms": 172.8149305,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_009",
+          "speaker": "voxpopuli:28141",
+          "candidate_ms": 150.368807,
+          "control_ms": 164.443929,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_011",
+          "speaker": "voxpopuli:124746",
+          "candidate_ms": 128.141821,
+          "control_ms": 142.70613300000002,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_013",
+          "speaker": "voxpopuli:23820",
+          "candidate_ms": 137.5955385,
+          "control_ms": 149.99552649999998,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 23
+        },
+        {
+          "clip_id": "clip_015",
+          "speaker": "voxpopuli:2054",
+          "candidate_ms": 221.47024750000003,
+          "control_ms": 244.0655635,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 50
+        },
+        {
+          "clip_id": "clip_017",
+          "speaker": "voxpopuli:1472",
+          "candidate_ms": 181.46603,
+          "control_ms": 203.5149065,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 39
+        },
+        {
+          "clip_id": "clip_019",
+          "speaker": "voxpopuli:96651",
+          "candidate_ms": 159.1070545,
+          "control_ms": 171.83381500000002,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 33
+        },
+        {
+          "clip_id": "clip_021",
+          "speaker": "voxpopuli:124737",
+          "candidate_ms": 156.9279955,
+          "control_ms": 172.5534525,
+          "candidate_edits": 0,
+          "control_edits": 1,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_023",
+          "speaker": "voxpopuli:28124",
+          "candidate_ms": 188.285845,
+          "control_ms": 203.62183,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 37
+        },
+        {
+          "clip_id": "clip_025",
+          "speaker": "voxpopuli:124802",
+          "candidate_ms": 195.4826605,
+          "control_ms": 211.31476550000002,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 44
+        },
+        {
+          "clip_id": "clip_027",
+          "speaker": "voxpopuli:96656",
+          "candidate_ms": 106.07019399999999,
+          "control_ms": 116.44874,
+          "candidate_edits": 5,
+          "control_edits": 5,
+          "words": 22
+        },
+        {
+          "clip_id": "clip_029",
+          "speaker": "voxpopuli:23781",
+          "candidate_ms": 164.2990455,
+          "control_ms": 177.9687935,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_031",
+          "speaker": "voxpopuli:95113",
+          "candidate_ms": 113.43376549999999,
+          "control_ms": 127.73803799999999,
+          "candidate_edits": 6,
+          "control_edits": 6,
+          "words": 27
+        },
+        {
+          "clip_id": "clip_033",
+          "speaker": "voxpopuli:97228",
+          "candidate_ms": 248.283639,
+          "control_ms": 269.099085,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 51
+        },
+        {
+          "clip_id": "clip_036",
+          "speaker": "voxpopuli:103381",
+          "candidate_ms": 234.8270115,
+          "control_ms": 264.1366635,
+          "candidate_edits": 0,
+          "control_edits": 0,
+          "words": 52
+        },
+        {
+          "clip_id": "clip_038",
+          "speaker": "voxpopuli:28353",
+          "candidate_ms": 142.133094,
+          "control_ms": 159.7809365,
+          "candidate_edits": 8,
+          "control_edits": 8,
+          "words": 35
+        },
+        {
+          "clip_id": "clip_045",
+          "speaker": "voxpopuli:124706",
+          "candidate_ms": 215.581888,
+          "control_ms": 229.906124,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 45
+        },
+        {
+          "clip_id": "clip_047",
+          "speaker": "voxpopuli:28266",
+          "candidate_ms": 131.68224850000001,
+          "control_ms": 146.253585,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 25
+        },
+        {
+          "clip_id": "clip_053",
+          "speaker": "voxpopuli:28167",
+          "candidate_ms": 145.17513250000002,
+          "control_ms": 160.7525595,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 26
+        },
+        {
+          "clip_id": "clip_055",
+          "speaker": "voxpopuli:96734",
+          "candidate_ms": 192.494787,
+          "control_ms": 209.7948025,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 43
+        },
+        {
+          "clip_id": "clip_059",
+          "speaker": "voxpopuli:96842",
+          "candidate_ms": 261.70455400000003,
+          "control_ms": 283.70902850000004,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 59
+        },
+        {
+          "clip_id": "clip_064",
+          "speaker": "voxpopuli:97136",
+          "candidate_ms": 174.11621300000002,
+          "control_ms": 190.5001535,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 29
+        },
+        {
+          "clip_id": "clip_068",
+          "speaker": "voxpopuli:124896",
+          "candidate_ms": 148.2646565,
+          "control_ms": 163.93828100000002,
+          "candidate_edits": 3,
+          "control_edits": 3,
+          "words": 31
+        },
+        {
+          "clip_id": "clip_073",
+          "speaker": "voxpopuli:124879",
+          "candidate_ms": 126.895561,
+          "control_ms": 135.729499,
+          "candidate_edits": 2,
+          "control_edits": 2,
+          "words": 24
+        }
+      ],
+      "reduction": 0.07932113249902328,
+      "speedup": 1.0861550485179776,
+      "reduction_ci95": [
+        0.05717287428979545,
+        0.10834035147199406
+      ],
+      "wer_delta_pp": -0.10582010582010581,
+      "wer_delta_pp_ci95": [
+        -0.34324942791762014,
+        0.0
+      ],
+      "wer_qualified": true,
+      "disagreements": {
+        "text": 27,
+        "output_ids": 1,
+        "normalized_text": 1
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    }
+  ],
+  "application": "short"
+}
