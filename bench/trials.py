@@ -21,6 +21,10 @@ NAMES=('base','tile16','block128','w128','w256')
 def extension(name):
     directory=ROOT/'.build'/('trial-'+name)
     so,=directory.glob('_wmk*.so')
+    # An alias to the in-process release must use its existing pybind types.
+    import _wmk
+    if so.samefile(_wmk.__file__):
+        return _wmk.Plan(*LARGE),sha(so)
     spec=importlib.util.spec_from_file_location(name+'._wmk',so)
     module=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
