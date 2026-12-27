@@ -15,6 +15,13 @@ extern "C" __global__ void probe(const unsigned *src, unsigned *dst) {
     float result;
     asm volatile("max.f32 %0,%1,%2,%3;" : "=f"(result) : "f"(p[0]),"f"(p[1]),"f"(p[2]));
     *reinterpret_cast<float*>(dst) = result;
+#elif WMK_PROBE == 4
+    unsigned x, y, z, w;
+    asm("ld.global.L1::no_allocate.v4.b32 {%0,%1,%2,%3}, [%4];"
+        : "=r"(x), "=r"(y), "=r"(z), "=r"(w) : "l"(src));
+    dst[0]=x+y+z+w;
+#elif WMK_PROBE == 5
+    asm volatile("prefetch.global.L2 [%0];" : : "l"(src));
 #else
 #error Missing WMK_PROBE selector
 #endif

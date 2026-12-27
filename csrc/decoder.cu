@@ -113,7 +113,14 @@ __device__ __forceinline__ float dot(const half *m, const half *x) {
         #pragma unroll 1
 #endif
         for (int chunk = 0; chunk < N/256; ++chunk) {
-            uint4 r = reinterpret_cast<const uint4*>(m)[chunk * 32 + lane];
+            const uint4 *source = reinterpret_cast<const uint4*>(m) + chunk*32 + lane;
+#if WMK_NO_ALLOC
+            uint4 r;
+            asm("ld.global.L1::no_allocate.v4.b32 {%0,%1,%2,%3}, [%4];"
+                : "=r"(r.x), "=r"(r.y), "=r"(r.z), "=r"(r.w) : "l"(source));
+#else
+            uint4 r = *source;
+#endif
             const unsigned pairs[4] = {r.x,r.y,r.z,r.w};
             #pragma unroll
             for (int j = 0; j < 4; ++j) {
@@ -161,14 +168,34 @@ __device__ void project(const half *m, const half *bias, const half *u, half *q,
 template<int W, int D, bool Cross>
 __device__ void attention(cg::grid_group grid, const half *q, const half *k, const half *v,
                           int rows, half *scores, half *context, float *buf,
-                          int64_t *cycles, int phase) {
+                          int64_t *cycles, int phase, const half *next) {
     const int length = Cross && WMK_V_UNROLL>1 && W == 1280 ? 1500 : rows;
     constexpr int heads = W / D;
     constexpr float scale = D == 64 ? 0.3535533905932737622f : 0.5f;
     static_assert(D == 64 || D == 16);
     // A different warp for each (head, key). The manual self mask at a single
     // query is a broadcast FP32 zero. Widen the already-rounded dot in softmax.
-    for (int r = warp_id(); r < heads * length; r += warps()) {
+    if constexpr (Cross && WMK_KEY_TILE && W == 1280) {
+        // Keep the same lane's pair of Q terms across eight adjacent keys.
+        // Still two FP16 casts per scaled Q/K pair and the identical warp tree.
+        constexpr int keys = 8, tiles = (1500 + keys - 1) / keys;
+        const int lane = threadIdx.x & 31;
+        for (int tile = warp_id(); tile < heads*tiles; tile += warps()) {
+            int head = tile / tiles, t = (tile % tiles) * keys;
+            int col = head*D + lane;
+            float q0 = f(h(f(q[col]) * scale)), q1 = f(h(f(q[col+32]) * scale));
+            #pragma unroll
+            for (int i = 0; i < keys; ++i) {
+                if (t+i < 1500) {
+                    auto row = k + (t+i)*W + col;
+                    float y = fmaf(q0, f(h(f(row[0])*scale)), 0.f);
+                    y = fmaf(q1, f(h(f(row[32])*scale)), y);
+                    y = warp_reduce(y);
+                    if (owner()) scores[head*1500 + t+i] = h(y);
+                }
+            }
+        }
+    } else for (int r = warp_id(); r < heads * length; r += warps()) {
         int base = r / length * D;
         int t = r % length;
         float sum = 0.f;
@@ -198,6 +225,16 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
     // walk disjoint key positions, and sum rounded probabilities in fixed order.
     constexpr int cols = WMK_TILE, groups = kThreads / cols;
     const int lane = threadIdx.x % cols, group = threadIdx.x / cols;
+    if constexpr (WMK_HINT && W == 1280) {
+        // A bounded, independent hint; no polling, counter or visibility assumption.
+        constexpr int active = W / cols;
+        if (blockIdx.x >= active) {
+            int rank = (blockIdx.x - active) * kThreads + threadIdx.x;
+            int workers = (gridDim.x - active) * kThreads;
+            for (int line = rank; line < W*W/64; line += workers)
+                asm volatile("prefetch.global.L2 [%0];" : : "l"(next + 64*line));
+        }
+    }
     for (int tile = blockIdx.x; tile < W / cols; tile += gridDim.x) {
         const int col = tile * cols + lane;
         const half *s = scores + (col / D) * length;
@@ -276,7 +313,7 @@ __global__ void wmk_decoder_range(Args a, int first, int count) {
         project<W, true>(w, b, u, q, k + a.p * W, v + a.p * W);
         grid.sync();
         WMK_STAMP(phase+1);
-        attention<W,D,false>(grid, q, k, v, a.p+1, tmp, ctx, buf, cycles, phase+2);
+        attention<W,D,false>(grid, q, k, v, a.p+1, tmp, ctx, buf, cycles, phase+2, w + 3*M);
         WMK_STAMP(phase+4);
         residual<W,W>(w + 3*M, b + 2*W, ctx, x);
         grid.sync();
@@ -287,7 +324,7 @@ __global__ void wmk_decoder_range(Args a, int first, int count) {
         project<W, false>(w + 4*M, b + 3*W, u, q);
         grid.sync();
         WMK_STAMP(phase+7);
-        attention<W,D,true>(grid, q, ck, cv, a.s.audio, tmp, ctx, buf, cycles, phase+8);
+        attention<W,D,true>(grid, q, ck, cv, a.s.audio, tmp, ctx, buf, cycles, phase+8, w + 5*M);
         WMK_STAMP(phase+10);
         residual<W,W>(w + 5*M, b + 4*W, ctx, x);
         grid.sync();

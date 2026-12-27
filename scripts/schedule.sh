@@ -3,7 +3,7 @@
 source "$(dirname "$0")/env.sh"
 [[ $# -gt 0 ]] || { echo 'specify trial names' >&2; exit 2; }
 for label in "$@"; do
-    flags=(WMK_BITS=32 WMK_THREADS=256 WMK_TILE=32 WMK_UNROLL=4 WMK_STRIPES=OFF WMK_LOCAL_NORM=OFF WMK_CLOCKS=OFF WMK_V_UNROLL=1)
+    flags=(WMK_BITS=32 WMK_THREADS=256 WMK_TILE=32 WMK_UNROLL=4 WMK_STRIPES=OFF WMK_LOCAL_NORM=OFF WMK_CLOCKS=OFF WMK_V_UNROLL=1 WMK_KEY_TILE=OFF WMK_NO_ALLOC=OFF WMK_HINT=OFF)
     case $label in
         clock) flags+=(WMK_CLOCKS=ON);;
         portable) ;;
@@ -11,6 +11,10 @@ for label in "$@"; do
         unroll) flags+=(WMK_UNROLL=20);;
         striped) flags+=(WMK_UNROLL=20 WMK_STRIPES=ON);;
         values) flags+=(WMK_V_UNROLL=16);;
+        keys) flags+=(WMK_KEY_TILE=ON);;
+        packed) flags+=(WMK_STRIPES=ON);;
+        bypass) flags+=(WMK_STRIPES=ON WMK_NO_ALLOC=ON);;
+        hints) flags+=(WMK_HINT=ON);;
         *) echo "Unknown trial $label" >&2; exit 2;;
     esac
     env WMK_TRIAL="$label" "${flags[@]}" scripts/build.sh

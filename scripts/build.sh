@@ -9,7 +9,15 @@ if [[ ${WMK_BITS:-32} = 256 ]]; then
     cuobjdump --dump-sass "$build/v8.cubin" > "$build/v8.sass"
     grep -q 'LDG.*\.256' "$build/v8.sass"
 fi
-cmake -DWMK_LOCAL_NORM="${WMK_LOCAL_NORM:-OFF}" -DWMK_STRIPES="${WMK_STRIPES:-OFF}" \
+for feature in WMK_NO_ALLOC WMK_HINT; do
+    if [[ ${!feature:-OFF} != OFF ]]; then
+        i=4; if [[ $feature = WMK_HINT ]]; then i=5; fi
+        nvcc -arch=sm_120 -cubin -DWMK_PROBE=$i csrc/isa_probe.cu -o "$build/feature$i.cubin"
+        cuobjdump --dump-sass "$build/feature$i.cubin" > "$build/feature$i.sass"
+    fi
+done
+cmake -DWMK_KEY_TILE="${WMK_KEY_TILE:-OFF}" -DWMK_NO_ALLOC="${WMK_NO_ALLOC:-OFF}" -DWMK_HINT="${WMK_HINT:-OFF}" \
+    -DWMK_LOCAL_NORM="${WMK_LOCAL_NORM:-OFF}" -DWMK_STRIPES="${WMK_STRIPES:-OFF}" \
     -DWMK_CLOCKS="${WMK_CLOCKS:-OFF}" -DWMK_UNROLL="${WMK_UNROLL:-4}" -DWMK_V_UNROLL="${WMK_V_UNROLL:-1}" \
     -DWMK_THREADS="${WMK_THREADS:-256}" -DWMK_TILE="${WMK_TILE:-32}" -DWMK_BITS="${WMK_BITS:-32}" -S . -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DPython_EXECUTABLE="$PYTHON" \
     -Dpybind11_DIR="$("$PYTHON" -m pybind11 --cmakedir)" 2>&1 | tee "$build/config.log"

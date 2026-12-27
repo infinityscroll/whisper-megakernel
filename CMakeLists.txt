@@ -36,3 +36,11 @@ endif()
 target_compile_definitions(_wmk PRIVATE WMK_LOCAL_NORM=$<BOOL:${WMK_LOCAL_NORM}>
     WMK_STRIPES=$<BOOL:${WMK_STRIPES}> WMK_CLOCKS=$<BOOL:${WMK_CLOCKS}>
     WMK_UNROLL=${WMK_UNROLL} WMK_V_UNROLL=${WMK_V_UNROLL})
+option(WMK_KEY_TILE "Process groups of consecutive keys using the same scaled query" OFF)
+option(WMK_NO_ALLOC "Avoid allocating streamed striped weight reads into L1" OFF)
+option(WMK_HINT "Prefetch output weights on inactive value CTAs" OFF)
+if(WMK_NO_ALLOC AND NOT WMK_STRIPES)
+  message(FATAL_ERROR "L1 bypass control requires the striped path")
+endif()
+target_compile_definitions(_wmk PRIVATE WMK_KEY_TILE=$<BOOL:${WMK_KEY_TILE}>
+  WMK_NO_ALLOC=$<BOOL:${WMK_NO_ALLOC}> WMK_HINT=$<BOOL:${WMK_HINT}>)
