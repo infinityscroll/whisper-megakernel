@@ -17,3 +17,5 @@ The same-wrapper reference took 348.80 ms, full reduced its latency by 20.31% (1
 The initial [counter profile](../results/development/counters.json) suggests poor latency hiding and phase imbalance, not saturation of nominal DRAM bandwidth. One CTA per SM, very narrow normalization/softmax phases, and 482 grid barriers remain. [The bandwidth model](roofline-selected.md) counts bytes, not waiting. [The fixed trials](trials.md) separately measured smaller CTAs, more V work groups, and aligned reads. No tested change both improved speed and passed all release gates. The objective is a validated mechanism, not a speedup inferred from reducing launch count.
 
 Rebuild and inspect using [the exact staged workflow](reproduction.md). Do not reuse development timing as final evidence. The 5090 differs in SM count, memory and latency despite the common native SM 120 instruction target.
+
+[Retained SASS audit and break-even calculation](assembly.md)
