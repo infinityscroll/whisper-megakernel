@@ -1,0 +1,264 @@
+{
+  "schema": "whisper.competitors.v1",
+  "checked_utc": "2026-12-27",
+  "target": "One NVIDIA GeForce RTX 5090, Linux x86_64, SM 120",
+  "status": "untested",
+  "evidence": "Public source, release and artifact metadata only. source_sha256 covers inspected files. Distribution and weight digests are published pins, not evidence of installation, conversion or execution.",
+  "results": [],
+  "contract": {
+    "model": "multilingual large-v3 (not Turbo)",
+    "batch": 1,
+    "pcm": "mono float32 at 16000 Hz, 1 to 480000 samples",
+    "precision": "FP16 activations, FP32 accumulation",
+    "language": "en",
+    "task": "transcribe",
+    "max_decisions": 224,
+    "prompt": [
+      50258,
+      50259,
+      50360,
+      50364
+    ],
+    "eot": 50257,
+    "filters": "manifests/tokens.json",
+    "policy": "greedy, first-only blank/EOT suppression, no VAD, timestamps, prior text, fallback or speech veto",
+    "workload": "warm file to final text; same PCM, same features and endpoint-to-final scored separately"
+  },
+  "checkpoints": {
+    "openai_and_systran": {
+      "manifest": "manifests/models.json",
+      "manifest_sha256": "902937852e27b7c65e4db738af1589f82b12bb03f0eb888b9e9f4aec34cc431b",
+      "license": "MIT",
+      "conversion": "Use the hash-verified SYSTRAN artifact for stock and direct CT2. A local float16 conversion is a separate artifact."
+    },
+    "hf": {
+      "repo": "https://huggingface.co/openai/whisper-large-v3",
+      "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+      "license": "apache-2.0",
+      "sha256": {
+        "model.safetensors": "a8e94b85976e5864ba3e9525c7e6c83b2a1eca42d4b797a0c7c24d778e40fd95",
+        "added_tokens.json": "3c51f66c4c21f9e126970078f11ae77a78c74aee8df606ee9daba86e467108e0",
+        "config.json": "ad0e8d1e46f4d01f7861a21509e5d0f977d6cc1f367a370603c92541d819807b",
+        "generation_config.json": "fbdfa70135de9b1d31553393f14e80aaeb1936ea36576b2ba864055943c09d23",
+        "merges.txt": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6",
+        "normalizer.json": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd",
+        "preprocessor_config.json": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+        "special_tokens_map.json": "1c70773c078cb2ca96e0fcff113102f1d3e2b1504272c3bb63b035d4a6700d87",
+        "tokenizer.json": "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca",
+        "tokenizer_config.json": "844b642c73a91359722f47b35705f7174686df33d252695d8572cf9ac03a6389",
+        "vocab.json": "e2aa043ef015641d363d8288e7c241c85e36a5c761fb303598e0710233344387"
+      }
+    },
+    "ggml_reference": {
+      "repo": "https://huggingface.co/ggerganov/whisper.cpp",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "license": "mit",
+      "sha256": {
+        "ggml-large-v3.bin": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2"
+      }
+    }
+  },
+  "sources": {
+    "faster-whisper": {
+      "repo": "https://github.com/SYSTRAN/faster-whisper",
+      "tag": "v1.2.1",
+      "revision": "65882eee9f5cdbeeb2d877f1131d48cf241b327d",
+      "upstream": "https://github.com/SYSTRAN/faster-whisper/releases/tag/v1.2.1",
+      "license": "MIT",
+      "eligibility": "candidate",
+      "reason": "Frozen non-batched file API and ndarray API. Consume generator fully. CT2 controls length; max_new_tokens must remain null.",
+      "settings": "python/wmk/options.py:FASTER; python/wmk/models.py:load_faster; av==15.1.0",
+      "distribution": {
+        "url": "https://files.pythonhosted.org/packages/05/99/49ee85903dee060d9f08297b4a342e5e0bcfca2f027a07b4ee0a38ab13f9/faster_whisper-1.2.1-py3-none-any.whl",
+        "sha256": "79a66ad50688c0b794dd501dc340a736992a6342f7f95e5811be60b5224a26a7"
+      },
+      "source_sha256": {
+        "faster_whisper/transcribe.py": "5d5ffb00018561d3d529b2c72e1d9f5fff055bea725f3cccc7c6c67f5cc8ffe4",
+        "faster_whisper/audio.py": "60a1d8638f718cbf6d245aed3e5a5aa61c1f822a0b0fe9b48a7c928d47c23909"
+      }
+    },
+    "ctranslate2": {
+      "repo": "https://github.com/OpenNMT/CTranslate2",
+      "tag": "v4.9.5",
+      "revision": "9682411cc1fe1251617838ea02e70fa91112159b",
+      "upstream": "https://github.com/OpenNMT/CTranslate2/releases/tag/v4.9.5",
+      "license": "MIT",
+      "eligibility": "candidate",
+      "reason": "Direct encode and generate; keep verified CT2 features and tokenizer alive. No native file API. sequences_ids excludes EOT.",
+      "settings": {
+        "device": "cuda",
+        "compute_type": "float16",
+        "beam_size": 1,
+        "sampling_topk": 1,
+        "max_length": 448,
+        "suppress_blank": true,
+        "suppress_tokens": "manifests/tokens.json:always",
+        "score_controls": [
+          "wrapper: scores and no-speech probability",
+          "direct text-only: neither"
+        ]
+      },
+      "distribution": {
+        "url": "https://files.pythonhosted.org/packages/dc/3d/e53966804a80eabbea9de95b4e2b374be798ee1150860d0c12e089446e1a/ctranslate2-4.9.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "4eb1a7495b500eb450e24221ca7b63dfc84a37c7591f325e548ea798e7d8f90c"
+      },
+      "source_sha256": {
+        "src/models/whisper.cc": "ecc9c598be853e7fb84f6853cb99a6d2d9c3adfb5386aa7717fbb6eebea6b4bb",
+        "python/cpp/whisper.cc": "1e1bef79c3eaa540e85c421423106edcbedc3e2681ee8f5bc73b5c0ab2caf6a8",
+        "src/cuda/primitives.cu": "26f5ae036699065fa98bfdb2392c0b44e1d2b1ef403ef2b21faac56b7cf789df",
+        "src/layers/whisper.cc": "a31383e5544d0cd9548e9c18d7bcac2f69c2378d3e8dc278aee4b035bcb18f7c"
+      }
+    },
+    "whisper-cpp": {
+      "repo": "https://github.com/ggml-org/whisper.cpp",
+      "tag": "v1.9.6",
+      "revision": "96ec4d9823e9d0211944172da35f9f29134af990",
+      "upstream": "https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6",
+      "license": "MIT",
+      "eligibility": "bridge_required",
+      "reason": "Stock loop has extra masks and at most 220 choices. Use raw C API with independent identical selection. F16 file does not establish compute precision.",
+      "build": "Release; GGML_CUDA=ON; CMAKE_CUDA_ARCHITECTURES=120 (upstream rewrites to 120a); GGML_CUDA_FA=ON; test -fa and -nfa; separately verify GGML_CUDA_GRAPHS=ON replay",
+      "source_sha256": {
+        "ggml/src/ggml-cuda/CMakeLists.txt": "4777921dc1477afd26c8d55c1b98f90b63a7b553a5f016d4dfd080e6302d9452",
+        "ggml/src/ggml-cuda/ggml-cuda.cu": "1147949d1a37347fe417c113fa95aa84a5aa086fbb4aeefd993928881a1f92a5",
+        "models/convert-pt-to-ggml.py": "e874333f95c52725c23541b39e71594e01442a2a687c96e2e882493c45b887a2",
+        "src/whisper.cpp": "11a5b65894485c357239d5cdc4bbb407782fadfc9bf23f85927bf8a082957d71",
+        "include/whisper.h": "a7d19f7feb5be52426628ff07e0602de28a30dc4312d0d0603e1e536753f76dd",
+        "examples/cli/cli.cpp": "34ff2d7c1e1fb856fa804b42651e78a0e10796781f59aa1b50524d446da850eb"
+      }
+    },
+    "din": {
+      "repo": "https://github.com/NVIDIA/din-deploy",
+      "tag": null,
+      "revision": "6bd9a2a9d7d671b72a37b502ad64ab28fe31cce4",
+      "upstream": "https://github.com/NVIDIA/din-deploy/commit/6bd9a2a9d7d671b72a37b502ad64ab28fe31cce4",
+      "license": "Apache-2.0",
+      "eligibility": "bridge_required",
+      "reason": "No tag at review. Native timestamp selection, context-length stop and silence veto persist with --timestamps none. Requires a different driver over exported graphs.",
+      "settings": {
+        "preset": "linux-x64",
+        "target": "din_asr_whisper_cli",
+        "config": "Release",
+        "provider": "trt-rtx",
+        "dtype": "fp16",
+        "attention": [
+          "sdpa",
+          "math"
+        ],
+        "ort": "1.29.0",
+        "sdk": "TensorRT RTX 1.7.1.116 CUDA 13.4",
+        "ep_repo": "https://github.com/NVIDIA/TensorRT-RTX-EP-ABI",
+        "ep_tag": "v0.5.0",
+        "ep_revision": "19b2293ac03fccc1396ae6025651bce18e121d56"
+      },
+      "source_sha256": {
+        "asr/whisper/whisper.cpp": "1eef9d87819367a24f11357e74263363d4fc7479f0a81908f75a8915c6263717",
+        "asr/whisper/main.cpp": "ad0c8b728cfa495e7e671f25e26e1e60343ad364ef7bb5e663306299a568d4c5",
+        "asr/whisper/model_export/export_whisper.py": "12ad1532867f6e90f4e57dbf8e17882d11ac7d9992ddf5a067982e387331cff5",
+        "CMakePresets.json": "58e33786c91f15d2cb04b8f781ba43b8c69767c697e2ba873ab00d3976a0e1ea",
+        "cmake/onnxruntime_trt_rtx_ep.cmake": "a1f1cb3b931626dbbb3b1700ccb0cb038cf75df86ae12b7302c5d678930db3d8"
+      }
+    },
+    "trtllm": {
+      "repo": "https://github.com/NVIDIA/TensorRT-LLM",
+      "tag": "v1.3.0",
+      "revision": "c66df86d8aab46949d25e072edce20a541f7aea6",
+      "upstream": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0",
+      "license": "Apache-2.0 except specified components; NVIDIA Software License Agreement and additional terms, see LICENSE",
+      "eligibility": "candidate",
+      "reason": "PyTorch LLM API; native file and same-PCM arms. Verify both suppression stages and separate encoder/decoder graph replay on large-v3.",
+      "distribution": {
+        "url": "https://pypi.nvidia.com/tensorrt-llm/tensorrt_llm-1.3.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "sha256": "3abc0e5f1b5eeac57bdd76c602fbcab4e6c1320ea68efd5034cd7b7226a05813"
+      },
+      "settings": {
+        "attn_backend": "TRTLLM",
+        "dtype": "float16",
+        "max_input_len": 1500,
+        "max_num_tokens": 3000,
+        "max_batch_size": 1,
+        "max_tokens": 224,
+        "temperature": 0.0
+      },
+      "source_sha256": {
+        "tensorrt_llm/_torch/models/modeling_whisper.py": "4378815890b51e908c9788075043cd74235e350a20f49402673f33d71aa3a252",
+        "tensorrt_llm/inputs/utils.py": "7e543811246adfe3cd79aa0204c7ae2c834d9cf6089e0b69511705bff8e5a910",
+        "tensorrt_llm/llmapi/llm.py": "a73218e7c8b0beb21628252d723bdc9bfdf6062a59d24db991c6149a3110c3be",
+        "tests/integration/defs/llmapi/test_llm_api_pytorch_whisper.py": "a85d0b5cf930c93a91c143628538359272cde679bd49465965a6ab466e7c79ae"
+      }
+    },
+    "whisper-trt": {
+      "repo": "https://github.com/Wataru-Nakata/whisper-trt",
+      "tag": null,
+      "revision": "f1b00f8ac3def5ac5f3fb49f09951c6d0fad16cd",
+      "upstream": "https://github.com/Wataru-Nakata/whisper-trt/commit/f1b00f8ac3def5ac5f3fb49f09951c6d0fad16cd",
+      "license": "Apache-2.0",
+      "eligibility": "bridge_required",
+      "reason": "FP16 TensorRT encoder, Triton decoder. One-window API accepts file or PCM. Default ahead=1 queues extra work after stop. Qualify search with ahead=0 separately.",
+      "settings": "uv sync --locked --no-dev; decoder=triton; fp8=False; beam_size=best_of=batch_size=1; temperatures=(0.0,); no thresholds",
+      "source_sha256": {
+        "src/whisper_trt/pipeline.py": "712e9d72ab54ac4cc085a93a62d6c2b8881f691f54a1e709477f202fa818530d",
+        "src/whisper_trt/search.py": "5a106f0f8112595aa4910e15eacdefabdaf616338c4625eb74c03e4308d4fb95",
+        "uv.lock": "05cd093550d400e308e977fa0098acbac62cbbb88d1b8fe3a0acea976d8b16c4"
+      }
+    },
+    "oasr": {
+      "repo": "https://github.com/chiendb97/oasr",
+      "tag": null,
+      "revision": "5ff1092cce5b0d4c94201dd2637c9314f678a7e3",
+      "upstream": "https://github.com/chiendb97/oasr/commit/5ff1092cce5b0d4c94201dd2637c9314f678a7e3",
+      "license": "Apache-2.0",
+      "eligibility": "candidate",
+      "reason": "Offline waveform-only AED and graph implementation. Pin source, enforce FP16 not default BF16, verify prompt, terminal reason and fallback.",
+      "settings": "EngineConfig(dtype=torch.float16,max_batch_size=1,max_new_tokens=224,long_form=False,use_cuda_graphs=True); streaming=False; language=en; task=transcribe",
+      "source_sha256": {
+        "oasr/engine/config.py": "df71f3fb9e0abbdc67bf987193b934f1e280f12b8a223294dfe0d6bff8511f2e",
+        "oasr/engine/decode/aed.py": "ee75d250690b5417380e5dc0b076dfa3083e24ccc4de9acb71f94a9b0f2b2f1e",
+        "oasr/engine/engine.py": "559e44ec015dcbdc93408aad3165510af79fcd64936a186b91f95421a768933f",
+        "oasr/models/whisper/convert.py": "1c340f5048b915d6b9d552c7b8252017a1533484868920ae9fa31a80e9e37ba4"
+      }
+    },
+    "faster-whisper-head": {
+      "repo": "https://github.com/SYSTRAN/faster-whisper",
+      "tag": null,
+      "revision": "619594221564e7928c830db85773aa407a047dcc",
+      "upstream": "https://github.com/SYSTRAN/faster-whisper/commit/619594221564e7928c830db85773aa407a047dcc",
+      "license": "MIT",
+      "eligibility": "experimental",
+      "reason": "Unreleased PyAV compatibility and one-pass scaling; separate sensitivity, never replace frozen stock.",
+      "source_sha256": {
+        "faster_whisper/audio.py": "f36a463c6e8bb454b9e1bb92741d1b3353d1a8db1fa7639d5e90bc04f5c8374e",
+        "faster_whisper/transcribe.py": "0c5feaa718a73a8bf3a1c1537315b72b6aca2148cd5e3bd6760b1ba7a091ee11"
+      }
+    },
+    "openai": {
+      "repo": "https://github.com/openai/whisper",
+      "tag": "v20250625",
+      "revision": "31243bad24cc746f07d4c8bfdd2d974872cb1803",
+      "upstream": "https://github.com/openai/whisper/releases/tag/v20250625",
+      "license": "MIT",
+      "eligibility": "reference",
+      "reason": "Official OpenAI checkpoint, decoder policy and normalization. See python/wmk/options.py.",
+      "distribution": {
+        "url": "https://files.pythonhosted.org/packages/35/8e/d36f8880bcf18ec026a55807d02fe4c7357da9f25aebd92f85178000c0dc/openai_whisper-20250625.tar.gz",
+        "sha256": "37a91a3921809d9f44748ffc73c0a55c9f366c85a3ef5c2ae0cc09540432eb96"
+      },
+      "source_sha256": {
+        "whisper/decoding.py": "94084fedc5af74cabf8e1883a85552700057081f00ea669ad49435ecb29039db",
+        "whisper/transcribe.py": "848b82877500d6fb8f0b91bee7a08ac67ef670a113591d11b494848d263ad0f6"
+      }
+    },
+    "multimodal-cpp": {
+      "repo": "https://github.com/KittenML/multimodal.cpp",
+      "tag": "v0.1.5",
+      "revision": "8f9923b9118e992b9caf550ed80abbc5da94fba2",
+      "upstream": "https://github.com/KittenML/multimodal.cpp/releases/tag/v0.1.5",
+      "license": "Apache-2.0",
+      "eligibility": "incompatible",
+      "reason": "Published Whisper recipe targets large-v3-turbo, a different checkpoint.",
+      "source_sha256": {
+        "docs/models/whisper.md": "27b5ebdcd1e2b45b6040dd304a53d6c79f8f950ae474fde214bd44c07bc83358"
+      }
+    }
+  }
+}
