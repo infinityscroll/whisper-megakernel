@@ -1,0 +1,265 @@
+#include "decoder.h"
+#include <cooperative_groups.h>
+#include <cuda_runtime.h>
+#include <cstring>
+#include <math_constants.h>
+
+namespace wmk {
+namespace cg = cooperative_groups;
+constexpr int kWarps = kThreads / 32;
+
+__device__ __forceinline__ float f(half x) { return __half2float(x); }
+__device__ __forceinline__ half h(float x) { return __float2half_rn(x); }
+
+template<bool Max = false>
+__device__ __forceinline__ float warp_reduce(float x) {
+    #pragma unroll
+    for (int d = 16; d; d /= 2) {
+        float y = __shfl_down_sync(0xffffffff, x, d);
+        x = Max ? fmaxf(x, y) : x + y;
+    }
+    return x; // lane zero owns the result
+}
+
+template<bool Max = false>
+__device__ __forceinline__ float block_reduce(float x, float *buf) {
+    const int t = threadIdx.x;
+    x = warp_reduce<Max>(x);
+    if (t % 32 == 0) buf[t / 32] = x;
+    __syncthreads();
+    if (t < 32) {
+        x = warp_reduce<Max>(t < kWarps ? buf[t] : (Max ? -CUDART_INF_F : 0.f));
+        if (t == 0) buf[0] = x;
+    }
+    __syncthreads();
+    x = buf[0];
+    __syncthreads(); // all readers finish before recycling buf
+    return x;
+}
+
+template<int W>
+__device__ void norm(const half *x, const float *affine, half *out, float *buf) {
+    if (blockIdx.x != 0) return; // local helper only; caller still reaches grid.sync()
+    float s = 0.f;
+    for (int i = threadIdx.x; i < W; i += kThreads) s += f(x[i]);
+    float mu = block_reduce(s, buf) / W;
+    float v = 0.f;
+    for (int i = threadIdx.x; i < W; i += kThreads) {
+        float d = f(x[i]) - mu;
+        v = fmaf(d, d, v);
+    }
+    float inv = rsqrtf(block_reduce(v, buf) / W + 1.e-5f);
+    for (int i = threadIdx.x; i < W; i += kThreads)
+        out[i] = h(fmaf((f(x[i]) - mu) * inv, affine[i], affine[i + W]));
+}
+
+// One warp per row, not one block per row. Every supported leading dimension
+// is a multiple of 64. A partial *number* of rows needs no masked lane loads.
+template<int N>
+__device__ __forceinline__ float dot(const half *m, const half *x) {
+    float a = 0.f, b = 0.f;
+    #pragma unroll 4
+    for (int j = threadIdx.x % 32; j < N / 2; j += 32) {
+        auto w = __half22float2(reinterpret_cast<const half2*>(m)[j]);
+        auto v = __half22float2(reinterpret_cast<const half2*>(x)[j]);
+        a = fmaf(w.x, v.x, a);
+        b = fmaf(w.y, v.y, b);
+    }
+    return warp_reduce(a + b);
+}
+
+__device__ __forceinline__ int warp_id() { return blockIdx.x * kWarps + threadIdx.x / 32; }
+__device__ __forceinline__ int warps() { return gridDim.x * kWarps; }
+__device__ __forceinline__ bool owner() { return (threadIdx.x & 31) == 0; }
+
+// Q/K/V are adjacent matrices. Only Q and V have biases. The cached keys
+// remain unscaled. A cross query just uses the first matrix.
+template<int W, bool Self>
+__device__ void project(const half *m, const half *bias, const half *u, half *q,
+                        half *k = nullptr, half *v = nullptr) {
+    for (int r = warp_id(); r < (Self ? 3 : 1) * W; r += warps()) {
+        float y = dot<W>(m + r * W, u);
+        if (owner()) {
+            if (r < W) q[r] = h(y + f(bias[r]));
+            else if (r < 2 * W) k[r-W] = h(y);
+            else v[r-2*W] = h(y + f(bias[r-W]));
+        }
+    }
+}
+
+template<int W, int D>
+__device__ void attention(cg::grid_group grid, const half *q, const half *k, const half *v,
+                          int length, half *scores, half *context, float *buf) {
+    constexpr int heads = W / D;
+    constexpr float scale = D == 64 ? 0.3535533905932737622f : 0.5f;
+    static_assert(D == 64 || D == 16);
+    // A different warp for each (head, key). The manual self mask at a single
+    // query is a broadcast FP32 zero. Widen the already-rounded dot in softmax.
+    for (int r = warp_id(); r < heads * length; r += warps()) {
+        int base = r / length * D;
+        int t = r % length;
+        float sum = 0.f;
+        for (int i = threadIdx.x % 32; i < D; i += 32) {
+            half a = h(f(q[base + i]) * scale);
+            half b = h(f(k[t * W + base + i]) * scale);
+            sum = fmaf(f(a), f(b), sum);
+        }
+        sum = warp_reduce(sum);
+        if (owner()) scores[r] = h(sum);
+    }
+    grid.sync();
+    for (int head = blockIdx.x; head < heads; head += gridDim.x) {
+        half *s = scores + head * length;
+        float m = -CUDART_INF_F;
+        for (int t = threadIdx.x; t < length; t += kThreads) m = fmaxf(m, f(s[t]));
+        m = block_reduce<true>(m, buf);
+        float z = 0.f;
+        for (int t = threadIdx.x; t < length; t += kThreads) z += expf(f(s[t]) - m);
+        float inv = 1.f / block_reduce(z, buf);
+        for (int t = threadIdx.x; t < length; t += kThreads) s[t] = h(expf(f(s[t]) - m) * inv);
+    }
+    grid.sync();
+    // Coalesced row-major V loads: a CTA owns 32 adjacent channels. Its eight
+    // warps walk disjoint rows. Only shared, fixed-order summation within a CTA.
+    const int lane = threadIdx.x % 32, warp = threadIdx.x / 32;
+    for (int tile = blockIdx.x; tile < W / 32; tile += gridDim.x) {
+        const int col = tile * 32 + lane;
+        const half *s = scores + (col / D) * length;
+        float a = 0.f;
+        for (int t = warp; t < length; t += kWarps) a = fmaf(f(s[t]), f(v[t * W + col]), a);
+        buf[threadIdx.x] = a;
+        __syncthreads();
+        if (warp == 0) {
+            #pragma unroll
+            for (int j = 1; j < kWarps; ++j) a += buf[32 * j + lane];
+            context[col] = h(a);
+        }
+        __syncthreads();
+    }
+    grid.sync();
+}
+
+template<int W, int N>
+__device__ void residual(const half *m, const half *bias, const half *u, half *x,
+                         half *capture = nullptr) {
+    for (int r = warp_id(); r < W; r += warps()) {
+        float y = dot<N>(m + r * N, u);
+        if (owner()) {
+            half z = __hadd(x[r], h(y + f(bias[r])));
+            x[r] = z;
+            if (capture) capture[r] = z;
+        }
+    }
+}
+
+template<int W, int D>
+__global__ void wmk_decoder_range(Args a, int first, int count) {
+    const auto grid = cg::this_grid();
+    __shared__ float buf[kThreads];
+    half *x = a.hidden, *u = a.scratch, *q = u + W, *ctx = q + W;
+    // The MLP and attention are never live together.
+    half *tmp = ctx + W;
+    constexpr int M = W * W;
+    if (first == 0) {
+        const auto id = *a.token;
+        for (int j = grid.thread_rank(); j < W; j += grid.size()) {
+            // Even a corrupted device ID cannot index outside the vocabulary.
+            x[j] = id >= 0 && id < a.s.vocab
+                 ? h(a.embedding[id * W + j] + a.position[a.p * W + j]) : h(CUDART_NAN_F);
+        }
+        grid.sync();
+    }
+    for (int l = first; l < first + count; ++l) {
+        const half *w = a.weights + l * (14*M + 10*W), *b = w + 14*M;
+        const float *ln = a.affine + l * (6*W);
+        half *k = a.self + l * 2 * a.s.capacity * W, *v = k + a.s.capacity * W;
+        const half *ck = a.cross + l * 2 * a.s.audio * W, *cv = ck + a.s.audio * W;
+        norm<W>(x, ln, u, buf);
+        grid.sync();
+        project<W, true>(w, b, u, q, k + a.p * W, v + a.p * W);
+        grid.sync();
+        attention<W,D>(grid, q, k, v, a.p+1, tmp, ctx, buf);
+        residual<W,W>(w + 3*M, b + 2*W, ctx, x);
+        grid.sync();
+        norm<W>(x, ln + 2*W, u, buf);
+        grid.sync();
+        project<W, false>(w + 4*M, b + 3*W, u, q);
+        grid.sync();
+        attention<W,D>(grid, q, ck, cv, a.s.audio, tmp, ctx, buf);
+        residual<W,W>(w + 5*M, b + 4*W, ctx, x);
+        grid.sync();
+        norm<W>(x, ln + 4*W, u, buf);
+        grid.sync();
+        for (int r = warp_id(); r < 4*W; r += warps()) {
+            float sum = dot<W>(w + 6*M + r * W, u);
+            if (owner()) {
+                float y = f(h(sum + f(b[5*W + r])));
+                tmp[r] = h(0.5f * y * (1.f + erff(y * 0.7071067811865475f)));
+            }
+        }
+        grid.sync();
+        residual<W,4*W>(w + 10*M, b + 9*W, tmp, x, a.capture ? a.capture + l*W : nullptr);
+        // Stream order at a range boundary already publishes the hidden vector.
+        if (l+1 < first+count || l+1 == a.s.layers) grid.sync();
+    }
+    if (first + count == a.s.layers) {
+        norm<W>(x, a.affine + a.s.layers * 6*W, u, buf);
+        grid.sync();
+        for (int r = warp_id(); r < a.s.vocab; r += warps()) {
+            float y = dot<W>(a.tied + r * W, u);
+            if (owner()) a.logits[r] = f(h(y));
+        }
+    }
+}
+
+static const void *symbol(Shape s) {
+    if (s.width == 1280 && s.heads == 20)
+        return reinterpret_cast<const void*>(wmk_decoder_range<1280,64>);
+    if (s.width == 64 && s.heads == 4)
+        return reinterpret_cast<const void*>(wmk_decoder_range<64,16>);
+    if (s.width == 64 && s.heads == 1)
+        return reinterpret_cast<const void*>(wmk_decoder_range<64,64>);
+    throw std::invalid_argument("no such specialization");
+}
+
+Limits inspect(Shape s) {
+    Limits p{};
+    check(cudaGetDevice(&p.device), "current device");
+    check(cudaGetDeviceProperties(&p.gpu, p.device), "device properties");
+    if (p.gpu.major != 8 || p.gpu.minor != 9 || p.gpu.warpSize != 32 ||
+        !p.gpu.cooperativeLaunch || std::strcmp(p.gpu.name, "NVIDIA L40S") != 0)
+        throw std::runtime_error("requires a cooperative NVIDIA L40S, SM 8.9");
+    const void *fn = symbol(s);
+    check(cudaFuncGetAttributes(&p.kernel, fn), "compiled attributes");
+    if (p.kernel.binaryVersion != 89 || p.kernel.maxThreadsPerBlock < kThreads)
+        throw std::runtime_error("unsupported cubin or block size");
+    check(cudaOccupancyMaxActiveBlocksPerMultiprocessor(&p.active, fn, kThreads, kDynamic), "occupancy");
+    p.blocks = p.gpu.multiProcessorCount;
+    if (p.active <= 0 || p.blocks <= 0 || p.blocks > p.active * p.gpu.multiProcessorCount)
+        throw std::runtime_error("cooperative grid not resident");
+    return p;
+}
+
+void launch(Args a, int first, int count, int blocks, cudaStream_t stream) {
+    void *args[] = {&a, &first, &count};
+    check(cudaLaunchCooperativeKernel(symbol(a.s), dim3(blocks), dim3(kThreads), args,
+                                      kDynamic, stream), "cooperative range");
+    check(cudaGetLastError(), "decoder launch");
+}
+
+// Independent streaming read calibration. A small, observable write per warp.
+__global__ void stream_read(const float4 *in, float *out, size_t vectors) {
+    float4 v = make_float4(0,0,0,0);
+    for (size_t i = blockIdx.x * blockDim.x + threadIdx.x; i < vectors;
+         i += blockDim.x * gridDim.x) {
+        float4 x = in[i];
+        v.x += x.x; v.y += x.y; v.z += x.z; v.w += x.w;
+    }
+    float s = warp_reduce((v.x + v.y) + (v.z + v.w));
+    if (owner()) out[warp_id()] = s;
+}
+void read_probe(const float4 *in, float *out, size_t vectors, int blocks, cudaStream_t stream) {
+    stream_read<<<blocks,kThreads,0,stream>>>(in,out,vectors);
+    check(cudaGetLastError(), "read calibration");
+}
+} // namespace wmk
