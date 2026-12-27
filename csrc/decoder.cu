@@ -239,7 +239,22 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
         const int col = tile * cols + lane;
         const half *s = scores + (col / D) * length;
         float a = 0.f;
-        if constexpr (Cross && WMK_V_UNROLL>1 && W == 1280) {
+        if constexpr (Cross && WMK_VALUES8 && W == 1280) {
+            // First 1472 rows: [23,8 iterations,8 groups,W] -> [23,8 groups,W,8 iterations].
+            // Only temporal neighbors of this same lane occupy one vector, in order.
+            #pragma unroll 3
+            for (int chunk = 0; chunk < 23; ++chunk) {
+                uint4 r = reinterpret_cast<const uint4*>(v)[(chunk*8 + group)*W + col];
+                unsigned pairs[4] = {r.x,r.y,r.z,r.w};
+                #pragma unroll
+                for (int j = 0; j < 4; ++j) {
+                    int t = 64*chunk + group + j*16;
+                    a = fmaf(f(s[t]), f(__ushort_as_half(pairs[j] & 65535)), a);
+                    a = fmaf(f(s[t+8]), f(__ushort_as_half(pairs[j] >> 16)), a);
+                }
+            }
+            for (int t = 1472 + group; t < 1500; t += 8) a = fmaf(f(s[t]), f(v[t*W+col]), a);
+        } else if constexpr (Cross && WMK_V_UNROLL>1 && W == 1280) {
             // Unroll only the loads. One dependency chain per column/group is intentional.
             #pragma unroll 16
             for (int t = group; t < length; t += groups) a = fmaf(f(s[t]), f(v[t * W + col]), a);
@@ -387,7 +402,7 @@ Limits inspect(Shape s) {
     if (p.kernel.binaryVersion != 120 || p.kernel.maxThreadsPerBlock < kThreads)
         throw std::runtime_error("unsupported cubin or block size");
     check(cudaOccupancyMaxActiveBlocksPerMultiprocessor(&p.active, fn, kThreads, kDynamic), "occupancy");
-    p.blocks = p.gpu.multiProcessorCount;
+    p.blocks = WMK_GRID_FACTOR * p.gpu.multiProcessorCount;
     if (p.active <= 0 || p.blocks <= 0 || p.blocks > p.active * p.gpu.multiProcessorCount)
         throw std::runtime_error("cooperative grid not resident");
     return p;

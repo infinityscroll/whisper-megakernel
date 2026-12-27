@@ -65,6 +65,7 @@ class Weights:
         self.shape = shape
         self.plan = self.plan_for(shape)
         attributes = self.plan.attributes()
+        self.values8 = attributes['values8'] and shape == LARGE
         self.params = pack(state_dict, shape, attributes['striped'])
         if attributes['clock_probe']:
             raise RuntimeError('a phase probe is not a valid inference binary')
@@ -84,6 +85,16 @@ class Workspace:
                    empty(shape.layers, shape.width) if capture else None)
 
 
+def pack_values(cross):
+    # Native shape is unchanged. A small row-major tail avoids padding the 1500 keys.
+    native = torch.empty_like(cross)
+    native[:,0].copy_(cross[:,0])
+    tiles=cross[:,1,:1472].view(32,23,8,8,1280)
+    native[:,1,:1472].view(32,23,8,1280,8).copy_(tiles.permute(0,1,3,4,2))
+    native[:,1,1472:].copy_(cross[:,1,1472:])
+    return native
+
+
 @dataclass
 class State:
     weights: Weights
@@ -92,13 +103,16 @@ class State:
     position: int = 4
     first_layer: int = 0
 
+    def __post_init__(self):
+        self.native_cross = pack_values(self.cross_kv) if self.weights.values8 else self.cross_kv
+
     def _range(self, token, p, workspace, logits_out, *, first, count,
                layerwise=False, trace=False):
         s = self.weights.shape
         if (type(p) is not int or p != self.position or not 4 <= p < s.capacity
                 or first != self.first_layer or not 0 < count <= s.layers - first):
             raise ValueError('out of order, invalid position or range')
-        self.weights.plan.step(self.weights.params, self.self_kv, self.cross_kv,
+        self.weights.plan.step(self.weights.params, self.self_kv, self.native_cross,
                                workspace.hidden, workspace.scratch, token, logits_out,
                                workspace.capture, p, first, count, layerwise, trace)
         self.first_layer = (first + count) % s.layers

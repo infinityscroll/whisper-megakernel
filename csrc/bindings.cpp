@@ -75,6 +75,7 @@ public:
             "registers_per_block"_a=g.regsPerBlock, "shared_bytes_per_sm"_a=g.sharedMemPerMultiprocessor,
             "shared_bytes_per_block"_a=g.sharedMemPerBlock, "shared_optin_bytes"_a=g.sharedMemPerBlockOptin,
             "cooperative"_a=bool(g.cooperativeLaunch), "threads"_a=kThreads, "value_tile"_a=WMK_TILE, "load_bits"_a=WMK_BITS, "grid"_a=p.blocks,
+            "values8"_a=bool(WMK_VALUES8), "grid_factor"_a=WMK_GRID_FACTOR,
             "key_tile"_a=bool(WMK_KEY_TILE), "no_allocate"_a=bool(WMK_NO_ALLOC), "prefetch"_a=bool(WMK_HINT),
             "local_norm"_a=bool(WMK_LOCAL_NORM), "striped"_a=bool(WMK_STRIPES),
             "unroll"_a=WMK_UNROLL, "v_unroll"_a=WMK_V_UNROLL, "clock_probe"_a=bool(WMK_CLOCKS),
@@ -105,7 +106,7 @@ public:
         a.cycles = in.tensor<int64_t>(params[5], "cycles", "int64", {l*15+4});
 #endif
         a.self = in.tensor<half>(self, "self KV", "float16", {l,2,s.capacity,w});
-        a.cross = in.tensor<half>(cross, "cross KV", "float16", {l,2,s.audio,w});
+        a.cross = in.tensor<half>(cross, "cross KV", "float16", {l,2,s.audio,w}, WMK_VALUES8 && w==1280 ? 16 : 2);
         a.hidden = in.tensor<half>(hidden, "hidden", "float16", {w}, 4);
         a.scratch = in.tensor<half>(scratch, "workspace", "float16",
             {3*w + std::max(4*w, s.heads * std::max(s.capacity,s.audio))}, 4);

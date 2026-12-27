@@ -22,3 +22,13 @@ def test_packed_128_is_a_permutation_preserving_each_lane_order(width):
             original=matrix[r].reshape(-1,32,2)[:,lane,:]
             wide=packed[r].reshape(-1,32,4,2)[:,lane,:,:].reshape(-1,2)
             np.testing.assert_array_equal(original,wide)
+
+
+def test_cross_values_permutation_is_lossless_and_preserves_each_group():
+    x=np.arange(1500*1280,dtype=np.uint32).reshape(1500,1280)
+    packed=x[:1472].reshape(23,8,8,1280).transpose(0,2,3,1).copy().reshape(-1,8)
+    for col in [0,1,31,32,63,64,1279]:
+        for group in range(8):
+            chunks=packed[(np.arange(23)*8+group)*1280+col]
+            restored=np.r_[chunks.ravel(),x[1472+group::8,col]]
+            np.testing.assert_array_equal(restored,x[group::8,col])

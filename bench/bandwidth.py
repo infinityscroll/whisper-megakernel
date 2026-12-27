@@ -20,7 +20,7 @@ def main():
     # Non-constant data avoids a probe of compressible, zero-filled memory.
     torch.manual_seed(20250625)
     src = torch.rand(n,device='cuda',dtype=torch.float32)
-    dst = torch.empty(attr['grid'] * 16 * 8,device='cuda',dtype=torch.float32)
+    dst = torch.empty(attr['grid'] * 16 * (attr['threads']//32),device='cuda',dtype=torch.float32)
     samples=[]
     for rep in range(-3,15):
         a,b = torch.cuda.Event(enable_timing=True),torch.cuda.Event(enable_timing=True)

@@ -11,7 +11,7 @@ from wmk.models import load_openai
 from wmk.environment import require_device
 from wmk.inference import Pipeline
 from wmk.replay import Replays, compare
-from wmk.runtime import State, Workspace, step, LARGE
+from wmk.runtime import State, Workspace, step, LARGE, pack
 from .verify import begin, checked, identical
 
 
@@ -42,8 +42,11 @@ def main():
     pipe=Pipeline(load_openai())
     gates=read_json(ROOT/'tests/tolerances.json')['real']
     params, desc={},{}
+    original=pack(pipe.model.decoder.state_dict(),LARGE,False)
     for name in NAMES:
         w=copy.copy(pipe.weights)
+        w.params=original
+        w.values8=False
         w.plan,digest=extension(name)
         params[name]=w
         desc[name]=dict(binary_sha256=digest,attributes=w.plan.attributes(),checks=[])
