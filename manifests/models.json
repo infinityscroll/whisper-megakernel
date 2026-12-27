@@ -1,0 +1,19 @@
+{
+  "openai": {
+    "repo": "https://github.com/openai/whisper", "revision": "31243bad24cc746f07d4c8bfdd2d974872cb1803", "version": "20250625",
+    "url": "https://openaipublic.azureedge.net/main/whisper/models/e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb/large-v3.pt",
+    "sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb"
+  },
+  "faster-whisper": {"repo":"https://github.com/SYSTRAN/faster-whisper", "revision":"65882eee9f5cdbeeb2d877f1131d48cf241b327d", "version":"1.2.1"},
+  "ctranslate2": {"repo":"https://github.com/OpenNMT/CTranslate2", "revision":"9682411cc1fe1251617838ea02e70fa91112159b", "version":"4.9.5"},
+  "systran": {
+    "repo": "https://huggingface.co/SYSTRAN/faster-whisper-large-v3", "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+    "sha256": {
+      "config.json":"a9306624f5ec14270a014b647e5c316b6e03a662c369758d1b90697a7b0655b9",
+      "preprocessor_config.json":"7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+      "tokenizer.json":"6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca",
+      "vocabulary.json":"c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1",
+      "model.bin":"69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1"
+    }
+  }
+}

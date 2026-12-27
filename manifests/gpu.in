@@ -1,0 +1,11 @@
+-r cpu.in
+openai-whisper==20250625
+faster-whisper==1.2.1
+ctranslate2==4.9.5
+tiktoken==0.11.0
+pybind11==3.1.0
+cmake==4.5.1
+ninja==1.13.0
+nvidia-ml-py==13.580.82
+huggingface-hub==0.36.0
+tokenizers==0.22.2

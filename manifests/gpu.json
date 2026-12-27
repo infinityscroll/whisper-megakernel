@@ -1,0 +1,10 @@
+{
+  "os":"Linux x86_64", "device":"NVIDIA L40S", "compute_capability":"8.9", "visible_gpus":1,
+  "image":"docker.io/pytorch/pytorch:2.15.0-cuda13.2-cudnn9-devel",
+  "python":"3.12", "torch":"2.15.0", "cuda":"13.2", "cudnn_major":9,
+  "compiler_target":"sm_89", "cmake":"4.5.1", "pybind11":"3.1.0",
+  "block_threads":256, "blocks_per_sm_requested":1, "dynamic_shared_bytes":0,
+  "tf32":false, "allow_fp16_reduced_precision_reduction":false, "allow_fp16_accumulation":false,
+  "libraries":"manifests/gpu.lock on top of the image, not a new PyTorch installation",
+  "observations":"environment.json in each run records actual hardware, driver, compiler, tool and library versions"
+}

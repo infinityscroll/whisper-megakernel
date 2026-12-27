@@ -1,0 +1,11 @@
+{
+  "frozen_utc": "2026-12-27", "device": "NVIDIA L40S", "compute_capability": [8,9],
+  "batch": 1, "model": "large-v3", "precision": "float16", "language": "en",
+  "task": "transcribe", "max_samples_16khz": 480000, "max_decisions": 224,
+  "layers": 32, "heads": 20, "width": 1280, "vocab": 51866, "audio": 1500, "capacity": 448,
+  "positions": [4,32,128,447], "chain_steps": 32,
+  "modes": ["reference", "layerwise", "full", "openai-decode", "openai-transcribe", "faster-whisper"],
+  "warmups_per_mode_per_clip": 1, "timed_passes": 5, "order": "rotate left by (clip index + pass index) modulo the number of modes; no random reshuffle",
+  "primary": "1 - median(test clip medians, full) / median(test clip medians, faster-whisper)",
+  "threshold": 0.2, "quality": "no increase in normalized corpus WER", "tuning": "none before paired three-mode evidence"
+}

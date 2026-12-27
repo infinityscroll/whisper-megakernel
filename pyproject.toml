@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whisper-megakernel"
+version = "0.1.0"
+description = "A controlled single-token Whisper decoder experiment on Ada"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = ["numpy==2.2.6", "jiwer==4.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.pytest.ini_options]
+pythonpath = ["python", "."]
+testpaths = ["tests/cpu"]
+addopts = "-ra --strict-markers"

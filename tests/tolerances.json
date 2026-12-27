@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "date": "2026-12-27",
+  "toy": {"fp64_atol": 1e-11, "kv_max_abs": 0.005, "hidden_max_abs": 0.005, "logits_max_abs": 0.01},
+  "real": {
+    "kv_max_abs": 0.02, "hidden_max_abs": 0.02, "hidden_cosine_min_exclusive": 0.999,
+    "argmax_margin_exclusive": 1.0, "debug_tokens_exact": true,
+    "logits_max_abs": null,
+    "calibration_rule": "On the separate calibration speaker, take the maximum absolute raw logit difference between manual single-query and full-context teacher forcing at 4,32,128,447. Freeze the next 1/64 above twice this value, with a floor of 1/16. No candidate output enters the rule."
+  }
+}
