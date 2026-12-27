@@ -1,0 +1,23 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "binary_sha256": "1d8abba8a65e7b359aac52561cf54356c5d5a9339a87a2f9e895833214c0cf69",
+  "revision": "f706316601942f55272ca30ac0ec93e519f5085d",
+  "clip": "1673-143396-0006",
+  "p": 32,
+  "clock_control": "none",
+  "metrics": {
+    "dram__bytes_op_read.sum": 1854064640.0,
+    "dram__bytes_op_write.sum": 5821184.0,
+    "dram__throughput.avg.pct_of_peak_sustained_elapsed": 39.24,
+    "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+    "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+    "sm__throughput.avg.pct_of_peak_sustained_elapsed": 7.68,
+    "sm__warps_active.avg.pct_of_peak_sustained_active": 50.08,
+    "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 59.64,
+    "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 32.66,
+    "smsp__warp_issue_stalled_membar_per_warp_active.pct": 0.41,
+    "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct": 1.58,
+    "smsp__warps_eligible.avg.per_cycle_active": 0.08
+  },
+  "raw_csv_sha256": "932212308228aeac4ae7909e6fafc4e0b2244da167b5d08cc7c63a8040ed14bf"
+}

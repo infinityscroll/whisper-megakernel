@@ -27,3 +27,7 @@ Only `scripts/data.sh --freeze` deliberately reselects from the pinned archives 
 ## Attribution
 
 [LibriSpeech ASR corpus](https://www.openslr.org/12/) © 2014 Vassil Panayotov, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The manifest selects and reformats transcript records and adds metadata; the selected recordings and reference words are unchanged. See V. Panayotov, G. Chen, D. Povey and S. Khudanpur, “LibriSpeech: an ASR corpus based on public domain audio books,” ICASSP 2015. The generated edge fixtures are original and covered by the repository's MIT license.
+
+## Independent second-session development pilot
+
+The first 37-file manifest and its SHA-256 were **not** changed. To avoid tuning on the 5090 evaluation set, `manifests/pro-holdout.json` freezes 32 additional, previously unused dev-clean speakers (256.54 seconds) under the same CC BY 4.0 terms. `wmk.holdout` removes every speaker in the first manifest before selecting 32 by the same SHA-256 rank rule; it picks one eligible utterance per speaker by that rank. No clip was selected by output, measured speed or quality. The host PCM integrity check is not model inference. To regenerate audio for this study only: `PYTHONPATH=python .venv/bin/python -m wmk.holdout --include-debug`. This downloads only dev-clean. The CLI's `--freeze` is for deliberately re-deriving the manifest, not for normal runs. `--archives DIR` accepts the original `dev-clean.tar.gz`. Never tune on either holdout.

@@ -1,0 +1,16 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "binary_sha256": "2f27753339b344cbbf575e15efa1f2c22df8a38d7bb3374e8d5d31b0cb7a15d6",
+  "revision": "cae9694ad0dcd1dd84f8d7e8d64c35279814060d",
+  "clip": "1673-143396-0006",
+  "p": 32,
+  "clock_control": "none",
+  "metrics": {
+    "dram__bytes_op_read.sum": 1853709056.0,
+    "dram__throughput.avg.pct_of_peak_sustained_elapsed": 31.13,
+    "sm__warps_active.avg.pct_of_peak_sustained_active": 49.77,
+    "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 67.58,
+    "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 26.49
+  },
+  "raw_csv_sha256": "e49be124769cb25c2f97ec0eeb6b6bde5c28d596b47cba06d1a0ccc29b43dc1a"
+}

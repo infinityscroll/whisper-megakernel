@@ -58,3 +58,15 @@ def test_paired_down_warps_preserve_both_recurrences():
     for lane in range(32):
         for side in range(2):
             np.testing.assert_array_equal(packed[side,:,lane].flatten(),j[2*lane+side::64])
+
+
+def test_ordered_logical_traffic_changes_but_not_useful_bytes():
+    from bench.traffic import traffic, render
+    grid=512
+    for p in (4,32,128,447):
+        d=traffic(p,grid)
+        assert d['useful']==traffic(p)['useful']
+        assert d['cross_pack_bytes_per_file']==491520000
+        assert d['score_rw']==32*20*(1500+p+1)*2*7
+        assert d['affine']==(32*(480+160+grid)+grid)*1280*8
+    assert 'per file' in render(1400,dict(name='test',grid=grid,local_norm=True,fused_probabilities=True))

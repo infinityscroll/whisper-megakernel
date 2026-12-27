@@ -61,3 +61,22 @@ Before stopping any rental, copy **all** required `.runs` evidence, build logs, 
 ### Transfer without a Git remote
 
 `scripts/bundle.sh` emits a tracked, allowlisted checkout snapshot with `.revision` and an adjacent SHA-256 file. No weights, audio or owner-only archive is included. After authorization, copy only the bundle and checksum to a clean GPU directory, run `sha256sum -c whisper-megakernel-*.tar.gz.sha256` and `tar xzf whisper-megakernel-*.tar.gz`, then `cd whisper-megakernel`. See NVIDIA’s [Blackwell compatibility guidance](https://docs.nvidia.com/cuda/blackwell-compatibility-guide) and `scripts/native.sh` for why the build checks actual machine code. The portable archive does not replace the toolchain requirements above.
+
+## Second PRO 6000 study
+
+This is an independent development experiment, **not** the desktop release command. Source `f706316` produced the measured binary; use the current checkout for the report generators. On an authorized single PRO 6000 from a clean checkout with the same prerequisites above:
+
+```bash
+export WMK_RUN="$PWD/.runs/pro-study"   # must not already exist
+scripts/pro-study.sh qualify            # includes positive and negative trace tests
+scripts/profile.sh                      # optional, not overlapped with any measurements
+# Inspect the checks. Freeze this build, options and dataset before opening the holdout.
+scripts/pro-study.sh pilot
+PYTHONPATH=python:. .venv/bin/python -m bench.pro_report --results "$WMK_RUN" --out "$WMK_RUN/pilot.md"
+```
+
+The actual run staged the same commands incrementally. It reused manual-teacher replays generated before choosing the optimized binary, with hashes and source metadata inside the archives. **No calibration threshold was changed.** On the final build, `scripts/gpu.sh` additionally exercised production-size first and last ranges at position 447 under both sanitizer tools. The portable build uses `WMK_PRESET=portable scripts/build.sh`; the second-round optimized candidate is `WMK_PRESET=ordered scripts/build.sh` (default). No trial can switch mode at runtime.
+
+To repeat individual ablations on a qualifying host, use e.g. `scripts/schedule.sh portable wave3 paired`, then `source scripts/env.sh` and `python -m bench.ladder --run "$WMK_RUN" --out "$WMK_RUN/my-down.json" portable wave3 paired`. Use `python -m bench.compare_schedules "$WMK_RUN/my-down.json" --parent paired:wave3`. The example compares an earlier production schedule with paired down enabled/disabled. The build aliases require unused names; never overwrite an earlier measurement. `scripts/trials.sh` is the separate first-round screen. See [the decision protocol](round2.md), [schedule trials](schedule-trials.md) and [private evidence map](../results/README.md).
+
+The desktop command does not silently use this study's results. Begin with one CTA per SM there, remeasure legal occupancy and compare schedules on *debug* data, then qualify the selected build from scratch. Preserve 5090 measurements under new paths. Do not change the test-clean manifest or tune after evaluating it.

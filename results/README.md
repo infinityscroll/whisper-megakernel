@@ -26,3 +26,11 @@
 The uncompressed NPZ data and logs use `repo/.runs/...` names in the archives. Use a separate scratch directory for extraction. To reconstruct the debug fixtures, extract `debug-replays` first; `repo/.runs/proven/replays` and `repo/.runs/retained/replays` refer to `../dev/replays`. Re-download public models through `python -m wmk.models` on the GPU; they are not outputs. Audio has separate hashes in `manifests/audio.json`.
 
 `logs.tgz` holds the run checksum export and individual session logs. `diagnostics.tgz` holds the clock-lock error report; `audit.tgz` preserves the additional CUPTI diagnostic library.
+
+## Second development session
+
+`optimization/` holds repeated schedule screens, exact singleton comparisons, counters and early CT2 bridge results. `optimized/` holds the single frozen `ordered` binary’s diagnostics and PRO-specific measurements. Both are on one **RTX PRO 6000 Blackwell Server Edition**. Never merge the first and second development sessions. `trace-negative.json` is an intentionally rejected double launch. `trace-positive.json` is a smoke fixture, not a real proof. Real `trace-full.json` and `trace-layerwise.json` have `scope=transcription` and link the `.nsys-rep`, SQLite export, token logs, device name, revision and binary by checksum. Their raw files were parsed a second time on the Mac and the summaries compared.
+
+- The paired `fusion/` study, `pro-debug-{0,1}` and `bridge-debug.json` use only the two tuning clips. `pro-holdout-{0,1}` are the independent six-mode file studies with a separate 32-speaker **dev-clean** set. `pro-audio-0` records the shared-input sensitivity and `bridge.json` records the diagnostic generation substitution. No `test-clean` result is included.
+- `optimization/pcm.json` is lossless PCM verification on the Linux host; `optimized/sass.json` contains static counts from the exact binary. `optimized/counters.json` is the p=32 Nsight Compute measurement. Clock control was off. Different builds have distinct hashes; clock-stamped builds are excluded from event timings.
+- `scripts/report.sh` regenerates all published Markdown result tables and the independent pilot SVG, using no torch or network connection. `scripts/inspect_sass.py --ordered` also checks the local binary and disassembly. Raw archives remain outside Git.
