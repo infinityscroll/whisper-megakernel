@@ -101,6 +101,40 @@ def data_table(samples,modes):
     return table(['Mode','Passes','Returned tokens','Tokens/file s','Median RTF','Torch peak MiB','Device sample MiB','EOT/cap (clips)'],rows)
 
 
+def measurements(samples,info):
+    def summary(pts,key):
+        values=[x[key] for x in pts if x.get(key) is not None]
+        if not values: return HIDDEN
+        return f'{min(values):.1f} / {median(values):.1f} / {max(values):.1f}'
+    rows=[]
+    for name in MODES:
+        points=[r[phase] for g in samples[name].values() for r in g.values() for phase in ('before','after')]
+        rows.append([name, *[summary(points,k) for k in ('clock_mhz','mem_mhz','temp_c','power_w','compute_processes')]])
+    return ['## Process startup and hardware samples',
+            'First loads include on-disk SHA-256 verification. Shared OpenAI weights are loaded once per process and shared across OpenAI paths. Packed decoder conversion is additional to that load. A fresh process does not imply a cold disk cache.',
+            table(['Repeat','OpenAI load ms','Additional pack ms','CT2 model load ms'],
+                  [[i+1, f"{record['cold_ms']['openai-decode']:.2f}", f"{record['pack_ms']:.2f}",
+                    f"{record['cold_ms']['faster-whisper']:.2f}"] for i,record in enumerate(info)]),
+            'Min / median / max sampled immediately before and after file passes. NVML sensors can lag and miss spikes; the process count does not establish exclusive physical tenancy.',
+            table(['Mode','SM MHz','Memory MHz','°C','Power W','Compute processes'], rows)]
+
+
+def observed_quality(samples):
+    full=firsts(samples['full'])
+    comparisons=[]
+    for m in MODES[1:]:
+        comparison=firsts(samples[m])
+        text=sum(full[c]['text']!=r['text'] for c,r in comparison.items())
+        words=sum(full[c]['normalized_text']!=r['normalized_text'] for c,r in comparison.items())
+        if m in WRAPPER:
+            tokens=sum(full[c]['selected_ids']!=r['selected_ids'] for c,r in comparison.items())
+        else:
+            tokens=HIDDEN
+        comparisons.append([m,text,words,tokens])
+    return ['Disagreements with full, in clips, using one stable output per speaker. Raw whitespace counts. Native package APIs do not expose the complete decision stream.',
+            table(['Control','Raw text','Normalized text','Sampled sequence'],comparisons)]
+
+
 def report(root):
     if not (root/'pro-holdout-1/evidence.json').exists():
         return '# RTX PRO 6000 independent pilot\n\nNot run. No desktop release claim.\n'
@@ -150,6 +184,7 @@ def report(root):
     quality=errors['full']<=errors['faster-whisper']
     reduction=1-latencies['full']/latencies['faster-whisper']
     verdict='UNVERIFIED' if issues else 'HIT' if quality and reduction>=.2 else 'MISSED'
+    if len(set(wins))>1: issues.append('point ranking differed between repeats')
     summary=(f"The lowest pooled median was **{best}**. Round winners: {', '.join(wins)}. "
              f"Full vs faster-whisper: **{reduction:+.2%}** latency reduction, **{1/(1-reduction):.3f}×** speedup. "
              f"Development 20% + WER threshold: **{verdict}**. Desktop 5090: **UNVERIFIED**.")
@@ -167,6 +202,7 @@ def report(root):
             'The only controlled fusion contrast is full vs layerwise. The package difference includes other work. A file-level advantage over the package does not, by itself, establish a decoder-only win.',
             '## Host and quality checks','; '.join(issues) if issues else 'All ten repetitions had stable per-engine outputs. No full/layerwise token mismatch.',
             data_table(samples,MODES),'Tokens per file second = all returned text tokens divided by summed file-to-text seconds; RTF is median across clips. Memory refers to this co-resident process: torch allocated peak and maximum post-pass device usage respectively. The latter includes non-torch allocations but can miss peaks. Cold load, per-pass clocks, power, temperature, process counts and raw text are in the evidence/JSONL files.',
+            *observed_quality(samples),*measurements(samples,info),
             '## Audio sensitivity on two tuning clips',
             'Not the independent result. Both diagnostic paths still open the file inside the timer. `full-cli` uses OpenAI’s FFmpeg subprocess; `faster-shared-audio` gives faster-whisper the same in-process PCM reader as full. This avoids attributing a loader change to the CUDA kernel.',
             table(['Mode','File median ms'],[[m,f"{median(clip_medians(diagnostics[m],'latency_ms')):.2f}"] for m in all_modes+EXTRA]),
