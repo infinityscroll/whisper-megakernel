@@ -7,3 +7,8 @@ if [[ -f results/development/fusion/evidence.json ]]; then
     "$PYTHON" -m bench.development
     "$PYTHON" -m bench.traffic --results results/development --out docs/roofline-development.md
 fi
+"$PYTHON" -m bench.trial_report
+if [[ -f results/selected/fusion/evidence.json ]]; then
+    "$PYTHON" -m bench.development --results results/selected --out docs/selected.md
+    "$PYTHON" -m bench.traffic --results results/selected --out docs/roofline-selected.md
+fi

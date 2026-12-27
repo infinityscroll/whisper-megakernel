@@ -11,7 +11,7 @@
   "compiler_target": "sm_120",
   "cmake": "4.5.1",
   "pybind11": "3.1.0",
-  "block_threads": 256, "weight_load_bits": 128, "value_tile": 32,
+  "block_threads": 256, "weight_load_bits": 32, "value_tile": 32,
   "blocks_per_sm_requested": 1,
   "dynamic_shared_bytes": 0,
   "tf32": false,
