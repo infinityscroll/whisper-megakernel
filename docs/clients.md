@@ -33,6 +33,18 @@ PY
 
 The application supplies one finished utterance at a time. `transcribe_file` uses the same in-process PyAV resampler as the file study. `transcribe` accepts a nonempty, one-dimensional **NumPy float32** array of finite normalized PCM at 16 kHz, at most 480,000 samples. It never silently slices a longer recording. Index 0 is the first sample, not a channel. The return value is text; silence may produce an empty string. Errors propagate. There is no CPU fallback, language detection, timestamp path, VAD, beam or context carried between calls.
 
+## Try a client integration
+
+These examples point to the exact proposed changes. Check each PR for upstream status rather than assuming the published package includes it.
+
+| Host | What to try | Upstream |
+|---|---|---|
+| RealtimeSTT | [Create `whisper_megakernel` and transcribe the bundled WAV](https://github.com/infinityscroll/RealtimeSTT/blob/7228262e97f30063027695345395497ea49e8013/docs/engines/megakernel.md) | [PR 364](https://github.com/KoljaB/RealtimeSTT/pull/364) |
+| UltraEval-Audio | [Evaluate `whisper-large-v3-megakernel` with a local JSONL file and `WMK_ROOT`](https://github.com/infinityscroll/UltraEval-Audio/blob/af08c094711f2bf2f01a58fedf37c27e792ee528/docs/megakernel-asr.md) | [PR 75](https://github.com/OpenBMB/UltraEval-Audio/pull/75) |
+| SpeechRecognition | [Pass the resident transcriber to a local PCM plug-in](https://github.com/infinityscroll/speech_recognition/blob/e02a8b61a9f5a657093a82b0b6c5ada94d6d0621/examples/pcm_recognizer/README.rst) | [PR 939](https://github.com/Uberi/speech_recognition/pull/939) |
+
+The integrations have CPU tests with device inference substituted. They have not been separately validated on a GPU. The measured decoder and its original hardware evidence are independent of those tests.
+
 ## Use the faster-whisper encoder
 
 Choose `Transcriber(encoder="faster-whisper")` instead of the default. This keeps the original faster-whisper frontend and CTranslate2 encoder, then hands the FP16 GPU storage to the OpenAI prefill and custom cached decoder. The bridge checks shape, dtype and pointer identity. The CTranslate2 `StorageView` lives through synchronous decode. Neither model is patched. Both complete implementations are resident, so this is **not** a way to save GPU memory or replace `WhisperModel.transcribe` for arbitrary options. See [the separate shared-feature A/B](ct2.md) for the measured boundary.

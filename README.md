@@ -27,7 +27,7 @@ text = asr.transcribe_file("clip.wav")
 # text = asr.transcribe(samples, sample_rate=16000)
 ```
 
-Both paths use the single-launch decoder. The optional hybrid reads the faster-whisper encoder’s GPU output directly, without replacing the installed CTranslate2 library. It needs **both** weight sets resident. One English clip per request, up to 30 seconds; no chunking, translation, word times or streaming API. [Integration notes and parity check](docs/clients.md) · [Voxtral BF16 counterpart](https://github.com/infinityscroll/voxtral-megakernel).
+Both paths use the single-launch decoder. The optional hybrid reads the faster-whisper encoder’s GPU output directly, without replacing the installed CTranslate2 library. It needs **both** weight sets resident. One English clip per request, up to 30 seconds; no chunking, translation, word times or streaming API. [Setup and parity check](docs/clients.md) · [Try RealtimeSTT, UltraEval-Audio or SpeechRecognition](docs/clients.md#try-a-client-integration) · [Voxtral BF16 counterpart](https://github.com/infinityscroll/voxtral-megakernel).
 
 ## What is fused?
 
