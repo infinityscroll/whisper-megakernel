@@ -7,7 +7,11 @@ WINDOW = 400
 # Four extra hops include every frame touching a real sample, plus an all-zero
 # frame for the dynamic range calculation. The right reflect padding sees only
 # zeros; the left reflect padding still sees the same samples even for n=1.
-TAIL = 4 * HOP
+# Four were mathematically sufficient, but for a 160-sample, final-sample
+# impulse the small CPU mel matrix product changed 4 retained FP32 elements.
+# Stay above that narrow path and keep (content + extra) mod 64 unchanged
+# from the original 3000-frame extension. Verify on the actual CPU library.
+TAIL = (3000 % 64) * HOP
 
 
 def dimensions(samples):
