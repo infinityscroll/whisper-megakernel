@@ -88,6 +88,12 @@ def submissions(db, tables, names, tid, work):
             continue
         name = re.sub(r'(?:_(?:v\d+|ptsz|ptds))+$', '', names[key])
         _check(a <= b and rc == 0, 'failed CUDA API')
+        # Nsight 2025.6 records a driver name lookup before some ATen
+        # launches. This API cannot submit a kernel. Never give it ownership
+        # of a GPU record: orphan activity still fails in the loop below.
+        if name == 'cuKernelGetName':
+            _check(cls == 1 and thread == tid and corr > 0, 'invalid driver metadata query')
+            continue
         if name in _QUERIES:
             continue
         if name in ('cuProfilerStart', 'cudaProfilerStart') and b <= work[0][2]:

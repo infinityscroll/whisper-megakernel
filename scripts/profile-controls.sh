@@ -71,7 +71,8 @@ if [[ $1 == counters ]]; then
         stem=$out/p$p
         run "p$p" timeout -k 15 300 ncu --clock-control none --profile-from-start off --launch-count 1 \
             --kernel-name-base demangled --kernel-name 'regex:wmk_decoder_range' --metrics "$metrics" \
-            --section SourceCounters --export "$stem" "$PYTHON" -m bench.schedule_controls "${args[@]}" \
+            --section SourceCounters --export "$stem" --target-processes all \
+            "$PWD/scripts/dist-python.sh" -m bench.schedule_controls "${args[@]}" \
             --probe "$p" --out "$stem.json"
         ncu --import "$stem.ncu-rep" --page raw --csv --print-units base > "$stem.csv"
     done

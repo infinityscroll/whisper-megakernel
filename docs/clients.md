@@ -41,7 +41,7 @@ These examples point to the exact proposed changes. Check each PR for upstream s
 |---|---|---|
 | RealtimeSTT | [Create `whisper_megakernel` and transcribe the bundled WAV](https://github.com/infinityscroll/RealtimeSTT/blob/7228262e97f30063027695345395497ea49e8013/docs/engines/megakernel.md) | [PR 364](https://github.com/KoljaB/RealtimeSTT/pull/364) |
 | UltraEval-Audio | [Evaluate `whisper-large-v3-megakernel` with a local JSONL file and `WMK_ROOT`](https://github.com/infinityscroll/UltraEval-Audio/blob/af08c094711f2bf2f01a58fedf37c27e792ee528/docs/megakernel-asr.md) | [PR 75](https://github.com/OpenBMB/UltraEval-Audio/pull/75) |
-| SpeechRecognition | [Pass the resident transcriber to a local PCM plug-in](https://github.com/infinityscroll/speech_recognition/blob/e02a8b61a9f5a657093a82b0b6c5ada94d6d0621/examples/pcm_recognizer/README.rst) | [PR 939](https://github.com/Uberi/speech_recognition/pull/939) |
+| SpeechRecognition | [Install our shared PCM plug-in](host-integrations.md#speechrecognition) | [Upstream requested external distribution](https://github.com/Uberi/speech_recognition/pull/939#issuecomment-8123686924) |
 
 The integrations have CPU tests with device inference substituted. They have not been separately validated on a GPU. The measured decoder and its original hardware evidence are independent of those tests.
 

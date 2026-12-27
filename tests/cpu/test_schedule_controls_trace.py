@@ -90,6 +90,20 @@ def fixture(tmp_path, mode):
     return stem
 
 
+def test_kernel_name_query_cannot_own_work(tmp_path):
+    stem = fixture(tmp_path, 'group8')
+    with closing(sqlite3.connect(stem.with_suffix('.sqlite'))) as db:
+        db.execute("INSERT INTO StringIds VALUES(11, 'cuKernelGetName')")
+        db.execute(f'INSERT INTO {R} VALUES (1170,1171,?,88,11,0,1)', (TID,))
+        db.commit()
+    assert audit(stem, 'group8')['counts']['decoder_kernel'] == 8
+    with closing(sqlite3.connect(stem.with_suffix('.sqlite'))) as db:
+        db.execute(f'UPDATE {K} SET correlationId=88 WHERE correlationId=1200')
+        db.commit()
+    with pytest.raises(ValueError, match='uncorrelated'):
+        audit(stem, 'group8')
+
+
 @pytest.mark.parametrize('mode,n', [('graph32', 64), ('group8', 8)])
 def test_inventory_counts_physical_kernels_and_both_copies(tmp_path, mode, n):
     result = audit(fixture(tmp_path, mode), mode)
