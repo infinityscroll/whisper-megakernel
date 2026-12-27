@@ -5,7 +5,8 @@
   "real": {
     "kv_max_abs": 0.02, "hidden_max_abs": 0.02, "hidden_cosine_min_exclusive": 0.999,
     "argmax_margin_exclusive": 1.0, "debug_tokens_exact": true,
-    "logits_max_abs": null,
+    "logits_max_abs": 0.078125,
+    "calibration_sha256": "e264f48c181b109925d18bd6fa844a3cd42700f9bae1355eb9d8c096ed71b473",
     "calibration_rule": "On the separate calibration speaker, take the maximum absolute raw logit difference between manual single-query and full-context teacher forcing at 4,32,128,447. Freeze the next 1/64 above twice this value, with a floor of 1/16. No candidate output enters the rule."
   }
 }

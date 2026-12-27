@@ -1,0 +1,196 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "role": "development",
+  "visible_gpus": 1,
+  "compute_capability": [
+    12,
+    0
+  ],
+  "revision": "6940723ec9b6703fc78114426b45f11427847e9b",
+  "binary_sha256": "3eac126d6d186f169ada45d13b44b46aff7c0ee86f3c82a34805c7e78e4622b1",
+  "clip_sha256": "7c99da8a7fee04cc877eeee4e1826845b9798f20c8e7795d2daefa2a2b04e80a",
+  "clip_id": "84-121123-0026",
+  "split": "calibration",
+  "sdpa": false,
+  "prompt": [
+    50258,
+    50259,
+    50360,
+    50364
+  ],
+  "positions": [
+    4,
+    32,
+    128,
+    447
+  ],
+  "dtypes": {
+    "positional_embedding": "torch.float32",
+    "token_embedding.weight": "torch.float32",
+    "blocks.0.attn.query.weight": "torch.float32",
+    "blocks.0.attn.query.bias": "torch.float32",
+    "blocks.0.attn.key.weight": "torch.float32",
+    "blocks.0.attn.value.weight": "torch.float32",
+    "blocks.0.attn.value.bias": "torch.float32",
+    "blocks.0.attn.out.weight": "torch.float32",
+    "blocks.0.attn.out.bias": "torch.float32",
+    "blocks.0.attn_ln.weight": "torch.float32",
+    "blocks.0.attn_ln.bias": "torch.float32",
+    "blocks.0.cross_attn.query.weight": "torch.float32",
+    "blocks.0.cross_attn.query.bias": "torch.float32",
+    "blocks.0.cross_attn.key.weight": "torch.float32",
+    "blocks.0.cross_attn.value.weight": "torch.float32",
+    "blocks.0.cross_attn.value.bias": "torch.float32",
+    "blocks.0.cross_attn.out.weight": "torch.float32",
+    "blocks.0.cross_attn.out.bias": "torch.float32",
+    "blocks.0.cross_attn_ln.weight": "torch.float32",
+    "blocks.0.cross_attn_ln.bias": "torch.float32",
+    "blocks.0.mlp.0.weight": "torch.float32",
+    "blocks.0.mlp.0.bias": "torch.float32",
+    "blocks.0.mlp.2.weight": "torch.float32",
+    "blocks.0.mlp.2.bias": "torch.float32",
+    "blocks.0.mlp_ln.weight": "torch.float32",
+    "blocks.0.mlp_ln.bias": "torch.float32",
+    "ln.weight": "torch.float32",
+    "ln.bias": "torch.float32",
+    "mask": "torch.float32",
+    "token_embedding.input": "torch.int64",
+    "token_embedding.output": "torch.float32",
+    "blocks.0.attn_ln.input": "torch.float16",
+    "blocks.0.attn_ln.output": "torch.float16",
+    "blocks.0.attn.query.input": "torch.float16",
+    "blocks.0.attn.query.output": "torch.float16",
+    "blocks.0.attn.key.input": "torch.float16",
+    "blocks.0.attn.key.output": "torch.float16",
+    "blocks.0.cross_attn.value.input": "torch.float16",
+    "blocks.0.cross_attn.value.output": "torch.float16",
+    "blocks.0.mlp.0.input": "torch.float16",
+    "blocks.0.mlp.0.output": "torch.float16",
+    "blocks.0.mlp.1.input": "torch.float16",
+    "blocks.0.mlp.1.output": "torch.float16",
+    "blocks.0.mlp.2.input": "torch.float16",
+    "blocks.0.mlp.2.output": "torch.float16",
+    "ln.input": "torch.float16",
+    "ln.output": "torch.float16",
+    "features": "torch.float16",
+    "embedding_plus_position": "torch.float32",
+    "tied_before_widen": "torch.float16",
+    "raw_logits": "torch.float32",
+    "self_kv": "torch.float16",
+    "cross_kv": "torch.float16",
+    "score_probe": "torch.float16",
+    "mask_promotion_probe": "torch.float32"
+  },
+  "index_sha256": "356ee2e3951ce5bca6f46bd976336a38e599ed5846359cf21fb9d8c0fa4bd4cd",
+  "measurements": [
+    {
+      "p": 4,
+      "raw": {
+        "max_abs": 0.0185546875,
+        "rmse": 0.006311325935160549,
+        "worst": [
+          32243
+        ]
+      },
+      "hidden": {
+        "max_abs": 0.002197265625,
+        "rmse": 0.000275653381142029,
+        "worst": [
+          31,
+          844
+        ]
+      },
+      "kv": {
+        "max_abs": 0.00390625,
+        "rmse": 0.0003673367234049884,
+        "worst": [
+          30,
+          0,
+          633
+        ]
+      }
+    },
+    {
+      "p": 32,
+      "raw": {
+        "max_abs": 0.01171875,
+        "rmse": 0.0023509245255318887,
+        "worst": [
+          286
+        ]
+      },
+      "hidden": {
+        "max_abs": 0.0048828125,
+        "rmse": 0.0003388353390130159,
+        "worst": [
+          31,
+          1239
+        ]
+      },
+      "kv": {
+        "max_abs": 0.00390625,
+        "rmse": 0.0004237312072956049,
+        "worst": [
+          8,
+          0,
+          13
+        ]
+      }
+    },
+    {
+      "p": 128,
+      "raw": {
+        "max_abs": 0.015625,
+        "rmse": 0.0023223993474342525,
+        "worst": [
+          1808
+        ]
+      },
+      "hidden": {
+        "max_abs": 0.0048828125,
+        "rmse": 0.0005163652662038645,
+        "worst": [
+          30,
+          290
+        ]
+      },
+      "kv": {
+        "max_abs": 0.013671875,
+        "rmse": 0.0008771655523841641,
+        "worst": [
+          8,
+          0,
+          10
+        ]
+      }
+    },
+    {
+      "p": 447,
+      "raw": {
+        "max_abs": 0.037109375,
+        "rmse": 0.00900598099369982,
+        "worst": [
+          1575
+        ]
+      },
+      "hidden": {
+        "max_abs": 0.0048828125,
+        "rmse": 0.0005192502180622584,
+        "worst": [
+          31,
+          437
+        ]
+      },
+      "kv": {
+        "max_abs": 0.008056640625,
+        "rmse": 0.0009780927747344475,
+        "worst": [
+          13,
+          0,
+          478
+        ]
+      }
+    }
+  ],
+  "suggested_logits_max_abs": 0.078125
+}
