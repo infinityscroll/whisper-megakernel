@@ -41,3 +41,10 @@ def test_packed_cross_key_pairs_and_final_four_rows():
         for lane in [0,1,30,31]:
             blocks=packed[(np.arange(375)*20+head)*32+lane]
             np.testing.assert_array_equal(blocks.reshape(-1,2),x[:,head,:,lane])
+
+
+def test_dynamic_input_packet_index_is_static_weight_permutation():
+    x=np.arange(5120,dtype=np.int32)
+    target=(x & ~255)+((x & 62)<<2)+((x>>5)&6)+(x&1)
+    packed=x.reshape(-1,4,32,2).transpose(0,2,1,3).flatten()
+    np.testing.assert_array_equal(packed[target],x)

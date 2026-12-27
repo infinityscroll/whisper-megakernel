@@ -44,6 +44,13 @@ __device__ __forceinline__ float block_reduce(float x, float *buf) {
     return x;
 }
 
+template<int N>
+__device__ __forceinline__ int vector_slot(int j) {
+    if constexpr (WMK_VECTOR_X && N>=1280)
+        return (j & ~255) + ((j & 62) << 2) + ((j >> 5) & 6) + (j & 1);
+    return j;
+}
+
 template<int W>
 __device__ void norm(const half *x, const float *affine, half *out, float *buf) {
 #if !WMK_LOCAL_NORM
@@ -59,7 +66,7 @@ __device__ void norm(const half *x, const float *affine, half *out, float *buf) 
     }
     float inv = rsqrtf(block_reduce(v, buf) / W + 1.e-5f);
     for (int i = threadIdx.x; i < W; i += kThreads)
-        out[i] = h(fmaf((f(x[i]) - mu) * inv, affine[i], affine[i + W]));
+        out[vector_slot<W>(i)] = h(fmaf((f(x[i]) - mu) * inv, affine[i], affine[i + W]));
 }
 
 __device__ __forceinline__ void publish_norm(cg::grid_group grid) {
@@ -103,7 +110,7 @@ __device__ __forceinline__ float dot(const half *m, const half *x) {
 #endif
     float a = 0.f, b = 0.f;
 #if WMK_STRIPES
-    if constexpr (N % 256 == 0) {
+    if constexpr (N >= 1280 && N % 256 == 0) {
         // Source row is reshaped [N/256,4,32,2] -> [N/256,32,4,2].
         // The four pairs stay on exactly the same lane and in the same order.
         const int lane = threadIdx.x & 31;
@@ -129,9 +136,17 @@ __device__ __forceinline__ float dot(const half *m, const half *x) {
             } else r = *source;
 #endif
             const unsigned pairs[4] = {r.x,r.y,r.z,r.w};
+#if WMK_VECTOR_X
+            uint4 u = reinterpret_cast<const uint4*>(x)[chunk*32+lane];
+            const unsigned xpair[4] = {u.x,u.y,u.z,u.w};
+#endif
             #pragma unroll
             for (int j = 0; j < 4; ++j) {
+#if WMK_VECTOR_X
+                float2 v=make_float2(f(__ushort_as_half(xpair[j] & 65535)), f(__ushort_as_half(xpair[j] >> 16)));
+#else
                 auto v = __half22float2(reinterpret_cast<const half2*>(x)[chunk*128 + j*32 + lane]);
+#endif
                 a = fmaf(f(__ushort_as_half(pairs[j] & 65535)), v.x, a);
                 b = fmaf(f(__ushort_as_half(pairs[j] >> 16)), v.y, b);
             }
@@ -259,7 +274,8 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
     WMK_STAMP(phase+1);
     // A CTA owns a contiguous, compile-time tile. Independent lane groups
     // walk disjoint key positions, and sum rounded probabilities in fixed order.
-    constexpr int cols = WMK_TILE, groups = kThreads / cols;
+    constexpr bool spread = WMK_SPLIT_V && W == 1280 && Cross;
+    constexpr int cols = spread ? 8 : WMK_TILE, groups = kThreads / WMK_TILE;
     const int lane = threadIdx.x % cols, group = threadIdx.x / cols;
     if constexpr (WMK_HINT && W == 1280) {
         // A bounded, independent hint; no polling, counter or visibility assumption.
@@ -283,6 +299,7 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
             s = probs;
         }
         float a = 0.f;
+        if (group < groups) {
         if constexpr (Cross && WMK_VALUES8 && W == 1280) {
             // First 1472 rows: [23,8 iterations,8 groups,W] -> [23,8 groups,W,8 iterations].
             // Only temporal neighbors of this same lane occupy one vector, in order.
@@ -306,11 +323,12 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
             for (int t = group; t < length; t += groups) a = fmaf(f(s[t]), f(v[t * W + col]), a);
         }
         buf[threadIdx.x] = a;
+        }
         __syncthreads();
         if (group == 0) {
             #pragma unroll
             for (int j = 1; j < groups; ++j) a += buf[cols * j + lane];
-            context[col] = h(a);
+            context[vector_slot<W>(col)] = h(a);
         }
         __syncthreads();
     }
@@ -395,7 +413,7 @@ __global__ void wmk_decoder_range(Args a, int first, int count) {
             float sum = dot<W>(w + 6*M + r * W, u);
             if (owner()) {
                 float y = f(h(sum + f(b[5*W + r])));
-                tmp[r] = h(0.5f * y * (1.f + erff(y * 0.7071067811865475f)));
+                tmp[vector_slot<4*W>(r)] = h(0.5f * y * (1.f + erff(y * 0.7071067811865475f)));
             }
         }
         grid.sync();

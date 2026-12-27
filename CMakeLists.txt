@@ -62,3 +62,10 @@ if(WMK_DOWN_LOOKAHEAD AND NOT WMK_STRIPES)
 endif()
 target_compile_definitions(_wmk PRIVATE WMK_FUSED_PROBS=$<BOOL:${WMK_FUSED_PROBS}>
   WMK_DOWN_LOOKAHEAD=$<BOOL:${WMK_DOWN_LOOKAHEAD}>)
+option(WMK_VECTOR_X "Write projections' input vectors directly as lane packets" OFF)
+option(WMK_SPLIT_V "Spread the existing eight V groups across more SMs" OFF)
+if((WMK_VECTOR_X AND NOT WMK_STRIPES) OR (WMK_SPLIT_V AND NOT WMK_VALUES8))
+  message(FATAL_ERROR "incompatible vectorization flags")
+endif()
+target_compile_definitions(_wmk PRIVATE WMK_VECTOR_X=$<BOOL:${WMK_VECTOR_X}>
+  WMK_SPLIT_V=$<BOOL:${WMK_SPLIT_V}>)
