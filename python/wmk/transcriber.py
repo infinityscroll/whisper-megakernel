@@ -28,6 +28,7 @@ class TranscriptionResult:
     mode: str
     timings_ms: dict[str, float]
     phases: list[dict]
+    frontend: str = 'eager'
 
     @classmethod
     def from_log(cls, row, *, backend, timings_ms):
@@ -43,10 +44,10 @@ class TranscriptionResult:
                    steps=row['steps'], cap=log.limit, truncated=log.stop_reason == 'length',
                    selected_ids=tuple(log.selected_ids), prompt=tuple(row['prompt']),
                    backend=backend, mode=row['mode'], timings_ms=timings_ms,
-                   phases=row.get('phases', []))
+                   phases=row.get('phases', []), frontend=row.get('frontend', 'eager'))
 
 
-def _open(encoder):
+def _open(encoder, *, frontend='eager'):
     # Keep optional model and CUDA imports out of discovery and CPU tests.
     import torch
     from .inference import Phases, Pipeline, mark, mel_for_pcm
@@ -58,6 +59,9 @@ def _open(encoder):
 
             pipeline = FromFeatures(load_openai())
             faster = load_faster()
+        elif frontend == 'graph':
+            from .graph_front import GraphFront
+            pipeline = GraphFront(load_openai())
         else:
             class FromPCM(Pipeline):
                 def _features(self, audio, phases):
@@ -85,8 +89,10 @@ def _open(encoder):
             raise
         if phases is not None:
             row['phases'] = phases.report()
+        row['frontend'] = frontend
         return row
 
+    decode.graph_info = getattr(pipeline, 'diagnostics', None)
     return decode
 
 
@@ -102,12 +108,21 @@ def _check_pcm(samples, sample_rate):
 class Transcriber:
     """Load once per worker. Calls are serialized because the model uses KV hooks."""
 
-    def __init__(self, *, encoder='openai'):
+    def __init__(self, *, encoder='openai', frontend='eager'):
         if encoder not in ('openai', 'faster-whisper'):
             raise ValueError('encoder must be openai or faster-whisper')
+        if frontend not in ('eager', 'graph') or (frontend == 'graph' and encoder != 'openai'):
+            raise ValueError('frontend must be eager, or graph with the OpenAI encoder')
+        self.frontend = frontend
         self._lock = Lock()
         self._encoder = encoder
-        self._decode = _open(encoder)
+        self._decode = _open(encoder) if frontend == 'eager' else _open(encoder, frontend=frontend)
+
+    @property
+    def graph_info(self):
+        from copy import deepcopy
+        with self._lock:
+            return deepcopy(getattr(self._decode, 'graph_info', None))
 
     def _run(self, samples, sample_rate, *, profile=False, file_start=None):
         start = perf_counter_ns()

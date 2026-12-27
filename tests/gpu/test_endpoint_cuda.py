@@ -11,17 +11,19 @@ from wmk.endpoint import EndpointSession
 from wmk.transcriber import Transcriber
 
 
-@pytest.mark.parametrize('encoder', ['openai', 'faster-whisper'])
-def test_real_client_termination_and_parity(encoder, monkeypatch):
+@pytest.mark.parametrize('encoder,frontend', [('openai', 'eager'), ('faster-whisper', 'eager'), ('openai', 'graph')])
+def test_real_client_termination_and_parity(encoder, frontend, monkeypatch):
     import torch
     from wmk import inference
 
     tokens = read_json(ROOT / 'manifests/tokens.json')
     _, path = next(clips('debug'))
     pcm = load_pcm(path)
-    engine = Transcriber(encoder=encoder)
+    from wmk.graph_front import GraphFront
+    engine = Transcriber(encoder=encoder, frontend=frontend)
     step = inference.step
-    prepare = inference.Pipeline.prepare
+    implementation = GraphFront if frontend == 'graph' else inference.Pipeline
+    prepare = implementation.prepare
     positions, projections = [], []
 
     def counted(token, p, *args, **kwargs):
@@ -34,11 +36,11 @@ def test_real_client_termination_and_parity(encoder, monkeypatch):
         return prepare(self, *args, **kwargs)
 
     monkeypatch.setattr(inference, 'step', counted)
-    monkeypatch.setattr(inference.Pipeline, 'prepare', observed)
+    monkeypatch.setattr(implementation, 'prepare', observed)
 
     def check(result):
         torch.cuda.synchronize()
-        assert result.backend == encoder and result.mode == 'full'
+        assert result.backend == encoder and result.mode == 'full' and result.frontend == frontend
         assert result.prompt == tuple(tokens['prompt']) and result.cap == 224
         assert result.steps == result.decisions - 1
         assert positions == list(range(4, 4 + result.steps))
@@ -87,3 +89,6 @@ def test_real_client_termination_and_parity(encoder, monkeypatch):
     # No claim about silence quality; it must not replay the previous speech turn.
     assert check(engine.transcribe_result(np.zeros_like(pcm))) != expected
     assert check(engine.transcribe_result(pcm)) == expected
+    if frontend == 'graph':
+        assert engine.graph_info['requests'] == 9
+        assert all(row['nodes']['kernel'] > 0 for row in engine.graph_info['stages'].values())

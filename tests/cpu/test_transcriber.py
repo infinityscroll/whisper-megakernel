@@ -7,6 +7,23 @@ import pytest
 from wmk import transcriber as api
 
 
+def test_opt_in_frontend_and_explicit_rejection(monkeypatch):
+    runner = Mock()
+    runner.graph_info = {'stages': {'encoder': {'nodes': {'kernel': 3}}}}
+    factory = Mock(return_value=runner)
+    monkeypatch.setattr(api, '_open', factory)
+    with pytest.raises(ValueError, match='frontend'):
+        api.Transcriber(frontend='graph', encoder='faster-whisper')
+    with pytest.raises(ValueError, match='frontend'):
+        api.Transcriber(frontend='auto')
+    factory.assert_not_called()
+    engine = api.Transcriber(frontend='graph')
+    factory.assert_called_once_with('openai', frontend='graph')
+    info = engine.graph_info
+    info['stages'].clear()
+    assert engine.graph_info['stages'] and engine.frontend == 'graph'
+
+
 def test_one_resident_backend_and_no_input_mutation(monkeypatch):
     backend = Mock(side_effect=['one', 'two'])
     constructor = Mock(return_value=backend)
