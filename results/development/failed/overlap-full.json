@@ -1,0 +1,6 @@
+{
+  "error": "out-of-order GPU work on one stream",
+  "mode": "full",
+  "raw_sha256": "b1a678f955bf1fa301df1c2aa080df4ab1b1e89965ec33306790b6b070251d5c",
+  "status": "FAIL"
+}

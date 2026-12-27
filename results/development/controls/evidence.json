@@ -1,0 +1,90 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "role": "development",
+  "visible_gpus": 1,
+  "compute_capability": [
+    12,
+    0
+  ],
+  "revision": "c8c50b0c8d33d227a2be78e472a2a16a2bb86fdd",
+  "binary_sha256": "950875c955440a40018c6e5662a49816bf678b2e093bd097934af847b7413654",
+  "plan": "controls",
+  "cold_ms": {
+    "reference": 8835.109834,
+    "openai-decode": 8639.839947,
+    "openai-transcribe": 8639.839947,
+    "faster-whisper": 2377.833347
+  },
+  "pack_ms": 195.26988699999998,
+  "matched": true,
+  "comparable": false,
+  "validation": {
+    "reference": "PASS",
+    "openai-decode": "PASS",
+    "openai-transcribe": "PASS",
+    "faster-whisper": "PASS"
+  },
+  "options": {
+    "decode": {
+      "language": "en",
+      "task": "transcribe",
+      "temperature": 0.0,
+      "without_timestamps": true,
+      "suppress_blank": true,
+      "beam_size": null,
+      "best_of": null,
+      "patience": null,
+      "prefix": null,
+      "fp16": true,
+      "suppress_tokens": "-1",
+      "prompt": null,
+      "sample_len": null
+    },
+    "transcribe": {
+      "language": "en",
+      "task": "transcribe",
+      "temperature": 0.0,
+      "without_timestamps": true,
+      "suppress_blank": true,
+      "beam_size": null,
+      "best_of": null,
+      "patience": null,
+      "prefix": null,
+      "condition_on_previous_text": false,
+      "initial_prompt": null,
+      "word_timestamps": false,
+      "no_speech_threshold": null,
+      "compression_ratio_threshold": null,
+      "fp16": true,
+      "suppress_tokens": "-1",
+      "logprob_threshold": null,
+      "verbose": null
+    },
+    "faster": {
+      "language": "en",
+      "task": "transcribe",
+      "temperature": 0.0,
+      "without_timestamps": true,
+      "suppress_blank": true,
+      "beam_size": 1,
+      "best_of": 1,
+      "patience": 1,
+      "prefix": null,
+      "condition_on_previous_text": false,
+      "initial_prompt": null,
+      "word_timestamps": false,
+      "no_speech_threshold": null,
+      "compression_ratio_threshold": null,
+      "suppress_tokens": [
+        -1
+      ],
+      "vad_filter": false,
+      "log_prob_threshold": null,
+      "max_new_tokens": null,
+      "hotwords": null
+    }
+  },
+  "manifest_sha256": "7dbba1fceb3bccea9f6a648068b0ba10995dd0d2ee89cbee4de6a68aa783164b",
+  "status": "PASS",
+  "bandwidth_gbs": 1507.7933303744485
+}
