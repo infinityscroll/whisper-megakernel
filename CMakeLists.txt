@@ -69,3 +69,8 @@ if((WMK_VECTOR_X AND NOT WMK_STRIPES) OR (WMK_SPLIT_V AND NOT WMK_VALUES8))
 endif()
 target_compile_definitions(_wmk PRIVATE WMK_VECTOR_X=$<BOOL:${WMK_VECTOR_X}>
   WMK_SPLIT_V=$<BOOL:${WMK_SPLIT_V}>)
+option(WMK_PAIR_DOWN "Split each 5120-wide row across two warps, one per original accumulator" OFF)
+if(WMK_PAIR_DOWN AND (NOT WMK_STRIPES OR WMK_VECTOR_X))
+  message(FATAL_ERROR "paired down uses its own input permutation and packed weights")
+endif()
+target_compile_definitions(_wmk PRIVATE WMK_PAIR_DOWN=$<BOOL:${WMK_PAIR_DOWN}>)

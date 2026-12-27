@@ -27,7 +27,7 @@ def striped_row(x):
     return x.view(-1,4,32,2).transpose(1,2).contiguous().view_as(x)
 
 
-def pack(state, s, striped=False):
+def pack(state, s, striped=False, paired_down=False):
     """Pack once, outside the request. Cross K/V matrices are prefill-only."""
     w = s.width
     mats = ('attn.query', 'attn.key', 'attn.value', 'attn.out', 'cross_attn.query',
@@ -45,7 +45,10 @@ def pack(state, s, striped=False):
                     continue
                 x = state[prefix + name + tag].detach().flatten()
                 if striped and w==1280 and tag=='.weight':
-                    x = striped_row(x.half())
+                    if paired_down and name=='mlp.2':
+                        x=x.half().view(-1,10,8,32,2).permute(0,4,1,3,2).contiguous().view(-1)
+                    else:
+                        x = striped_row(x.half())
                 weights[i, cursor:cursor+x.numel()].copy_(x)
                 cursor += x.numel()
         if cursor != weights.size(1):
@@ -67,7 +70,7 @@ class Weights:
         attributes = self.plan.attributes()
         self.keys4 = attributes.get('keys4', False) and shape == LARGE
         self.values8 = attributes.get('values8', False) and shape == LARGE
-        self.params = pack(state_dict, shape, attributes['striped'])
+        self.params = pack(state_dict, shape, attributes['striped'], attributes.get('paired_down',False))
         if attributes['clock_probe']:
             raise RuntimeError('a phase probe is not a valid inference binary')
 

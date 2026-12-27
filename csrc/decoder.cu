@@ -46,6 +46,8 @@ __device__ __forceinline__ float block_reduce(float x, float *buf) {
 
 template<int N>
 __device__ __forceinline__ int vector_slot(int j) {
+    if constexpr (WMK_PAIR_DOWN && N==5120)
+        return (j&1)*2560 + (j/512)*256 + ((j>>1)&31)*8 + ((j>>6)&7);
     if constexpr (WMK_VECTOR_X && N>=1280)
         return (j & ~255) + ((j & 62) << 2) + ((j >> 5) & 6) + (j & 1);
     return j;
@@ -348,6 +350,44 @@ __device__ void residual(const half *m, const half *bias, const half *u, half *x
     }
 }
 
+#if WMK_PAIR_DOWN
+// Two warps cooperate on each down row. They evaluate exactly the original
+// even and odd 80-term recurrence for each lane, before the same warp tree.
+__device__ void paired_down(const half *m, const half *bias, const half *input,
+                            half *x, half *capture, float *buf) {
+    constexpr int rows = kWarps / 2;
+    int lane = threadIdx.x & 31;
+    int side = (threadIdx.x / 32) & 1;
+    for (int base = blockIdx.x*rows; base < 1280; base += gridDim.x*rows) {
+        int r = base + threadIdx.x/64;
+        float acc = 0.f;
+        #pragma unroll 2
+        for (int j=0; j<10; ++j) {
+            int offset = (side*10+j)*32 + lane;
+            uint4 a = reinterpret_cast<const uint4*>(m + r*5120)[offset];
+            uint4 b = reinterpret_cast<const uint4*>(input)[offset];
+            unsigned u[4]={a.x,a.y,a.z,a.w}, v[4]={b.x,b.y,b.z,b.w};
+            #pragma unroll
+            for (int k=0;k<4;k++) {
+                acc=fmaf(f(__ushort_as_half(u[k]&65535)), f(__ushort_as_half(v[k]&65535)), acc);
+                acc=fmaf(f(__ushort_as_half(u[k]>>16)), f(__ushort_as_half(v[k]>>16)), acc);
+            }
+        }
+        buf[threadIdx.x]=acc;
+        __syncthreads();
+        if (!side) {
+            float sum=warp_reduce(acc + buf[threadIdx.x+32]);
+            if (!lane) {
+                half z=__hadd(x[r], h(sum+f(bias[r])));
+                x[r]=z;
+                if (capture) capture[r]=z;
+            }
+        }
+        __syncthreads();
+    }
+}
+#endif
+
 template<int W, int D>
 __global__ void wmk_decoder_range(Args a, int first, int count) {
     const auto grid = cg::this_grid();
@@ -418,6 +458,10 @@ __global__ void wmk_decoder_range(Args a, int first, int count) {
         }
         grid.sync();
         WMK_STAMP(phase+13);
+#if WMK_PAIR_DOWN
+        if constexpr (W==1280) paired_down(w + 10*M,b + 9*W,tmp,x,a.capture ? a.capture+l*W : nullptr,buf);
+        else
+#endif
         residual<W,4*W>(w + 10*M, b + 9*W, tmp, x, a.capture ? a.capture + l*W : nullptr);
         // Stream order at a range boundary already publishes the hidden vector.
         if (l+1 < first+count || l+1 == a.s.layers) grid.sync();

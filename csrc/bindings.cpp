@@ -75,7 +75,7 @@ public:
             "registers_per_block"_a=g.regsPerBlock, "shared_bytes_per_sm"_a=g.sharedMemPerMultiprocessor,
             "shared_bytes_per_block"_a=g.sharedMemPerBlock, "shared_optin_bytes"_a=g.sharedMemPerBlockOptin,
             "cooperative"_a=bool(g.cooperativeLaunch), "threads"_a=kThreads, "value_tile"_a=WMK_TILE, "load_bits"_a=WMK_BITS, "grid"_a=p.blocks,
-            "keys4"_a=bool(WMK_KEYS4), "striped_input"_a=bool(WMK_VECTOR_X), "split_v"_a=bool(WMK_SPLIT_V),
+            "keys4"_a=bool(WMK_KEYS4), "paired_down"_a=bool(WMK_PAIR_DOWN), "striped_input"_a=bool(WMK_VECTOR_X), "split_v"_a=bool(WMK_SPLIT_V),
             "fused_probabilities"_a=bool(WMK_FUSED_PROBS), "down_lookahead"_a=bool(WMK_DOWN_LOOKAHEAD),
             "values8"_a=bool(WMK_VALUES8), "grid_factor"_a=WMK_GRID_FACTOR,
             "key_tile"_a=bool(WMK_KEY_TILE), "no_allocate"_a=bool(WMK_NO_ALLOC), "prefetch"_a=bool(WMK_HINT),
@@ -111,7 +111,7 @@ public:
         a.cross = in.tensor<half>(cross, "cross KV", "float16", {l,2,s.audio,w}, WMK_VALUES8 && w==1280 ? 16 : 2);
         a.hidden = in.tensor<half>(hidden, "hidden", "float16", {w}, 4);
         a.scratch = in.tensor<half>(scratch, "workspace", "float16",
-            {3*w + std::max(4*w, s.heads * std::max(s.capacity,s.audio))}, WMK_VECTOR_X && w==1280 ? 16 : 4);
+            {3*w + std::max(4*w, s.heads * std::max(s.capacity,s.audio))}, (WMK_VECTOR_X || WMK_PAIR_DOWN) && w==1280 ? 16 : 4);
         a.token = in.tensor<int64_t>(token, "token", "int64", {1});
         a.logits = in.tensor<float>(logits, "logits", "float32", {n});
         if (!capture.is_none()) a.capture = in.tensor<half>(capture, "capture", "float16", {l,w});

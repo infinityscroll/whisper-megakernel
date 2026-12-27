@@ -48,3 +48,13 @@ def test_dynamic_input_packet_index_is_static_weight_permutation():
     target=(x & ~255)+((x & 62)<<2)+((x>>5)&6)+(x&1)
     packed=x.reshape(-1,4,32,2).transpose(0,2,1,3).flatten()
     np.testing.assert_array_equal(packed[target],x)
+
+
+def test_paired_down_warps_preserve_both_recurrences():
+    j=np.arange(5120)
+    slots=(j&1)*2560+(j//512)*256+((j>>1)&31)*8+((j>>6)&7)
+    packed=j.reshape(10,8,32,2).transpose(3,0,2,1).copy()
+    np.testing.assert_array_equal(packed.flatten()[slots],j)
+    for lane in range(32):
+        for side in range(2):
+            np.testing.assert_array_equal(packed[side,:,lane].flatten(),j[2*lane+side::64])

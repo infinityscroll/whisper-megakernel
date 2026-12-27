@@ -41,7 +41,8 @@ def run(args):
     gates = read_json(ROOT/'tests/tolerances.json')['real']
     if args.out.exists(): raise FileExistsError(args.out)
     pipe = Pipeline(load_openai())
-    packed = {pipe.weights.plan.attributes()['striped']:pipe.weights.params}
+    initial=pipe.weights.plan.attributes()
+    packed = {(initial['striped'],initial.get('paired_down',False)):pipe.weights.params}
     weights, desc = {}, {}
     for name in args.builds:
         w = copy.copy(pipe.weights)
@@ -49,9 +50,10 @@ def run(args):
         attrs = version['attributes']
         w.values8=attrs.get('values8',False)
         w.keys4=attrs.get('keys4',False)
-        if attrs['striped'] not in packed:
-            packed[attrs['striped']] = pack(pipe.model.decoder.state_dict(), LARGE, attrs['striped'])
-        w.params = packed[attrs['striped']]
+        layout=(attrs['striped'],attrs.get('paired_down',False))
+        if layout not in packed:
+            packed[layout] = pack(pipe.model.decoder.state_dict(), LARGE, *layout)
+        w.params = packed[layout]
         if attrs['clock_probe']:
             w.params += (torch.empty(LARGE.layers*15+4,dtype=torch.long,device='cuda'),)
         desc[name], weights[name] = version, w
