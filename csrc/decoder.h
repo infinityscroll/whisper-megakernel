@@ -6,7 +6,7 @@
 #include <string>
 
 namespace wmk {
-constexpr int kThreads = 256;
+constexpr int kThreads = WMK_THREADS;
 constexpr int kDynamic = 0;
 struct Shape {
     int layers, width, heads, capacity, audio, vocab;

@@ -57,6 +57,33 @@ __device__ void norm(const half *x, const float *affine, half *out, float *buf) 
 // is a multiple of 64. A partial *number* of rows needs no masked lane loads.
 template<int N>
 __device__ __forceinline__ float dot(const half *m, const half *x) {
+#if WMK_BITS != 32
+    // Same logical 16-half chunk for both widths. For 1280 columns, the last
+    // warp chunk has only 16 active lanes. No inactive lane dereferences m.
+    if (N >= 512 && N % 16 == 0 && (reinterpret_cast<uintptr_t>(m) & 31) == 0) {
+        float z[8] = {};
+        for (int j = (threadIdx.x % 32) * 16; j < N; j += 512) {
+            unsigned r[8];
+#if WMK_BITS == 256
+            asm("ld.global.v8.b32 {%0,%1,%2,%3,%4,%5,%6,%7}, [%8];"
+                : "=r"(r[0]),"=r"(r[1]),"=r"(r[2]),"=r"(r[3]),"=r"(r[4]),"=r"(r[5]),"=r"(r[6]),"=r"(r[7])
+                : "l"(m+j) : "memory");
+#else
+            asm("ld.global.v4.b32 {%0,%1,%2,%3}, [%4];"
+                : "=r"(r[0]),"=r"(r[1]),"=r"(r[2]),"=r"(r[3]) : "l"(m+j) : "memory");
+            asm("ld.global.v4.b32 {%0,%1,%2,%3}, [%4];"
+                : "=r"(r[4]),"=r"(r[5]),"=r"(r[6]),"=r"(r[7]) : "l"(m+j+8) : "memory");
+#endif
+            #pragma unroll
+            for (int i=0; i<8; ++i) {
+                float2 v = __half22float2(reinterpret_cast<const half2*>(x+j)[i]);
+                z[i] = fmaf(f(__ushort_as_half(r[i] & 65535)), v.x, z[i]);
+                z[i] = fmaf(f(__ushort_as_half(r[i] >> 16)), v.y, z[i]);
+            }
+        }
+        return warp_reduce(((z[0]+z[1])+(z[2]+z[3]))+((z[4]+z[5])+(z[6]+z[7])));
+    }
+#endif
     float a = 0.f, b = 0.f;
     #pragma unroll 4
     for (int j = threadIdx.x % 32; j < N / 2; j += 32) {
@@ -119,19 +146,20 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
         for (int t = threadIdx.x; t < length; t += kThreads) s[t] = h(expf(f(s[t]) - m) * inv);
     }
     grid.sync();
-    // Coalesced row-major V loads: a CTA owns 32 adjacent channels. Its eight
-    // warps walk disjoint rows. Only shared, fixed-order summation within a CTA.
-    const int lane = threadIdx.x % 32, warp = threadIdx.x / 32;
-    for (int tile = blockIdx.x; tile < W / 32; tile += gridDim.x) {
-        const int col = tile * 32 + lane;
+    // A CTA owns a contiguous, compile-time tile. Independent lane groups
+    // walk disjoint key positions, and sum rounded probabilities in fixed order.
+    constexpr int cols = WMK_TILE, groups = kThreads / cols;
+    const int lane = threadIdx.x % cols, group = threadIdx.x / cols;
+    for (int tile = blockIdx.x; tile < W / cols; tile += gridDim.x) {
+        const int col = tile * cols + lane;
         const half *s = scores + (col / D) * length;
         float a = 0.f;
-        for (int t = warp; t < length; t += kWarps) a = fmaf(f(s[t]), f(v[t * W + col]), a);
+        for (int t = group; t < length; t += groups) a = fmaf(f(s[t]), f(v[t * W + col]), a);
         buf[threadIdx.x] = a;
         __syncthreads();
-        if (warp == 0) {
+        if (group == 0) {
             #pragma unroll
-            for (int j = 1; j < kWarps; ++j) a += buf[32 * j + lane];
+            for (int j = 1; j < groups; ++j) a += buf[cols * j + lane];
             context[col] = h(a);
         }
         __syncthreads();

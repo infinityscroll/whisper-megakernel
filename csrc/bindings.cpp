@@ -74,7 +74,7 @@ public:
             "warp_size"_a=g.warpSize, "registers_per_sm"_a=g.regsPerMultiprocessor,
             "registers_per_block"_a=g.regsPerBlock, "shared_bytes_per_sm"_a=g.sharedMemPerMultiprocessor,
             "shared_bytes_per_block"_a=g.sharedMemPerBlock, "shared_optin_bytes"_a=g.sharedMemPerBlockOptin,
-            "cooperative"_a=bool(g.cooperativeLaunch), "threads"_a=kThreads, "grid"_a=p.blocks,
+            "cooperative"_a=bool(g.cooperativeLaunch), "threads"_a=kThreads, "value_tile"_a=WMK_TILE, "load_bits"_a=WMK_BITS, "grid"_a=p.blocks,
             "active_per_sm"_a=p.active, "dynamic_shared_bytes"_a=kDynamic,
             "kernel_max_threads"_a=k.maxThreadsPerBlock, "registers_per_thread"_a=k.numRegs,
             "kernel_shared_bytes"_a=k.sharedSizeBytes, "kernel_local_bytes"_a=k.localSizeBytes,
@@ -130,7 +130,7 @@ public:
 } // namespace wmk
 
 PYBIND11_MODULE(_wmk, m) {
-    py::class_<wmk::Plan>(m, "Plan")
+    py::class_<wmk::Plan>(m, "Plan", py::module_local())
         .def(py::init<int,int,int,int,int,int>())
         .def("attributes", &wmk::Plan::attributes)
         .def("step", &wmk::Plan::step)

@@ -12,3 +12,12 @@ target_compile_features(_wmk PRIVATE cxx_std_17 cuda_std_17)
 target_compile_options(_wmk PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-O3;-lineinfo;-Xptxas=-v>)
 target_link_libraries(_wmk PRIVATE CUDA::cudart CUDA::nvtx3)
 set_target_properties(_wmk PROPERTIES CUDA_SEPARABLE_COMPILATION ON CUDA_RUNTIME_LIBRARY Shared)
+# Fixed compile-time research controls, not runtime dispatch. Both partitions
+# always use this same specialization. Default is the measured portable path.
+set(WMK_THREADS 256 CACHE STRING "CTA threads: 128 or 256")
+set(WMK_TILE 32 CACHE STRING "V output channels per CTA: 16 or 32")
+set(WMK_BITS 32 CACHE STRING "Dense weight load bits: 32, 128 or 256")
+if(NOT WMK_THREADS MATCHES "^(128|256)$" OR NOT WMK_TILE MATCHES "^(16|32)$" OR NOT WMK_BITS MATCHES "^(32|128|256)$")
+  message(FATAL_ERROR "unsupported trial configuration")
+endif()
+target_compile_definitions(_wmk PRIVATE WMK_THREADS=${WMK_THREADS} WMK_TILE=${WMK_TILE} WMK_BITS=${WMK_BITS})
