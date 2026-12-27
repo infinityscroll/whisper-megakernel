@@ -3,7 +3,7 @@
 source "$(dirname "$0")/env.sh"
 [[ $# -gt 0 ]] || { echo 'specify trial names' >&2; exit 2; }
 for label in "$@"; do
-    flags=(WMK_BITS=32 WMK_THREADS=256 WMK_TILE=32 WMK_UNROLL=4 WMK_STRIPES=OFF WMK_LOCAL_NORM=OFF WMK_CLOCKS=OFF WMK_V_UNROLL=1 WMK_KEY_TILE=OFF WMK_NO_ALLOC=OFF WMK_HINT=OFF WMK_VALUES8=OFF WMK_GRID_FACTOR=1 WMK_KEYS4=OFF WMK_FUSED_PROBS=OFF WMK_DOWN_LOOKAHEAD=OFF WMK_VECTOR_X=OFF WMK_SPLIT_V=OFF WMK_PAIR_DOWN=OFF)
+    flags=(WMK_BITS=32 WMK_THREADS=256 WMK_TILE=32 WMK_UNROLL=4 WMK_STRIPES=OFF WMK_LOCAL_NORM=OFF WMK_CLOCKS=OFF WMK_V_UNROLL=1 WMK_KEY_TILE=OFF WMK_NO_ALLOC=OFF WMK_HINT=OFF WMK_VALUES8=OFF WMK_GRID_FACTOR=1 WMK_KEYS4=OFF WMK_FUSED_PROBS=OFF WMK_DOWN_LOOKAHEAD=OFF WMK_VECTOR_X=OFF WMK_SPLIT_V=OFF WMK_PAIR_DOWN=OFF WMK_NORM_EARLY=OFF WMK_LOCAL_SELF=OFF)
     case $label in
         clock) flags+=(WMK_CLOCKS=ON);;
         portable) ;;
@@ -32,6 +32,14 @@ for label in "$@"; do
         probclock) flags+=(WMK_KEY_TILE=ON WMK_STRIPES=ON WMK_VALUES8=ON WMK_GRID_FACTOR=2 WMK_FUSED_PROBS=ON WMK_CLOCKS=ON);;
         paired) flags+=(WMK_KEY_TILE=ON WMK_STRIPES=ON WMK_VALUES8=ON WMK_GRID_FACTOR=3 WMK_FUSED_PROBS=ON WMK_PAIR_DOWN=ON);;
         waveclock) flags+=(WMK_KEY_TILE=ON WMK_STRIPES=ON WMK_VALUES8=ON WMK_GRID_FACTOR=3 WMK_FUSED_PROBS=ON WMK_CLOCKS=ON);;
+        early|private|self|pairclock)
+            flags+=(WMK_KEY_TILE=ON WMK_STRIPES=ON WMK_VALUES8=ON WMK_GRID_FACTOR=3 WMK_FUSED_PROBS=ON WMK_PAIR_DOWN=ON)
+            case $label in
+                early) flags+=(WMK_NORM_EARLY=ON);;
+                private) flags+=(WMK_NORM_EARLY=ON WMK_LOCAL_NORM=ON);;
+                self) flags+=(WMK_LOCAL_SELF=ON);;
+                pairclock) flags+=(WMK_CLOCKS=ON);;
+            esac;;
         *) echo "Unknown trial $label" >&2; exit 2;;
     esac
     env WMK_TRIAL="$label" "${flags[@]}" scripts/build.sh

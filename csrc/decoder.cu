@@ -53,11 +53,34 @@ __device__ __forceinline__ int vector_slot(int j) {
     return j;
 }
 
-template<int W>
+template<int W, int Jobs = 0>
 __device__ void norm(const half *x, const float *affine, half *out, float *buf) {
 #if !WMK_LOCAL_NORM
     if (blockIdx.x != 0) return; // helper only; all CTAs still reach grid.sync()
 #endif
+    if constexpr (WMK_NORM_EARLY && W==1280 && kThreads==256) {
+        if constexpr (WMK_LOCAL_NORM && Jobs>0) {
+            if (blockIdx.x*kWarps>=Jobs) return;  // block-uniform; no consumer here
+        }
+        float vals[5], scale[5], shift[5], total=0.f;
+        #pragma unroll
+        for (int j=0;j<5;++j) {
+            int i=threadIdx.x+j*256;
+            vals[j]=f(x[i]); scale[j]=affine[i]; shift[j]=affine[W+i];
+            total+=vals[j];
+        }
+        float mu=block_reduce(total,buf)/W, v=0.f;
+        #pragma unroll
+        for (int j=0;j<5;++j) {
+            vals[j]-=mu;
+            v=fmaf(vals[j],vals[j],v);
+        }
+        float inv=rsqrtf(block_reduce(v,buf)/W + 1.e-5f);
+        #pragma unroll
+        for (int j=0;j<5;++j)
+            out[vector_slot<W>(threadIdx.x+j*256)]=h(fmaf(vals[j]*inv,scale[j],shift[j]));
+        return;
+    }
     float s = 0.f;
     for (int i = threadIdx.x; i < W; i += kThreads) s += f(x[i]);
     float mu = block_reduce(s, buf) / W;
@@ -209,7 +232,10 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
     static_assert(D == 64 || D == 16);
     // A different warp for each (head, key). The manual self mask at a single
     // query is a broadcast FP32 zero. Widen the already-rounded dot in softmax.
-    if constexpr (Cross && WMK_KEY_TILE && W == 1280) {
+    constexpr bool private_self=WMK_LOCAL_SELF && !Cross && W==1280;
+    if constexpr (private_self) {
+        // Scores are computed below; Q/K and the appended row are already published.
+    } else if constexpr (Cross && WMK_KEY_TILE && W == 1280) {
         // Keep the same lane's pair of Q terms across eight adjacent keys.
         // Still two FP16 casts per scaled Q/K pair and the identical warp tree.
         constexpr int keys = 8, tiles = (1500 + keys - 1) / keys;
@@ -263,7 +289,7 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
         sum = warp_reduce(sum);
         if (owner()) scores[r] = h(sum);
     }
-    grid.sync();
+    if constexpr (!private_self) grid.sync();
     WMK_STAMP(phase);
     constexpr bool local_probs = WMK_FUSED_PROBS && D >= WMK_TILE;
     if constexpr (!local_probs) {
@@ -296,6 +322,19 @@ __device__ void attention(cg::grid_group grid, const half *q, const half *k, con
             __shared__ __align__(16) half probs[Cross ? 1500 : 448];
             // Each tile covers at most one head. Same max, denominator, FP16 casts
             // and V accumulation, computed independently by its two consumer CTAs.
+            if constexpr (private_self) {
+                const int qcol=col/D*D+(threadIdx.x&31);
+                float lo=f(h(f(q[qcol])*scale)), hi=f(h(f(q[qcol+32])*scale));
+                #pragma unroll 4
+                for(int t=threadIdx.x/32;t<length;t+=kWarps) {
+                    float y=fmaf(lo,f(h(f(k[t*W+qcol])*scale)),0.f);
+                    y=fmaf(hi,f(h(f(k[t*W+qcol+32])*scale)),y);
+                    y=warp_reduce(y);
+                    if (owner()) probs[t]=h(y);
+                }
+                __syncthreads();
+                s=probs;
+            }
             probabilities(s,probs,length,buf);
             __syncthreads();
             s = probs;
@@ -424,7 +463,7 @@ __global__ void wmk_decoder_range(Args a, int first, int count) {
         const float *ln = a.affine + l * (6*W);
         half *k = a.self + l * 2 * a.s.capacity * W, *v = k + a.s.capacity * W;
         const half *ck = a.cross + l * 2 * a.s.audio * W, *cv = ck + a.s.audio * W;
-        norm<W>(x, ln, u, buf);
+        norm<W,3*W>(x, ln, u, buf);
         publish_norm(grid);
         WMK_STAMP(phase+0);
         project<W, true>(w, b, u, q, k + a.p * W, v + a.p * W);
@@ -435,7 +474,7 @@ __global__ void wmk_decoder_range(Args a, int first, int count) {
         residual<W,W>(w + 3*M, b + 2*W, ctx, x);
         grid.sync();
         WMK_STAMP(phase+5);
-        norm<W>(x, ln + 2*W, u, buf);
+        norm<W,W>(x, ln + 2*W, u, buf);
         publish_norm(grid);
         WMK_STAMP(phase+6);
         project<W, false>(w + 4*M, b + 3*W, u, q);
@@ -446,7 +485,7 @@ __global__ void wmk_decoder_range(Args a, int first, int count) {
         residual<W,W>(w + 5*M, b + 4*W, ctx, x);
         grid.sync();
         WMK_STAMP(phase+11);
-        norm<W>(x, ln + 4*W, u, buf);
+        norm<W,4*W>(x, ln + 4*W, u, buf);
         publish_norm(grid);
         WMK_STAMP(phase+12);
         for (int r = warp_id(); r < 4*W; r += warps()) {
