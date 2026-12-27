@@ -39,6 +39,16 @@ def revision():
     return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
 
 
+def role(name, capability, count):
+    if tuple(capability) != (12, 0) or count != 1:
+        raise ValueError('expected exactly one visible SM 120 device')
+    if name == SPEC['device']:
+        return 'release'
+    if name.startswith('NVIDIA RTX PRO 6000 Blackwell'):
+        return 'development'
+    raise ValueError(f'unsupported SKU: {name}')
+
+
 def clips(*splits):
     for row in read_json(ROOT / 'manifests/audio.json')['clips']:
         if row['split'] in splits:

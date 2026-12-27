@@ -8,6 +8,7 @@ cmake -S . -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DPython_EXECUTABLE="
     -Dpybind11_DIR="$("$PYTHON" -m pybind11 --cmakedir)" 2>&1 | tee "$build/config.log"
 cmake --build "$build" --parallel 2 --verbose 2>&1 | tee "$build/build.log"
 PYTHONPATH="$build:$PYTHONPATH" "$PYTHON" -c 'import _wmk; print(_wmk.__file__)'
+scripts/native.sh "$build"
 # Switch only a symlink, and only after success. Preserve every previous directory.
 ln -s "$build" "$build.next"
 if [[ -e .build/current && ! -L .build/current ]]; then echo 'refusing to replace a non-link' >&2; exit 1; fi

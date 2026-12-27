@@ -69,7 +69,7 @@ public:
     py::dict attributes() const {
         auto &g = p.gpu;
         auto &k = p.kernel;
-        return py::dict("name"_a=g.name, "sm_count"_a=g.multiProcessorCount,
+        return py::dict("name"_a=std::string(g.name), "total_memory_bytes"_a=g.totalGlobalMem, "sm_count"_a=g.multiProcessorCount,
             "compute_capability"_a=py::make_tuple(g.major,g.minor), "l2_bytes"_a=g.l2CacheSize,
             "warp_size"_a=g.warpSize, "registers_per_sm"_a=g.regsPerMultiprocessor,
             "registers_per_block"_a=g.regsPerBlock, "shared_bytes_per_sm"_a=g.sharedMemPerMultiprocessor,

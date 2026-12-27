@@ -42,3 +42,4 @@ tqdm==4.70.2
 typing-extensions==4.16.0
 urllib3==2.8.1
 nvidia-ml-py==13.580.82
+nvidia-cublas-cu12==12.9.3.13

@@ -40,10 +40,10 @@ def test_grid_schedule_and_tail():
     for mode in ('full','layerwise'):
         assert [i for a,n in ranges(mode) for i in range(a,a+n)] == list(range(32))
         assert len(ranges(mode)) == (1 if mode == 'full' else 32)
-    assert resident_grid(142,2,142) == 142
-    for n,b in [(0,1),(2,285),(1,0)]:
-        with pytest.raises(ValueError): resident_grid(142,n,b)
-    warps = 142*8
+    assert resident_grid(170,2,170) == 170
+    for n,b in [(0,1),(2,341),(1,0)]:
+        with pytest.raises(ValueError): resident_grid(170,n,b)
+    warps = 170*8
     for rows in (131,1280,3840,5120,51866,20*1500):
         assert sorted(r for i in range(warps) for r in range(i,rows,warps)) == list(range(rows))
 

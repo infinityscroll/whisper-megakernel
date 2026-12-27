@@ -8,7 +8,7 @@ export WMK_RUN="${WMK_RUN:-$ROOT/.runs/current}"
 export PATH="$(dirname "$PYTHON"):$PATH"
 export PYTHONPATH="$ROOT/python:$ROOT:$ROOT/.build/current"
 export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-export HF_HUB_OFFLINE=1
+export TORCH_CUDA_ARCH_LIST=12.0 HF_HUB_OFFLINE=1
 if [[ -f .build/libs ]]; then
     export LD_LIBRARY_PATH="$(cat .build/libs):${LD_LIBRARY_PATH:-}"
 fi

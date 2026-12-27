@@ -1,5 +1,5 @@
 {
-  "frozen_utc": "2026-12-27", "device": "NVIDIA L40S", "compute_capability": [8,9],
+  "frozen_utc": "2026-12-27", "device": "NVIDIA GeForce RTX 5090", "compute_capability": [12,0],
   "batch": 1, "model": "large-v3", "precision": "float16", "language": "en",
   "task": "transcribe", "max_samples_16khz": 480000, "max_decisions": 224,
   "layers": 32, "heads": 20, "width": 1280, "vocab": 51866, "audio": 1500, "capacity": 448,

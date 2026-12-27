@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-set(CMAKE_CUDA_ARCHITECTURES 89-real)
+set(CMAKE_CUDA_ARCHITECTURES 120-real)
 project(whisper_megakernel LANGUAGES CXX CUDA)
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT CMAKE_CUDA_COMPILER_ID STREQUAL "NVIDIA")
   message(FATAL_ERROR "Linux + NVIDIA nvcc required")

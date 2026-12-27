@@ -226,12 +226,19 @@ Limits inspect(Shape s) {
     Limits p{};
     check(cudaGetDevice(&p.device), "current device");
     check(cudaGetDeviceProperties(&p.gpu, p.device), "device properties");
-    if (p.gpu.major != 8 || p.gpu.minor != 9 || p.gpu.warpSize != 32 ||
-        !p.gpu.cooperativeLaunch || std::strcmp(p.gpu.name, "NVIDIA L40S") != 0)
-        throw std::runtime_error("requires a cooperative NVIDIA L40S, SM 8.9");
+    if (p.gpu.major != 12 || p.gpu.minor != 0 || p.gpu.warpSize != 32 ||
+        !p.gpu.cooperativeLaunch ||
+        (std::strcmp(p.gpu.name, "NVIDIA GeForce RTX 5090") != 0 &&
+         !std::strstr(p.gpu.name, "RTX PRO 6000 Blackwell")))
+        throw std::runtime_error("requires a cooperative SM 120 desktop 5090 or development PRO 6000 Blackwell");
     const void *fn = symbol(s);
     check(cudaFuncGetAttributes(&p.kernel, fn), "compiled attributes");
-    if (p.kernel.binaryVersion != 89 || p.kernel.maxThreadsPerBlock < kThreads)
+    if (kDynamic + p.kernel.sharedSizeBytes > 48 * 1024) {
+        if (kDynamic + p.kernel.sharedSizeBytes > p.gpu.sharedMemPerBlockOptin)
+            throw std::runtime_error("insufficient opt-in shared memory");
+        check(cudaFuncSetAttribute(fn, cudaFuncAttributeMaxDynamicSharedMemorySize, kDynamic), "opt-in");
+    }
+    if (p.kernel.binaryVersion != 120 || p.kernel.maxThreadsPerBlock < kThreads)
         throw std::runtime_error("unsupported cubin or block size");
     check(cudaOccupancyMaxActiveBlocksPerMultiprocessor(&p.active, fn, kThreads, kDynamic), "occupancy");
     p.blocks = p.gpu.multiProcessorCount;

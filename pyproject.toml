@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "whisper-megakernel"
 version = "0.1.0"
-description = "A controlled single-token Whisper decoder experiment on Ada"
+description = "A controlled single-token Whisper decoder experiment on desktop Blackwell"
 requires-python = ">=3.12,<3.13"
 license = "MIT"
 dependencies = ["numpy==2.2.6", "jiwer==4.0.0"]
