@@ -2,11 +2,11 @@
 
 **One launch worked on a development GPU. The desktop RTX 5090 result is unverified.** On one NVIDIA RTX PRO 6000 Blackwell Server Edition, a real Whisper large-v3 transcription took 12 greedy selections including EOT. Nsight Systems linked exactly **11 direct cooperative CUDA kernels to 11 cached steps**, versus 352 kernels for the fixed one-layer-per-launch control. Both produced the same tokens and passed the numerical checks. The held-out 32-speaker evaluation has **not** run; there is no release or 20% speed claim.
 
-The [first controlled comparison](docs/development.md) on **two dev-clean files** found 0.76–1.49% lower isolated step latency from crossing layer boundaries. The file-level difference was only +0.31% reduction (paired interval −0.24% to +0.51%). Median file time was 279.55 ms full, 280.41 ms layerwise, 352.92 ms using the OpenAI decoder in this wrapper, and 221.26 ms for faster-whisper in a separate controls block. Normalized errors were 2/59 words for all four. **Fewer launches did not by themselves establish a meaningful file-level win.** This is a debugging sample, not a population estimate or an RTX 5090 forecast.
+The [retained clean rerun](docs/selected.md) on **two dev-clean files** found 0.87–1.61% lower isolated step latency from crossing layer boundaries. The file-level difference was only +0.29% reduction (paired interval −0.23% to +0.48%). Median file time was 277.95 ms full, 278.75 ms layerwise, 348.80 ms using the OpenAI decoder in this wrapper, and 210.09 ms for faster-whisper in a separate controls block. Normalized errors were 2/59 words for all four. **Fewer launches did not by themselves establish a meaningful file-level win.** This is a debugging sample, not a population estimate or an RTX 5090 forecast.
 
 A different mapping using wider weight loads ran about 17% faster on fixed prefixes. It failed the own-cache chain with a hidden-state error of 0.0234375 against 0.02, despite a matching token. [Rejected, not shipped as the default](docs/tuning.md). No gate was widened.
 
-[Retained rerun](docs/selected.md) · [Validation ledger](VALIDATION.md) · [Technical report](docs/technical.md) · [Release measurements](docs/report.md) · [Reproduction](docs/reproduction.md) · [Evidence](results/README.md)
+[Pre-tuning comparison](docs/development.md) · [Validation ledger](VALIDATION.md) · [Technical report](docs/technical.md) · [Release measurements](docs/report.md) · [Reproduction](docs/reproduction.md) · [Evidence](results/README.md)
 
 ## What is fused?
 
@@ -54,6 +54,6 @@ python -m wmk.models
 scripts/demo.sh --audio "$WMK_DATA/audio/174-84280-0009.flac" --mode full --out "$WMK_RUN/example.json"
 ```
 
-The demo writes text, token IDs, positions, stop reason, source and binary hashes. On our development machine: `We never planned to meet, and when we met...` ([token log](results/development/demo.json)). Use a fresh directory for the [staged workflow](docs/reproduction.md), `scripts/benchmark.sh --plan fusion` for the fixed comparison after goldens, or `WMK_RUN="$PWD/.runs/new-release" scripts/reproduce.sh` for a clean gated **desktop** run. [Trace recheck](docs/trace.md) · [Traffic estimator](docs/roofline.md) · [Development bandwidth](docs/roofline-development.md) · [Data and license](docs/data.md).
+The demo writes text, token IDs, positions, stop reason, source and binary hashes. On our development machine: `We never planned to meet, and when we met...` ([token log](results/selected/demo.json)). Use a fresh directory for the [staged workflow](docs/reproduction.md), `scripts/benchmark.sh --plan fusion` for the fixed comparison after goldens, or `WMK_RUN="$PWD/.runs/new-release" scripts/reproduce.sh` for a clean gated **desktop** run. [Trace recheck](docs/trace.md) · [Traffic estimator](docs/roofline.md) · [Development bandwidth](docs/roofline-development.md) · [Data and license](docs/data.md).
 
 [MIT](LICENSE) for original code. [Third-party attributions](THIRD_PARTY.md). No bundled weights, recordings, raw profiler databases or compiled extensions.

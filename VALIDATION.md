@@ -20,4 +20,6 @@
 | Desktop session A | BLOCKED | NVIDIA GeForce RTX 5090 | `WMK_ROLE=release scripts/run.sh session-a` after setup/build | separate spend authorization, session limits and host |
 | Desktop B, held-out benchmark, clean repeat | NOT RUN | desktop only | `scripts/reproduce.sh` → `docs/report.md` via `scripts/report.sh RUN` | session A |
 
+No automatic rental or billing action is part of these scripts.
+
 **Resume:** first obtain explicit 5090 access and a session spending/time limit; recheck the live hourly and storage quote. See [reproduction](docs/reproduction.md). Do not rent while waiting or infer a desktop result from D. No work is scheduled.
