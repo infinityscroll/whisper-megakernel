@@ -14,11 +14,13 @@ from .runtime import LARGE, State, Workspace, Weights, step, _control
 
 
 def mel_for_file(path):
-    # As in transcribe: append one silence window before STFT, then take 3000 frames.
+    # Transcribe slices away the appended STFT region before padding in MEL space.
     audio = whisper.load_audio(str(path), sr=16000)
     check_audio(len(audio))
     mel = whisper.log_mel_spectrogram(audio, n_mels=128, padding=480000)
-    return mel[:, :3000].contiguous().to(device='cuda', dtype=torch.half)
+    content_frames = mel.shape[-1] - 3000
+    segment = whisper.pad_or_trim(mel[:, :min(content_frames, 3000)], 3000)
+    return segment.to('cuda').to(torch.float16)
 
 
 def items(model):
