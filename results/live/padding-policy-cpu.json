@@ -1,0 +1,30 @@
+{
+  "scope": "Isolate waveform- vs mel-padding on public clips. CPU policy probe, NOT TRTLLM execution.",
+  "torch": "2.9.1",
+  "whisper": "20250625",
+  "driver_sha256": "b958b8ea35543146064bddba76904cd3c9ab91816ae7d75a8400efc1f74cc7d4",
+  "records": [
+    {
+      "clip": "174-84280-0009",
+      "flac_sha256": "8c4d188dccb3672dc1af51e52c08c01c82349f182babd0c47dd983711247f40c",
+      "samples": 49600,
+      "pcm_sha256": "3cb0969c9a99f0124d8f9a7eacfaedbc3ed641dfbffc29a176e039caa680d086",
+      "content_frames": 310,
+      "different_content_bins": 0,
+      "different_tail_bins": 344320,
+      "total_tail_bins": 344320,
+      "max_abs": 0.6796875
+    },
+    {
+      "clip": "1673-143396-0006",
+      "flac_sha256": "c505126094ba9bfc874b2a34994cf7426ff926e33681046a0eeaa27567dfad72",
+      "samples": 254720,
+      "pcm_sha256": "2b366761d08ef6fe579a8d604a414f12e2bbe63fb4727f847d545c5f9262f3d8",
+      "content_frames": 1592,
+      "different_content_bins": 0,
+      "different_tail_bins": 180224,
+      "total_tail_bins": 180224,
+      "max_abs": 0.388916015625
+    }
+  ]
+}

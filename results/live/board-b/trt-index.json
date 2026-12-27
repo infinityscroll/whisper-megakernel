@@ -1,0 +1,6 @@
+{
+  "scope": "dependency check only; no device comparison",
+  "sha256": {
+    "trt-preflight.json": "3c46e5aa795b0bd64c52b04d36d0dd29c3d3fae71110d79bb3ea102f6b45cd52"
+  }
+}

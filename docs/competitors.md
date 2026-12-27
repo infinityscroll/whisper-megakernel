@@ -4,9 +4,9 @@
 
 | Control | Desktop status and boundary |
 |---|---|
-| [faster-whisper 1.2.1](https://github.com/SYSTRAN/faster-whisper/releases/tag/v1.2.1) + [CTranslate2 4.9.5](https://github.com/OpenNMT/CTranslate2/releases/tag/v4.9.5) | Untested here; included in [resident study](../manifests/client-study.json). Native file and PCM for stock; PCM and **shared reader** for direct CT2. |
+| [faster-whisper 1.2.1](https://github.com/SYSTRAN/faster-whisper/releases/tag/v1.2.1) + [CTranslate2 4.9.5](https://github.com/OpenNMT/CTranslate2/releases/tag/v4.9.5) | Untested on desktop; measured on PRO [in separate processes](resident.md), included in [resident study](../manifests/client-study.json). Native file and PCM for stock; PCM and **shared reader** for direct CT2. |
 | [OpenAI v20250625](https://github.com/openai/whisper/tree/31243bad24cc746f07d4c8bfdd2d974872cb1803) | Correctness reference; retain the [original protocol](baselines.md). |
-| [whisper.cpp 1.9.6](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6) | Untested CUDA F16. Stock CLI policy incompatible; a raw-logit C API driver can be tested separately. |
+| [whisper.cpp 1.9.6](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6) | Desktop untested. PRO CUDA F16 build and smoke passed with an exact GGML digest; stock CLI policy incompatible, so use the [raw-logit C API](whisper-cpp.md) as a separate control. |
 | [NVIDIA DIN Deploy](https://github.com/NVIDIA/din-deploy/blob/6bd9a2a9d7d671b72a37b502ad64ab28fe31cce4/asr/whisper/README.md) | Untested, no tag at review. Full-v3 FP16 export exists; native decoding policy incompatible. Needs a new driver over the graphs. |
 | [TensorRT-LLM 1.3.0](https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0), [OASR](https://github.com/chiendb97/oasr/blob/5ff1092cce5b0d4c94201dd2637c9314f678a7e3/docs/models.md#L515-L531) | Untested graph candidates. TensorRT-LLM accepts a local path or PCM; OASR accepts waveforms only. |
 | [whisper-trt](https://github.com/Wataru-Nakata/whisper-trt/blob/f1b00f8ac3def5ac5f3fb49f09951c6d0fad16cd/src/whisper_trt/pipeline.py#L428-L463) | Untested file/PCM candidate; default pipelining can enqueue work past EOT. [multimodal.cpp's published recipe](https://github.com/KittenML/multimodal.cpp/blob/8f9923b9118e992b9caf550ed80abbc5da94fba2/docs/models/whisper.md) is Turbo, not this checkpoint. |
@@ -120,6 +120,12 @@ PY
 ```
 
 Check [resolved English prefix](https://github.com/NVIDIA/TensorRT-LLM/blob/c66df86d8aab46949d25e072edce20a541f7aea6/tensorrt_llm/_torch/models/modeling_whisper.py#L651-L666), [both suppression stages](https://github.com/NVIDIA/TensorRT-LLM/blob/c66df86d8aab46949d25e072edce20a541f7aea6/tensorrt_llm/llmapi/llm.py#L1511-L1536), padded mel tail and KV type. Trace encoder and decoder replay separately against graphs off. A tiny-model upstream test does not qualify this combination.
+
+### NVIDIA preflight on the PRO development host
+
+The [record](../results/live/board-b/trt-preflight.json) checks the 1.3.0 wheel, generation config and all ten other pinned HF input files. The two suppression sets exactly matched. Resolution in a fresh environment with `uv pip install --dry-run --python "$py" "$wheel" soundfile==0.14.0` succeeded with a warning: this release pins [apache-tvm-ffi 0.1.13.post2](https://pypi.org/project/apache-tvm-ffi/0.1.13.post2/), withdrawn on PyPI without a reason in its JSON metadata. The container also lacked the documented CUDA 13.4 toolkit and OpenMPI. **No install, inference or speed result.** Do not silently substitute a different wheel or fabricate a zero baseline. Revisit with a supported pin and image.
+
+The pinned [TRT-LLM input processor](https://github.com/NVIDIA/TensorRT-LLM/blob/c66df86d8aab46949d25e072edce20a541f7aea6/tensorrt_llm/_torch/models/modeling_whisper.py#L771-L795) pads **waveforms**; the OpenAI transcribe path pads the retained **mel** segment. To isolate padding, `python -m bench.whisper_padding --out new-policy.json` uses one OpenAI implementation on both inputs. In the [CPU probe](../results/live/padding-policy-cpu.json), FP16 content bins agreed on both clips; all 344,320 and 180,224 tail bins differed. This demonstrates a policy difference, not a TRT model result or a prediction about WER. It belongs in a separate native-file comparison unless inputs can be matched.
 
 ## Additional development candidates
 

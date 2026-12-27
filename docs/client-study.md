@@ -1,6 +1,6 @@
 # Resident Whisper: what to measure next
 
-**Historical** RTX PRO 6000 results below are from the original wrapper, not the new API. **Untested on CUDA** here: the new client harness, ordered PRO follow-up and portable RTX 5090 study. No file, endpoint or kernel win follows from the phase breakdown.
+**Historical** RTX PRO 6000 results below are from the original wrapper, not the new API. [Ordered PRO app and decoder-control checks](resident.md) are now measured on public development clips. The portable RTX 5090 study is **unverified**. No file, endpoint or kernel win follows from the phase breakdown.
 
 ## Replay the published evidence on CPU
 
@@ -80,3 +80,25 @@ The command checks the completed PRO debug run, revalidates both extension files
 - Conservative desktop criterion: 95% lower latency reduction ≥20%, upper WER change ≤0 percentage points, no observed truncation, matched median clocks (SM within 5%, memory 1%) and temperature (5 °C). No adjustment or ranking claims across secondary contrasts. Fail on the first invalid call, wrong process count, device sample over 30 GiB or timeout (180 s startup, 60 s request); inspect `evidence.json` and raw rows, never skip a failure or pool retries. `COMPLETE` means collected, not won.
 
 Allow for 5,760 timed desktop requests or 972 timed protected PRO requests, plus warmups, diagnostics and fresh loads, on top of the [base resource requirements](reproduction.md). Use debug to estimate actual wall time and disk before scaling. No command provisions hardware.
+
+
+## Opt-in development application selection
+
+Keep `WMK_ROLE=development WMK_PRESET=ordered`. No graph is counted as a direct decoder step. The frozen direct `full` proof is required independently, including all original replay, stop, packaging and launch guards. `scripts/profile-controls.sh all` and `encoder` exercise the advancing-node and encoder controls; `bench.graph_front` checks graph prefill/KV parity before the client timing screen. Only the two registered debugging speakers may be used to select options.
+
+```bash
+source scripts/env.sh
+D="$WMK_RUN/choices"; mkdir "$D"
+for decoder in full graph32; do
+    "$PYTHON" -m bench.graph_front "$D/$decoder-pilot.json" --pairs 1 --decoder "$decoder"
+done
+"$PYTHON" -m pytest -q tests/gpu/test_endpoint_cuda.py
+"$PYTHON" -m bench.front_comparison --out "$D/pilot" --pilot
+"$PYTHON" -m bench.front_comparison --out "$D/screen"
+"$PYTHON" -m bench.front_comparison --check "$D/screen"
+export WMK_CLIENT_PLAN=$("$PYTHON" -c 'import json,sys;print(json.load(open(sys.argv[1]))["selected"])' "$D/screen/summary.json")
+scripts/client-study.sh pro-debug "$WMK_RUN/chosen-debug"
+scripts/client-study.sh check "$WMK_RUN/chosen-debug"
+```
+
+`plain` is the original eager frontend and full decoder. `prefill` captures the fixed encoder and four-token prefill, retaining the direct decoder. `all-graphs` also replays the 32-layer graph corresponding to the exact absolute position. Each trial compares two separate, persistent processes, including API validation, staging, selection and detokenization. Warmup is separate. First try `prefill` vs `plain`, then `all-graphs` vs the retained option. At each step, promotion requires ≥1% lower median file latency, positive lower bound in a 10,000-draw paired timing-block resample, no individual clip median more than 1% slower, no PCM median regression and identical debug decisions, text and stop reasons. Twelve paired blocks of both speakers and both input boundaries are recorded per comparison. These are not population intervals. `WMK_CLIENT_PLAN` is only a study switch; the public Python API takes explicit parameters. CT2 keeps its original view-based frontend in every arm. The desktop protocol refuses the development-only override. Protected evaluation verifies the same schedule as the successful debug preflight.

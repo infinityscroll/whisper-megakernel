@@ -1,0 +1,34 @@
+{
+  "status": "BLOCKED",
+  "device": "RTX PRO 6000 Blackwell Server Edition (B)",
+  "scope": "package and model preflight, no TensorRT-LLM inference",
+  "sha256_inputs": {
+    "tensorrt_llm-1.3.0-cp312-cp312-manylinux_2_28_x86_64.whl": "3abc0e5f1b5eeac57bdd76c602fbcab4e6c1320ea68efd5034cd7b7226a05813",
+    "model.safetensors": "a8e94b85976e5864ba3e9525c7e6c83b2a1eca42d4b797a0c7c24d778e40fd95",
+    "added_tokens.json": "3c51f66c4c21f9e126970078f11ae77a78c74aee8df606ee9daba86e467108e0",
+    "config.json": "ad0e8d1e46f4d01f7861a21509e5d0f977d6cc1f367a370603c92541d819807b",
+    "generation_config.json": "fbdfa70135de9b1d31553393f14e80aaeb1936ea36576b2ba864055943c09d23",
+    "merges.txt": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6",
+    "normalizer.json": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd",
+    "preprocessor_config.json": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+    "special_tokens_map.json": "1c70773c078cb2ca96e0fcff113102f1d3e2b1504272c3bb63b035d4a6700d87",
+    "tokenizer.json": "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca",
+    "tokenizer_config.json": "844b642c73a91359722f47b35705f7174686df33d252695d8572cf9ac03a6389",
+    "vocab.json": "e2aa043ef015641d363d8288e7c241c85e36a5c761fb303598e0710233344387"
+  },
+  "archive_sha256": "a02eff6a9778f4893b150f4a1e73703a5ba0e503ba516d0891a097ffbd75f8b2",
+  "required": "apache-tvm-ffi==0.1.13.post2",
+  "yanked": true,
+  "reason": null,
+  "registry": "https://pypi.org/pypi/apache-tvm-ffi/0.1.13.post2/json",
+  "uv": "0.13.6",
+  "dry_run_resolution": "succeeded with withdrawn dependency warning; no install",
+  "system_mpirun": false,
+  "observed_nvcc": "13.2.86",
+  "published_toolkit_requirement": "13.4",
+  "permanent_suppress_ids": 88,
+  "initial_suppress_ids": [
+    220,
+    50257
+  ]
+}
