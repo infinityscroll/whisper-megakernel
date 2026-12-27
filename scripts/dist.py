@@ -21,7 +21,7 @@ manifests/source-hashes.json manifests/gpu.json manifests/gpu.lock
 python/wmk/__init__.py python/wmk/audio.py python/wmk/contract.py python/wmk/ct2.py python/wmk/data.py
 python/wmk/doctor.py python/wmk/endpoint.py python/wmk/environment.py python/wmk/inference.py
 python/wmk/models.py python/wmk/options.py python/wmk/runtime.py python/wmk/transcriber.py
-python/wmk/graph_front.py python/wmk/schedules.py
+python/wmk/graph_front.py python/wmk/schedules.py python/wmk/short_mel.py
 '''.split())
 
 

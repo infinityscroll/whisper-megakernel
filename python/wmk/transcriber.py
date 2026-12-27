@@ -67,7 +67,11 @@ def _open(encoder, *, frontend='eager', decoder='full'):
             class FromPCM(Pipeline):
                 def _features(self, audio, phases):
                     with mark('audio', phases=phases):
-                        mel = mel_for_pcm(audio)
+                        if frontend == 'short':
+                            from .short_mel import segment
+                            mel = segment(audio).to('cuda').to(torch.float16)
+                        else:
+                            mel = mel_for_pcm(audio)
                     with mark('encoder', phases=phases):
                         return self.model.encoder(mel[None])
 
@@ -112,8 +116,8 @@ class Transcriber:
     def __init__(self, *, encoder='openai', frontend='eager', decoder='full'):
         if encoder not in ('openai', 'faster-whisper'):
             raise ValueError('encoder must be openai or faster-whisper')
-        if frontend not in ('eager', 'graph') or (frontend == 'graph' and encoder != 'openai'):
-            raise ValueError('frontend must be eager, or graph with the OpenAI encoder')
+        if frontend not in ('eager', 'short', 'graph') or (frontend != 'eager' and encoder != 'openai'):
+            raise ValueError('frontend must be eager, or short/graph with the OpenAI encoder')
         if decoder not in ('full', 'graph32') or (decoder == 'graph32' and frontend != 'graph'):
             raise ValueError('decoder must be full, or graph32 with the graph frontend')
         self.frontend, self.decoder = frontend, decoder

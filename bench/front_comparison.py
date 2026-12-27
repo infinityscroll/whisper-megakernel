@@ -11,8 +11,9 @@ from time import perf_counter_ns
 
 from wmk.contract import ROOT, clips, read_json, sha, write_json
 from bench.client_study import exchange, workers, Monitor
+from bench.client_plan import APPLICATIONS as MODES
 
-MODES = {'plain': ('eager', 'full'), 'prefill': ('graph', 'full'), 'all-graphs': ('graph', 'graph32')}
+GRAPH_ARMS = ('prefill', 'all-graphs')
 SEED = 20261227
 PAIRS = 12
 
@@ -98,15 +99,16 @@ def worker(name):
                               timing=y.timings_ms,peak_reserved=torch.cuda.max_memory_reserved())),flush=True)
 
 
-def run(d,pilot):
+def run(d,pilot,short):
+    candidates = ('short',) if short else GRAPH_ARMS
     d.mkdir(exist_ok=False,parents=True)
     labels=[row['id'] for row,_ in clips('debug')]
     result=dict(status='INCOMPLETE',driver_sha256=sha(Path(__file__)),seed=SEED,
                 scope='development only, paired timing blocks on two clips; not population intervals',
-                pairs=1 if pilot else PAIRS, screens=[],initializations=[])
+                pairs=1 if pilot else PAIRS, screens=[],initializations=[], candidates=candidates)
     incumbent='plain'
     try:
-        for i,name in enumerate(('prefill','all-graphs')):
+        for i,name in enumerate(candidates):
             names = (incumbent,name)
             with workers() as active, (d/f'pair{i}.jsonl').open('x') as f:
                 samples = []
@@ -131,12 +133,12 @@ def run(d,pilot):
                     row['telemetry']=gpu.sample()
                     print(json.dumps(row, allow_nan=False),file=f,flush=True)
                     samples.append(row)
-                report=measure(samples,names,labels) if not pilot else dict(selected='prefill',arms=names)
+                report=measure(samples,names,labels) if not pilot else dict(selected=name,arms=names)
                 incumbent=report['selected']
                 result['screens'].append(report)
                 print(i,report,flush=True)
         result.update(status='PILOT' if pilot else 'MEASURED',selected=None if pilot else incumbent,
-                      raw_sha256=[sha(d/f'pair{i}.jsonl') for i in range(2)])
+                      raw_sha256=[sha(d/f'pair{i}.jsonl') for i in range(len(candidates))])
     except BaseException as exc:
         result['error']=repr(exc)
         raise
@@ -151,16 +153,19 @@ if __name__=='__main__':
     task.add_argument('--worker',choices=MODES)
     task.add_argument('--check',type=Path)
     p.add_argument('--pilot',action='store_true')
+    p.add_argument('--short',action='store_true',help='standalone short-tail vs eager screen')
     args=p.parse_args()
     if args.worker:
         worker(args.worker)
     elif args.check:
         summary=read_json(args.check/'summary.json')
         labels=[row['id'] for row in read_json(ROOT/'manifests/audio.json')['clips'] if row['split']=='debug']
-        if summary['status']!='MEASURED' or len(summary['screens'])!=2:
+        candidates=('short',) if args.short else GRAPH_ARMS
+        if (summary['status']!='MEASURED' or len(summary['screens'])!=len(candidates)
+                or tuple(summary.get('candidates',GRAPH_ARMS)) != candidates):
             raise ValueError('not a completed screen')
         keep='plain'
-        for i,name in enumerate(('prefill','all-graphs')):
+        for i,name in enumerate(candidates):
             path=args.check/f'pair{i}.jsonl'
             if sha(path)!=summary['raw_sha256'][i]:
                 raise ValueError('changed samples')
@@ -173,4 +178,4 @@ if __name__=='__main__':
             raise ValueError('changed final selection')
         print('verified',keep)
     else:
-        run(args.out,args.pilot)
+        run(args.out,args.pilot,args.short)

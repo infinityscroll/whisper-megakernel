@@ -12,7 +12,7 @@ from wmk.transcriber import Transcriber
 
 
 @pytest.mark.parametrize('encoder,frontend,decoder', [
-    ('openai', 'eager', 'full'), ('faster-whisper', 'eager', 'full'),
+    ('openai', 'eager', 'full'), ('faster-whisper', 'eager', 'full'), ('openai','short','full'),
     ('openai', 'graph', 'full'), ('openai', 'graph', 'graph32')])
 def test_real_client_termination_and_parity(encoder, frontend, decoder, monkeypatch):
     import torch

@@ -140,7 +140,7 @@ def direct_options(max_length):
                 suppress_tokens=TOKENS['always'].copy(), max_initial_timestamp_index=50)
 
 
-APPLICATIONS = {'plain': ('eager', 'full'), 'prefill': ('graph', 'full'),
+APPLICATIONS = {'plain': ('eager', 'full'), 'short': ('short', 'full'), 'prefill': ('graph', 'full'),
                 'all-graphs': ('graph', 'graph32')}
 
 
