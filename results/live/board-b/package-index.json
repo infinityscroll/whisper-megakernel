@@ -1,0 +1,17 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "identity": {
+    "archive": "30fe8b691f7c929de887bd28847f17b96d78e9d08dd7368e057276a7ae7cf1a0",
+    "source": "8e24ab582df6c5e24099679027a55a640c4a4856"
+  },
+  "scope": "Published source packages. Outside-checkout cold execution using existing verified weights. Neither the download time nor a paced benchmark.",
+  "sha256": {
+    "package/whisper--build-only.json": "41c10d3874d89ef8a1fbc0bd7a099dfe23118e88bb81c2e8696997e52a0560c7",
+    "package/whisper--import-only.json": "c9db2466028e3f543482da0d8bc4b8561a2e6c42496368e4d56218109d219845",
+    "package/whisper-endpoint.jsonl": "23417ef06f767021f439a38324e4b53f50cf02d9fdad788be03ce8ff0da8be95",
+    "package/whisper-faster-whisper.json": "b6949c25b81f2e5c6c1a843a52db8c42dffca7f1a365ecd9dbfde3d4d75bab2a",
+    "package/whisper-graphs.jsonl": "64da33a65b6efff2c116491d480c6e6eccfa13eba0ed7bbb24a1a0edd040211a",
+    "package/whisper-openai.json": "f6bdd0cb6ae7ae04284ae446fb7e9fb33f2842c47f63624daacc7df117bf8d4a",
+    "package/whisper-times.txt": "b11242cb582d011d90aac4a880a1b2602182fe8e34bade1daaa019746eeb4746"
+  }
+}

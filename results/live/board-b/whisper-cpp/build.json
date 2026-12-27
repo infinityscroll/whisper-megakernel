@@ -1,0 +1,47 @@
+{
+  "whisper_cpp": "96ec4d9823e9d0211944172da35f9f29134af990",
+  "source_tar_sha256": "4d46e659151f31535b3947e322a58b0c604d3cbe93dfb284294e989a19d25ad7",
+  "assets_sha256": {
+    "mel_filters.npz": "7450ae70723a5ef9d341e3cee628c7cb0177f36ce42c44b7ed2bf3325f0f6d4c",
+    "multilingual.tiktoken": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+  },
+  "checkpoint": "large-v3.pt",
+  "checkpoint_sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb",
+  "openai": "31243bad24cc746f07d4c8bfdd2d974872cb1803",
+  "ggml": "ggml-large-v3-f16.bin",
+  "storage": "F16 with selected F32 tensors",
+  "driver_sha256": {
+    "CMakeLists.txt": "a47363a567eb53c1d711588844fb3de5444676ba09fb014d911739b8893c0e6e",
+    "driver.cpp": "24a1b476e76897dc27e4c48eae14f5b6a83f0386f2988f0d3dc9732c7c007c11",
+    "greedy.hpp": "64b85e7b2849d442f0c6240585cc2bffaf00e86b6518b8b18e4b323b33d0c5db",
+    "prepare.py": "78039d8fce637fa6c7b26dbfe6adeff8b94cbd2c4b6de9502de201fb28a588b8"
+  },
+  "verify_checkpoint_s": 1.6258545619998586,
+  "conversion_s": 13.24472800400008,
+  "checked_tensors": {
+    "F32": 744,
+    "F16": 515
+  },
+  "ggml_sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+  "published_ggml_bytes_match": true,
+  "torch": "2.15.0+cu132",
+  "numpy": "2.2.6",
+  "build_s": 958.070749517,
+  "options": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_CUDA_ARCHITECTURES=120",
+    "-DCMAKE_CUDA_RUNTIME_LIBRARY=Shared",
+    "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+    "-DGGML_CUDA_GRAPHS=OFF"
+  ],
+  "graphs_requested": false,
+  "compile_commands_sha256": "70d0f8523419249225fb9748e7b9ca396f6506bb2b540cdb26ac2b972b4a1f88",
+  "binary_sha256": "20eb645486f6756c5a1cdec9dcce220b34a26d75aacd1a83e11edc3c4bf6dec5",
+  "tools": {
+    "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Fri_May_08_10:53:34_AM_PDT_2026\nCuda compilation tools, release 13.2, V13.2.86\nBuild cuda_13.2.r13.2/compiler.37953736_0\n",
+    "c++": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "ninja": "1.13.0.git.kitware.jobserver-pipe-1\n"
+  },
+  "libraries": "\tlinux-vdso.so.1 (0x00002b9e1cc6e000)\n\tlibcudart.so.13 => /usr/local/lib/python3.12/dist-packages/nvidia/cu13/lib/libcudart.so.13 (0x00002b9e21400000)\n\tlibgomp.so.1 => /usr/lib/x86_64-linux-gnu/libgomp.so.1 (0x00002b9e21281000)\n\tlibcublas.so.13 => /usr/local/lib/python3.12/dist-packages/nvidia/cu13/lib/libcublas.so.13 (0x00002b9e21800000)\n\tlibcublasLt.so.13 => /usr/local/lib/python3.12/dist-packages/nvidia/cu13/lib/libcublasLt.so.13 (0x00002b9e24e00000)\n\tlibcuda.so.1 => /usr/lib/x86_64-linux-gnu/libcuda.so.1 (0x00002b9e492b7000)\n\tlibstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00002b9e4f37e000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00002b9e212d9000)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00002b9e213c2000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00002b9e4f5fc000)\n\tlibdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x00002b9e213f0000)\n\tlibpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x00002b9e213f7000)\n\tlibrt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x00002b9e216bf000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000055c82476f000)\n"
+}

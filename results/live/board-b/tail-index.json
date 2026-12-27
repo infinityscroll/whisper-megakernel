@@ -1,0 +1,15 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "identity": {
+    "candidate": "70f30488af60a521416114e481a340dfc739c593",
+    "failed": "a430e6a91a7404943e1b66c24fad6e356545ff94"
+  },
+  "scope": "Real Linux PyTorch CPU input checks, then isolated GPU timing on the two development recordings. Initial four-hop rejection retained.",
+  "sha256": {
+    "frontend/four-hop-rejected.json": "dc6be8404d77b5984ebbe76d2f53c152098f3be7f8eb0cb65a21f3cd31792182",
+    "frontend/four-hop-stages.txt": "8f48a48801f824b08a296da8f441050372227f923f4218015cff919941f46022",
+    "frontend/retained-56-hop.json": "c5d8c84504442d5922cde3187eb703aa15e4cb1efa8ccff4a878fcb4c7b8954b",
+    "frontend/screen/pair0.jsonl": "7626d0b1347be0b243471adac7d32b8e605cb7491fcf16c0d996e518c8aa6c77",
+    "frontend/screen/summary.json": "41fce2c9d9099ed50193691f1a3780d5cf8854248ca51dd448f4cef23aaa4288"
+  }
+}

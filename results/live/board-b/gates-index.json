@@ -1,0 +1,15 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "identity": {
+    "application": "70edf329d8494c40c520cce433760f876e963a3c",
+    "driver": "e521f4b1bc71ccb6671dc682a23c2f1b21b243e5",
+    "ladder": "5d1b2d1dfb9739f68f2426555fd68854237fc1ff"
+  },
+  "scope": "Paired application screening on the two original debug recordings. Separate trial of MLP warp ownership; timing and CTA0 probe have distinct binaries.",
+  "sha256": {
+    "graphs/pair0.jsonl": "7c8d7a9e10fb1927bf36229eed0b60661d527e7a7c7b6a065735f991c6fe075f",
+    "graphs/pair1.jsonl": "db57a80ff1c74bd4c31ff2ffc0ca1f43b6a285a8e65b4b7361f6db9754e4e8ac",
+    "graphs/summary.json": "b7fd457c2c980112db57df310b3970cb7e71d779ea46e84e7fee55f8e4e928b1",
+    "mlp/order-v-even.json": "b4c8e63e6aa477c6ea29ee3b89e60839f87d5fc085f28c1fbdd2f9456caf452f"
+  }
+}

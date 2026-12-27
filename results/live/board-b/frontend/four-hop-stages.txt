@@ -1,0 +1,17 @@
+4 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 91, 'log': 18, 'peak': 0, 'final': 4}
+8 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 91, 'log': 18, 'peak': 0, 'final': 4}
+12 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}
+16 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}
+24 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}
+32 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}
+48 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}
+56 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}
+64 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}
+88 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}
+120 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}
+184 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}
+248 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}
+312 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}
+440 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}
+952 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}
+1976 {'fft': 0, 'amp': 0, 'mag': 0, 'mel': 0, 'log': 0, 'peak': 0, 'final': 0}

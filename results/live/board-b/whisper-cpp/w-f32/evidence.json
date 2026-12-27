@@ -1,0 +1,319 @@
+{
+  "started_utc": "2026-12-27T21:52:24.169606+00:00",
+  "status": "COMPLETE",
+  "smoke": false,
+  "settings": {
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "threads": 4,
+    "flash_attn": true
+  },
+  "workers": {
+    "whisper.cpp": {
+      "cuda_weight_mb": 3094.36,
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "flash_attn": true,
+      "ftype": 1,
+      "init_ms": 391.224377,
+      "mode": "whisper.cpp",
+      "threads": 4,
+      "version": "1.9.6"
+    },
+    "wmk-openai": {
+      "mode": "wmk-openai",
+      "graph_capture_ms": 0.0,
+      "build": {
+        "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "role": "development",
+        "visible_gpus": 1,
+        "compute_capability": [
+          12,
+          0
+        ],
+        "revision": "e1b27e0e566a62b5f32f1faf27dff11b12d70ab7",
+        "binary_sha256": "93fc3a0487e146353a0af7b5d0988487b67efa480b890b07bb293b9ad3a0806e",
+        "plan": {
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "total_memory_bytes": 102038896640,
+          "sm_count": 188,
+          "compute_capability": [
+            12,
+            0
+          ],
+          "l2_bytes": 134217728,
+          "warp_size": 32,
+          "registers_per_sm": 65536,
+          "registers_per_block": 65536,
+          "shared_bytes_per_sm": 102400,
+          "shared_bytes_per_block": 49152,
+          "shared_optin_bytes": 101376,
+          "cooperative": true,
+          "threads": 256,
+          "value_tile": 32,
+          "load_bits": 128,
+          "grid": 564,
+          "keys4": false,
+          "norm_early": true,
+          "local_self": false,
+          "paired_down": true,
+          "striped_input": false,
+          "split_v": false,
+          "fused_probabilities": true,
+          "down_lookahead": false,
+          "values8": true,
+          "grid_factor": 3,
+          "key_tile": true,
+          "no_allocate": false,
+          "prefetch": false,
+          "local_norm": true,
+          "striped": true,
+          "unroll": 4,
+          "v_unroll": 1,
+          "clock_probe": false,
+          "active_per_sm": 3,
+          "dynamic_shared_bytes": 0,
+          "kernel_max_threads": 896,
+          "registers_per_thread": 70,
+          "kernel_shared_bytes": 7480,
+          "kernel_local_bytes": 0,
+          "kernel_const_bytes": 0,
+          "kernel_max_dynamic_bytes": 41672,
+          "binary_version": 120,
+          "ptx_version": 120
+        },
+        "preset": "ordered"
+      },
+      "init_ms": 9719.658448,
+      "digest_scans": [
+        {
+          "file": "large-v3.pt",
+          "sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb",
+          "ms": 1607.624604
+        }
+      ],
+      "init_excluding_checksums_ms": 8112.033844,
+      "modules": {
+        "torch": true,
+        "whisper": true,
+        "ctranslate2": false,
+        "faster_whisper": false
+      },
+      "gc_tracked_after_load": 273178
+    }
+  },
+  "controller_sha256": "51c9cdec78c4c5fb065b1d60650c015d1d5f78df1b6d0e73f98d239ee4cf6aee",
+  "cublas_requested": "f32",
+  "math_qualified": false,
+  "purpose": "PRO debug only; ggml activation/accumulation parity not established",
+  "build": {
+    "whisper_cpp": "96ec4d9823e9d0211944172da35f9f29134af990",
+    "source_tar_sha256": "4d46e659151f31535b3947e322a58b0c604d3cbe93dfb284294e989a19d25ad7",
+    "assets_sha256": {
+      "mel_filters.npz": "7450ae70723a5ef9d341e3cee628c7cb0177f36ce42c44b7ed2bf3325f0f6d4c",
+      "multilingual.tiktoken": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+    },
+    "checkpoint": "large-v3.pt",
+    "checkpoint_sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb",
+    "openai": "31243bad24cc746f07d4c8bfdd2d974872cb1803",
+    "ggml": "ggml-large-v3-f16.bin",
+    "storage": "F16 with selected F32 tensors",
+    "driver_sha256": {
+      "CMakeLists.txt": "a47363a567eb53c1d711588844fb3de5444676ba09fb014d911739b8893c0e6e",
+      "driver.cpp": "24a1b476e76897dc27e4c48eae14f5b6a83f0386f2988f0d3dc9732c7c007c11",
+      "greedy.hpp": "64b85e7b2849d442f0c6240585cc2bffaf00e86b6518b8b18e4b323b33d0c5db",
+      "prepare.py": "78039d8fce637fa6c7b26dbfe6adeff8b94cbd2c4b6de9502de201fb28a588b8"
+    },
+    "verify_checkpoint_s": 1.6258545619998586,
+    "conversion_s": 13.24472800400008,
+    "checked_tensors": {
+      "F32": 744,
+      "F16": 515
+    },
+    "ggml_sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+    "published_ggml_bytes_match": true,
+    "torch": "2.15.0+cu132",
+    "numpy": "2.2.6",
+    "build_s": 958.070749517,
+    "options": [
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_CUDA_ARCHITECTURES=120",
+      "-DCMAKE_CUDA_RUNTIME_LIBRARY=Shared",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DGGML_CUDA_GRAPHS=OFF"
+    ],
+    "graphs_requested": false,
+    "compile_commands_sha256": "70d0f8523419249225fb9748e7b9ca396f6506bb2b540cdb26ac2b972b4a1f88",
+    "binary_sha256": "20eb645486f6756c5a1cdec9dcce220b34a26d75aacd1a83e11edc3c4bf6dec5",
+    "tools": {
+      "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+      "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Fri_May_08_10:53:34_AM_PDT_2026\nCuda compilation tools, release 13.2, V13.2.86\nBuild cuda_13.2.r13.2/compiler.37953736_0\n",
+      "c++": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "ninja": "1.13.0.git.kitware.jobserver-pipe-1\n"
+    },
+    "libraries": "\tlinux-vdso.so.1 (0x00002b9e1cc6e000)\n\tlibcudart.so.13 => /usr/local/lib/python3.12/dist-packages/nvidia/cu13/lib/libcudart.so.13 (0x00002b9e21400000)\n\tlibgomp.so.1 => /usr/lib/x86_64-linux-gnu/libgomp.so.1 (0x00002b9e21281000)\n\tlibcublas.so.13 => /usr/local/lib/python3.12/dist-packages/nvidia/cu13/lib/libcublas.so.13 (0x00002b9e21800000)\n\tlibcublasLt.so.13 => /usr/local/lib/python3.12/dist-packages/nvidia/cu13/lib/libcublasLt.so.13 (0x00002b9e24e00000)\n\tlibcuda.so.1 => /usr/lib/x86_64-linux-gnu/libcuda.so.1 (0x00002b9e492b7000)\n\tlibstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00002b9e4f37e000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00002b9e212d9000)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00002b9e213c2000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00002b9e4f5fc000)\n\tlibdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x00002b9e213f0000)\n\tlibpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x00002b9e213f7000)\n\tlibrt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x00002b9e216bf000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000055c82476f000)\n"
+  },
+  "verify_ggml_s": 1.5668870650006284,
+  "driver_version": "620.70.10",
+  "current": null,
+  "summary": {
+    "pcm": {
+      "scope": "pcm",
+      "candidate": "wmk-openai",
+      "control": "whisper.cpp",
+      "metrics": {
+        "wmk-openai": {
+          "speakers": 2,
+          "timed_requests": 10,
+          "median_ms": 124.09758649999999,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.015865797829672557,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 14304.6875,
+          "sm_mhz": 2392.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 44.0,
+          "power_w": 300.956
+        },
+        "whisper.cpp": {
+          "speakers": 2,
+          "timed_requests": 10,
+          "median_ms": 185.893774,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.026699650745461177,
+          "errors": 1,
+          "words": 59,
+          "wer": 0.01694915254237288,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 14304.6875,
+          "sm_mhz": 2377.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 44.0,
+          "power_w": 301.649,
+          "median_to_final_id_ms": 185.8407155
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "1673-143396-0006",
+          "speaker": "1673",
+          "candidate_ms": 186.056899,
+          "control_ms": 256.122889,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 50
+        },
+        {
+          "clip_id": "174-84280-0009",
+          "speaker": "174",
+          "candidate_ms": 62.138274,
+          "control_ms": 115.664659,
+          "candidate_edits": 1,
+          "control_edits": 0,
+          "words": 9
+        }
+      ],
+      "reduction": 0.33242741900543704,
+      "speedup": 1.497964458801139,
+      "reduction_ci95": null,
+      "wer_delta_pp": 1.694915254237288,
+      "wer_delta_pp_ci95": null,
+      "wer_qualified": null,
+      "disagreements": {
+        "text": 2,
+        "output_ids": 1,
+        "normalized_text": 1,
+        "selected_ids": 1,
+        "stop_reason": 0,
+        "stripped_text": 1
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    },
+    "file": {
+      "scope": "file",
+      "candidate": "wmk-openai",
+      "control": "whisper.cpp",
+      "metrics": {
+        "wmk-openai": {
+          "speakers": 2,
+          "timed_requests": 10,
+          "median_ms": 125.006118,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.016005409947925108,
+          "errors": 2,
+          "words": 59,
+          "wer": 0.03389830508474576,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 14304.6875,
+          "sm_mhz": 2392.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 45.0,
+          "power_w": 305.0825
+        },
+        "whisper.cpp": {
+          "speakers": 2,
+          "timed_requests": 10,
+          "median_ms": 184.743299,
+          "p95_clip_ms": null,
+          "p99_request_ms": null,
+          "median_rtf": 0.02639183774943265,
+          "errors": 1,
+          "words": 59,
+          "wer": 0.01694915254237288,
+          "observed_truncated_clips": 0,
+          "max_sampled_device_mib": 14304.6875,
+          "sm_mhz": 2392.0,
+          "mem_mhz": 12481.0,
+          "temp_c": 44.0,
+          "power_w": 298.303,
+          "median_to_final_id_ms": 184.6950225
+        }
+      },
+      "paired": [
+        {
+          "clip_id": "1673-143396-0006",
+          "speaker": "1673",
+          "candidate_ms": 187.238441,
+          "control_ms": 255.635467,
+          "candidate_edits": 1,
+          "control_edits": 1,
+          "words": 50
+        },
+        {
+          "clip_id": "174-84280-0009",
+          "speaker": "174",
+          "candidate_ms": 62.773795,
+          "control_ms": 113.851131,
+          "candidate_edits": 1,
+          "control_edits": 0,
+          "words": 9
+        }
+      ],
+      "reduction": 0.32335235607111257,
+      "speedup": 1.4778740589320596,
+      "reduction_ci95": null,
+      "wer_delta_pp": 1.694915254237288,
+      "wer_delta_pp_ci95": null,
+      "wer_qualified": null,
+      "disagreements": {
+        "text": 2,
+        "output_ids": 1,
+        "normalized_text": 1,
+        "selected_ids": 1,
+        "stop_reason": 0,
+        "stripped_text": 1
+      },
+      "thermal_and_clocks_matched": true,
+      "primary": false,
+      "conservative_primary_gate": null
+    }
+  },
+  "rows_sha256": "ed065ea26d6df6ec9667078183b145819e5a3f47fc2f8cd0f3bd3af7cac27ba6",
+  "ended_utc": "2026-12-27T21:52:46.218220+00:00"
+}

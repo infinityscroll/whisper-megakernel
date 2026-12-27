@@ -33,3 +33,15 @@ Use fresh output directories. `--smoke` exercises only the native worker on the 
 ## Local evidence
 
 `.venv/bin/python -m pytest -q tests/cpu/test_whisper_cpp.py` needs no CUDA, network or weights (the native loop test needs a C++17 compiler). CPU checks included both cap outcomes, stale/incorrect prompt rows, suppression, nonfinite logits, conversion corruption and schedule integrity. Separately, the pinned miniaudio reader and PyAV produced identical float32 SHA-256 values for both public clips (49,600 and 254,720 samples); the actual converter passed a three-tensor synthetic fixture. Host-driver syntax and mock logits are not a real model run. Linux linking, full conversion, CUDA placement, numerical equivalence and latency require the commands above.
+
+## Measured PRO controls, 2026-12-27 UTC
+
+[Conversion](../results/live/board-b/whisper-cpp/build.json) verified 515 F16 and 744 F32 tensors. The GGML binary SHA-256 `64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2` matches the published large-v3 file. C++ worker SHA-256 `20eb645486f6756c5a1cdec9dcce220b34a26d75aacd1a83e11edc3c4bf6dec5`. The [independent smoke](../results/live/board-b/whisper-cpp/smoke/) preceded these measurements on one RTX PRO 6000 Blackwell Server Edition, board B. Four host threads for the C++ worker. Batch one, two public debug speakers, five timing pairs per file and scope, no population interval.
+
+| C++ configuration | Identical PCM medians: WMK / C++, ms | File medians: WMK / C++, ms |
+|---|---:|---:|
+| [Flash, default cuBLAS](../results/live/board-b/whisper-cpp/w-fa/) | 122.93 / 140.99 | 124.72 / 142.29 |
+| [Flash off](../results/live/board-b/whisper-cpp/w-no-fa/) | 123.70 / 180.81 | 125.83 / 178.13 |
+| [Flash, FP32 cuBLAS requested](../results/live/board-b/whisper-cpp/w-f32/) | 124.10 / 185.89 | 125.01 / 184.74 |
+
+**whisper.cpp had fewer normalized word errors: 1/59 vs 2/59** for each configuration. The decoded IDs differed on one of the two recordings. Stop reasons were the same. No matched-quality win for WMK from this test. The C++ implementation's internal arithmetic is not qualified as equal to the ordered FP16 path. Cold starts, all measured requests and flags are in the linked folders; the graph option on the external build was off, not assumed replayed.

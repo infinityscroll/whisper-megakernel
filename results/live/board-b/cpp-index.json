@@ -1,0 +1,18 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "identity": {
+    "harness": "e1b27e0e566a62b5f32f1faf27dff11b12d70ab7"
+  },
+  "scope": "Two public debug recordings, five visits per scope on one GPU; separate F16 GGML control, internal math not qualified. Not a 5090 result.",
+  "sha256": {
+    "whisper-cpp/build.json": "070819b58fa56b6c4e2954493f320a2dfe44b1fc2bdaaaf24f8167207a1a51dc",
+    "whisper-cpp/smoke/debug.jsonl": "e864728371acff5136d84349859458d6aea70488a4ceab1c56b502e166792c48",
+    "whisper-cpp/smoke/evidence.json": "5555c7a12234323a95173f7cf23b0958cf2930b6562e882def384fc28c6edcd1",
+    "whisper-cpp/w-f32/debug.jsonl": "ed065ea26d6df6ec9667078183b145819e5a3f47fc2f8cd0f3bd3af7cac27ba6",
+    "whisper-cpp/w-f32/evidence.json": "f5415e13f03aa87563c16bc1158fb33ed5f1bf05f0b0440c48176cca6673d6bd",
+    "whisper-cpp/w-fa/debug.jsonl": "13063ca71c4eeb114f249c62be7e3fdd0c9d88496b03450509ce596dfc95a368",
+    "whisper-cpp/w-fa/evidence.json": "767ef2f2f868983f2dbd16ea8e8e91598e11cdd428cd0d1a42f8686e1ce08639",
+    "whisper-cpp/w-no-fa/debug.jsonl": "b95c1401eea0b8b68033d38752d688f504f0479bf15b58b12b9184531902428b",
+    "whisper-cpp/w-no-fa/evidence.json": "4040a7cba8a13d9c69ba4c5bca5186124809aaaa4b4ffd50e661c85716dd3e4a"
+  }
+}

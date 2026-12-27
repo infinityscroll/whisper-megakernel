@@ -102,3 +102,35 @@ scripts/profile-controls.sh encoder
 ```
 
 Alternatives are opt-in. `Transcriber(frontend='graph')` keeps the direct decoder; `Transcriber(frontend='graph', decoder='graph32')` uses one real 32-node executable per legal cached position. Both capture encoder and prefill separately. The table above is the diagnostic, not application timing. At `70edf329d8494c40c520cce433760f876e963a3c`, [the two frontend pilots](../results/live/board-b/front-pilot/) reproduced the eager features, raw prompt logits, every prompt and packed cross K/V, IDs, text and stops on A–B–A input. Both graph application paths [passed the CUDA endpoint tests](../results/live/board-b/front-pilot/test-front.log) including forced cap and EOT. Other compilers were active and there was one timing pair; those pilot timings are **not used** for performance. `graph_info` reports construction costs, node counts and replays. Graph options reject the CT2 encoder; the original CT2 view path remains separate. [Schedules](schedule-controls.md) · [Endpoint contract](endpoint.md) · [Other implementations](competitors.md) · [whisper.cpp F16 driver](whisper-cpp.md) · [Shared SpeechRecognition plug-in and host adapters](host-integrations.md).
+
+## What we changed after the initial two-clip profiles
+
+**Balance is not speed.** At p=32 on B, the source assignment in the [counter report](../results/live/board-b/schedule-controls/p32.json) gives 76 CTAs twice as many MLP-up rows as the other 488. A [trial](../results/live/board-b/mlp/order-v-even.json) distributed whole warps evenly using the runtime grid. It matched the retained kernel's bits at eight debug states and dropped register count from 70 to 67, but its median state time increased 1.81% and 1.85% in paired rounds. Rejected. A separate CTA-0 clock diagnostic, not the timing build, estimated shares of 16.91% weighted cross values, 11.33% cross scores, 11.88% MLP up/GELU, 15.08% MLP down and 2.73% vocabulary at p=32. They include local waits; they do not measure uniformly removable time or per-SM utilization.
+
+**A faster isolated decoder did not clear the application rule.** [Separate workers, 192 timed calls](../results/live/board-b/graphs/), `70edf32` with the `e521f4b` driver. Encoder + prefill replay changed native-file latency from 124.94 to 125.68 ms (0.59% slower). Adding 32-node position graphs instead changed 124.48 to 123.35 ms (0.90% faster, paired timing-block interval 0.47–1.15%). Neither achieved the predeclared 1% point reduction, so the direct ordered decoder remained the reference. These are development timing blocks on two utterances, not independent speakers.
+
+For an independent F16 policy check see [whisper.cpp](whisper-cpp.md#measured-pro-controls-2026-12-27-utc). The C++ worker was slower but made one fewer word error in these debug clips. Desktop qualification and comparative quality require separate data.
+
+## The shortest tested mel extension that passed
+
+We tried a simpler way to reduce the initial 8–11 ms audio phase. The reference computes the entire 30 s extension of silence in the STFT. It keeps only `n // 160` log-mel frames and zero-pads that segment in **mel** space. The remaining acoustic frames matter only through the global maximum used to clip the log dynamic range. A shorter zero extension can therefore avoid work if it covers *every* frame touching the input, preserves the reflective boundaries and includes a fully silent frame.
+
+The first four-hop trial was **rejected**. On this Linux host a final impulse in 160 samples changed four retained FP32 values even though all FP16 values matched. [Stage probe](../results/live/board-b/frontend/four-hop-stages.txt): the FFT and magnitudes agreed, then the narrow mel matrix multiply changed 91 bins across the inspected frames. On a Mac CPU the same candidate had passed; a local result is not portable validation.
+
+The [next trial](../python/wmk/short_mel.py) used **56 extra hops = 8,960 samples**, keeping the original extension's `3000 % 64` width residue. No change to the output padding, casts, dynamic range, model, decoding or stop policy. [346/346 FP32 and FP16 arrays](../results/live/board-b/frontend/retained-56-hop.json) were bit-identical to the pinned frontend: two speech recordings, endpoint impulses, silence and noise at all hop remainders. That tests more than the common PCM demo; it is not a universal numerical proof for other CPUs or math libraries.
+
+[Isolated pair](../results/live/board-b/frontend/screen/summary.json), one RTX PRO 6000 Blackwell Server Edition, `70f30488af60a521416114e481a340dfc739c593`. Two development clips, 12 paired timing blocks, 96 timed requests. Full-file median 125.07 → **119.85 ms** (4.17% reduction [3.81, 4.42]); identical-PCM 122.60 → **117.25 ms** (4.36% [3.90, 5.01]). The paired intervals are across timing blocks. They are not the 27-speaker result or the frozen desktop trial.
+
+```bash
+# With the prepared development environment and verified debug audio
+source scripts/env.sh
+D="$WMK_RUN/short-screen"; mkdir -p "$D"
+"$PYTHON" -m bench.short_mel "$D/mels.json"
+"$PYTHON" -m bench.front_comparison --short --pilot --out "$D/pilot"
+"$PYTHON" -m bench.front_comparison --short --out "$D/paired"
+"$PYTHON" -m bench.front_comparison --short --check "$D/paired"
+```
+
+`Transcriber(frontend='short')` keeps the original OpenAI encoder and the direct ordered decoder. The explicit experiment selector is `WMK_CLIENT_PLAN=short` for the separate development study. On other CPU stacks repeat the exact mel gate first. CT2 always uses its own existing frontend. No API silently substitutes an alternate backend.
+
+**Published build recheck** on B: [outside-checkout receipts](../results/live/board-b/package/) at `8e24ab582df6c5e24099679027a55a640c4a4856`. A fresh installation took 32.73 s from the beginning of setup through the first file check with local model caches. Both encoder checks, an actual endpoint and both graph combinations completed from the installed package. This first published source predates the additional short-tail candidate.
