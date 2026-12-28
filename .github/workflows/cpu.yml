@@ -14,3 +14,10 @@ jobs:
       - run: scripts/client-study.sh check results/live/board-b/short-study
       - run: source scripts/env.sh && "$PYTHON" -m bench.front_comparison --short --check results/live/board-b/frontend/screen
       - run: source scripts/env.sh && "$PYTHON" -m tools.verify_heldout
+      - name: Check optional WAV/FLAC paths without a GPU or a speech download
+        run: |
+          uv pip install --python .venv/bin/python --only-binary :all: --no-deps av==15.1.0 soundfile==0.13.1 cffi==1.17.1 pycparser==2.22
+          .venv/bin/python -B -m pytest -q tests/cpu/test_pcm_reader.py tests/cpu/test_input_benchmark.py
+          python3 -BS experiments/ordered/test_waits.py .
+          python3 -BS experiments/ordered/prove.py
+          git apply --check experiments/ordered/packed.patch
