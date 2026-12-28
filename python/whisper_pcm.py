@@ -93,3 +93,35 @@ def read_native(path, *, flac=False):
             if samples is not None:
                 return samples, 'soundfile'
     return audio.load_pcm(path), 'pyav'
+
+
+class Wave16:
+    """Opt-in file adapter. Only conventional PCM16 mono 16 kHz WAV is accepted.
+
+    This does not load another model or support automatic format substitution.
+    For other formats use the original resident client's file API directly.
+    """
+    def __init__(self, resident):
+        self.resident = resident
+
+    def transcribe_file_result(self, path, *, profile=False):
+        from dataclasses import replace
+        from time import perf_counter_ns
+
+        start = perf_counter_ns()
+        with Path(path).open('rb') as src:
+            header = src.read(_WAV.size)
+            samples = _wav(src, header) if header[:4] == b'RIFF' and header[8:16] == b'WAVEfmt ' else None
+        if samples is None:
+            raise ValueError('Wave16 needs a canonical 16 kHz mono PCM16 WAV; use the original client otherwise')
+        read_ms = (perf_counter_ns() - start) / 1e6
+        result = self.resident.transcribe_result(samples, profile=profile)
+        timing = dict(result.timings_ms, file_read=read_ms, total=(perf_counter_ns() - start) / 1e6)
+        return replace(result, timings_ms=timing)
+
+    def transcribe_file(self, path):
+        import warnings
+        result = self.transcribe_file_result(path)
+        if result.truncated:
+            warnings.warn('transcript truncated; inspect transcribe_file_result', RuntimeWarning, stacklevel=2)
+        return result.text
