@@ -1,10 +1,14 @@
-# Validation ledger · 2026-12-27 UTC
+# Validation ledger · 27–28 Dec 2026 UTC
+
+[Checked factory, independent Linux source install](docs/installed.md): **PASS on RTX PRO 6000**, not desktop validation. Both encoders: real CUDA file, PCM and 317-sample endpoint checks agreed on all decisions and stopped at EOT. The new build hashes and cache conditions are separate from the benchmark.
 
 ## Resident application follow-up
 
 **PRO evaluation measured, 20% target missed.** [Paired results](docs/whisper-release.md) · [2,072 primary request records](results/live/board-b/short-study/accented.jsonl) · [separate whisper.cpp comparison](results/live/board-b/independent/evidence.json). No further selection on these speakers. The tested `70f3048` short client was chosen before evaluation. The thin `whisper_megakernel.load` entry point selects that application configuration, not a different decoder.
 
 [Measurements, commands, failures and limits](docs/resident.md) · [Board A](results/live/board-a/index.json) · [Board B](results/live/board-b/index.json). Two physical RTX PRO 6000 Blackwell Server Edition GPUs used **sequentially**. Keep the visits separate. Neither is an RTX 5090. A completed application smoke is not a release pass.
+
+**Not run on GPU:** the [checked WAV study](experiments/input/README.md) and [packed-probability trial](experiments/ordered/README.md). The observation window closed while preserving prior results. Only CPU input, layout and control tests are reported. The 32-reader supplemental list has no inference results. Neither trial changes the selected schedule, the original 27-speaker scores or the separate untouched desktop `test-clean` test.
 
 ## Historical studies
 

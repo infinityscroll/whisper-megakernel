@@ -4,7 +4,7 @@
 
 ## Use a resident large-v3 worker
 
-[Install on Linux](docs/install.md) · [File, PCM and endpoint example](docs/resident.md) · [Decoder controls](docs/resident.md#decoder-partition-control-b-only) · [Raw records](results/live/) · [Host integrations](docs/host-integrations.md)
+[Install on Linux](docs/install.md) · [File, PCM and endpoint example](docs/resident.md) · [Decoder controls](docs/resident.md#decoder-partition-control-b-only) · [Actual clean install](docs/installed.md) · [Raw records](results/live/) · [Host integrations](docs/host-integrations.md)
 
 From a [prepared installation](docs/install.md), use `from whisper_megakernel import load; model = load()` once. Run your worker with `"$app/scripts/dist-python.sh" /absolute/path/to/worker.py`. The checked PRO default uses the short silent extension and the original direct decoder. On a different CPU or math stack, [check mel parity](docs/install.md#check-the-short-frontend-on-this-cpu) first or explicitly use `load(frontend="eager")`. The low-level `wmk.transcriber.Transcriber` keeps its original defaults. Feed `EndpointSession` a completed utterance in arbitrary chunks, or call `transcribe_file_result` directly. Both paths report EOT vs length stops. This is **not** causal streaming. Encoder, prefill and graph replay are separate from the direct cooperative kernel.
 

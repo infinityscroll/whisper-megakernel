@@ -16,6 +16,8 @@ NumPy and pytest suffice for WAV and dispatch checks. Optional cases use SoundFi
 
 ## Separate PRO experiment · not the desktop gate
 
+**Status, 28 Dec 2026: prepared, no GPU requests.** Remaining time was reserved for archiving other comparisons. No inference was run on the independent 32-reader set. Neither the CPU timings nor the input hashes below establish the latency of a complete transcription.
+
 The reader above is a diagnostic dispatcher. The new **strict WAV adapter** has no fallback. It accepts only the conventional 44-byte header described above. It passes exactly the decoded samples to the already-loaded client, retains all result fields and returns `file_read` and `total` including the open. No new decoder, endpoint or quantization. Use it in a full checkout with `python/` importable:
 
 ```python

@@ -1,0 +1,2500 @@
+{
+  "status": "PASS",
+  "records": [
+    {
+      "label": "174-84280-0009",
+      "samples": 49600,
+      "pcm_sha256": "3cb0969c9a99f0124d8f9a7eacfaedbc3ed641dfbffc29a176e039caa680d086",
+      "fp32_changes": 0,
+      "fp16_changes": 0,
+      "cpu_ms": {
+        "original": [
+          9.374442,
+          10.764513,
+          10.087429,
+          11.164797,
+          9.918839,
+          10.146126,
+          9.557263,
+          10.369718,
+          11.369951,
+          11.36877,
+          11.218737,
+          11.291164
+        ],
+        "short": [
+          0.951872,
+          1.082816,
+          0.873845,
+          0.980724,
+          0.76228,
+          0.925152,
+          0.765585,
+          0.89684,
+          0.747819,
+          1.131918,
+          0.872844,
+          1.15332
+        ]
+      },
+      "median_ms": {
+        "original": 10.5671155,
+        "short": 0.9109959999999999
+      }
+    },
+    {
+      "label": "1673-143396-0006",
+      "samples": 254720,
+      "pcm_sha256": "2b366761d08ef6fe579a8d604a414f12e2bbe63fb4727f847d545c5f9262f3d8",
+      "fp32_changes": 0,
+      "fp16_changes": 0,
+      "cpu_ms": {
+        "original": [
+          11.937333,
+          11.693561,
+          11.892286,
+          11.63179,
+          11.825456,
+          11.101613,
+          11.316181,
+          11.450621,
+          11.924724,
+          11.884674,
+          11.900998,
+          11.40286
+        ],
+        "short": [
+          2.897627,
+          3.749791,
+          3.130372,
+          3.689181,
+          3.167056,
+          3.510937,
+          2.99422,
+          3.701359,
+          3.154018,
+          3.678385,
+          3.176841,
+          3.614661
+        ]
+      },
+      "median_ms": {
+        "original": 11.7595085,
+        "short": 3.343889
+      }
+    },
+    {
+      "label": "zeros",
+      "samples": 1,
+      "pcm_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "last-impulse",
+      "samples": 1,
+      "pcm_sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "both-ends",
+      "samples": 1,
+      "pcm_sha256": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "zeros",
+      "samples": 159,
+      "pcm_sha256": "1d66dd8cf9fa24eb753443eae68c05035ae9f6569bc9e6fd2a50f541c22c26c1",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "last-impulse",
+      "samples": 159,
+      "pcm_sha256": "18916a19cd6d50124689bc1190e6dd601811c909ec0c3005534fb31cc78a06b4",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "both-ends",
+      "samples": 159,
+      "pcm_sha256": "a780366515b0aea1dcced2a07b004ea7b362c346b9e974b044fbf4dd0b4230d7",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "zeros",
+      "samples": 160,
+      "pcm_sha256": "9e132485d5107211de325a45e7917cbe3e4b5b9cde3e4ee91d7d2102317759ee",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "last-impulse",
+      "samples": 160,
+      "pcm_sha256": "3760cbcbc587a920ef12596e09ab63f2876b09521880978942f71d80d0747220",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "both-ends",
+      "samples": 160,
+      "pcm_sha256": "19fb476841a43f86f35703b53181a3b15ccf81f84429abaaad6240d28c7e6df1",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "zeros",
+      "samples": 319,
+      "pcm_sha256": "07a692cc9bc920ef8caed75ba9af60ad2d6b144c83bfde3b91a77b5bcce277a3",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "last-impulse",
+      "samples": 319,
+      "pcm_sha256": "3c42750b0ad01ac3108dc1e540bb08b1ca944ca39c533d4a35a94a3c8001b6f3",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "both-ends",
+      "samples": 319,
+      "pcm_sha256": "86847e4b2ffb080dfef71f138a9c4f967b37a2104f62c577687549991135bdba",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "zeros",
+      "samples": 640,
+      "pcm_sha256": "8ce8ba8e726ee8925e6560d86ac35be1097691d1cfac888e6bd20e804ea9eb15",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "last-impulse",
+      "samples": 640,
+      "pcm_sha256": "9d75a18b947aab21999f0f01c2044eaf53e2bb52685701b29957a8d28a80b75a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "both-ends",
+      "samples": 640,
+      "pcm_sha256": "06233d47d695ce4fac983515d2a7eecab438bbb29768d2f187bf5e26320499b9",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "zeros",
+      "samples": 16000,
+      "pcm_sha256": "4f7988030a00d082fe445e00a2ac5dab502300ff1b80e8592dd569867b60ef74",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "last-impulse",
+      "samples": 16000,
+      "pcm_sha256": "7963a267edffbf1e457c62aeba1c5f5c90e08a4012d0d80b1daa6fe20d76ea5e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "both-ends",
+      "samples": 16000,
+      "pcm_sha256": "6d375b55040e2ccd9e774f783b5496bd52c3dfb5d2c02995b20d590c17692c02",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "zeros",
+      "samples": 479999,
+      "pcm_sha256": "ae5ae3dbe956a7bb6e5310ae5383f3db3c2e0f69619fdfea917224c9b4906ee5",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "last-impulse",
+      "samples": 479999,
+      "pcm_sha256": "8d60fb1072e3e1b2ddb219a30d47752287aa0b33d8e1b70f9690b91a79e9cbf4",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "both-ends",
+      "samples": 479999,
+      "pcm_sha256": "d19e1dd9c10e5c008651d452be4c7b7c1ec1d31c2bbcc58a4c4756c763474c53",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "zeros",
+      "samples": 480000,
+      "pcm_sha256": "124617c1f65e92d3bc895fbd869e4bb16a30754b198f59e6e973949b9aaa1b01",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "last-impulse",
+      "samples": 480000,
+      "pcm_sha256": "2fe0b8bf285f4868ad29d4059d7d37f7314eee4b2353f0fca45c3bb6c5a8ebfe",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "both-ends",
+      "samples": 480000,
+      "pcm_sha256": "62efa75d3e6b686d6b469270d38e184ec55991badcb60405fe91b7cf8870546f",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 160,
+      "pcm_sha256": "c07ff489ed8e90bbf9a29adccccc5ee9098c1aee0b7d5bf2e8a8cec99ebfd22a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 248320,
+      "pcm_sha256": "80e707e5da786dab1ff56974fefce7d442b313e503553181c9378f17c62c20f8",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 1,
+      "pcm_sha256": "372f8a7283285065767afb62a8d931de411f87e54fbdfe412c6970cb327e4bd5",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 288161,
+      "pcm_sha256": "48ff3d138e5de1224f2cc22f649dcf0b567375829d993836b060370c57f12a03",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 2,
+      "pcm_sha256": "ad5c0505ce16206c9856d4e075d92fe9f1f6ca35b6a907209739350c78c1bccb",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 107842,
+      "pcm_sha256": "3ed6930f41e767c043532bb825fea60cbf939deae0a8e51940895da22e119e12",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 3,
+      "pcm_sha256": "c51e31c4b7ef8a90b359903e98afb3d932231d1140305a7adc0f99e7397a0b1e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 86243,
+      "pcm_sha256": "8225ff967344c214564d4bb52116e20bb0833afe22fae0a4405711364d9c84a1",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 4,
+      "pcm_sha256": "03a0f5793b60b441e4b92d37905cac1a77cbb8d5337342b139aa58f009592e9e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 302084,
+      "pcm_sha256": "71ffd1a7b6960fd7a8fe4f9438beface3b0d9a2f1e2fa2fec1a2a1f3cbaa5973",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 5,
+      "pcm_sha256": "3a6f5bb29cc2d6a26d8b781c491b5bde67fb7a39fa9d411efdc9caa6b246ba6d",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 36485,
+      "pcm_sha256": "d2d8a17185badf43b8fd88b627f1867bf9cb6539f8149103e156f87d5ef2e244",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 6,
+      "pcm_sha256": "063fcc3b1c5ba2b43eb960165f405874be3f50bf633d8e9c64ca319eecd22595",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 426886,
+      "pcm_sha256": "8808cd64013c93f58984ef2026ebabad9f496999293a4a3a0e8f673c63019690",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 7,
+      "pcm_sha256": "161ed3db13c9c895815de9f5fa96c896b62af74bb7bf3afb0f17673704821558",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 382087,
+      "pcm_sha256": "4575a441a49bbd385078e546bd385607f3a92e079b5243ad8faa1da146358910",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 8,
+      "pcm_sha256": "e59cd57ccad2ad76efb873f3877a5a996ac26fb43010f15aad1c999683d38641",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 459048,
+      "pcm_sha256": "a70b8f162d39df9e3130fc7605fb9a5e57ca69e1622874e06c09d6181fe6563b",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 9,
+      "pcm_sha256": "3236e97f06e899203038c852a08bcebc540b491d19b6c1041da0f6f57367bb9b",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 456809,
+      "pcm_sha256": "4b29817c2a8071ddd5bc133f2df32df7266fa60a3e5099ed89c1ffda5fa5983e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 10,
+      "pcm_sha256": "5eadf796fd839daf25667d522b30d522241da96a2ed5833b5f8aea3a1df2fb4a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 267370,
+      "pcm_sha256": "5880a48beb7b62a3c441ffc229e97afa1f4bd5770f08b9ef39201eafd618065d",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 11,
+      "pcm_sha256": "792c18c5c399ff434bbd03b23c8b5be0e4de7b09778b6ee07db8244b8966b488",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 135691,
+      "pcm_sha256": "894e0d201075b240ff1f1fd7947e77c19147811b9bee080b8a05d79de8183557",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 12,
+      "pcm_sha256": "b994d37feec4e9680389677d378c66dc57c454f71b70ea918f75602a435b5207",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 90572,
+      "pcm_sha256": "73eec6364a1923df060093a61a7852007964902be12a1d89a4a9caa2d3528246",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 13,
+      "pcm_sha256": "428f7d5b9c38f3d3c5df958308c6ad5692e54c1cb30149d8d5b7344d18619724",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 240013,
+      "pcm_sha256": "b75b42b189c08bd02eba788d2d1ebb92adf549c8887bcb19578e7304623356bf",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 14,
+      "pcm_sha256": "46c4a8ca95678d31757b54cfb75eec44283b4909cf24582423e7c38e559cf38e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 13454,
+      "pcm_sha256": "4fb133b4f259eca350032e1bb0ec9d7c0545ad5677c893a1e191cab4b959efe2",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 15,
+      "pcm_sha256": "e88ee934dc56fb7f47a60cf9e058b659f6dda83889e46025270e81fac938759c",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 279535,
+      "pcm_sha256": "f0ece32bee69fce70030ef126144b7c35b239af5b78d4f511268565ba50806cc",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 16,
+      "pcm_sha256": "fa4a0939548845f709fbf2de3d7526bdaa883e084d497a36e70899df2b8ed240",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 152656,
+      "pcm_sha256": "e01d2689aa28170e18ac59fa87bf4533eccd613f0694358be322f440a964c382",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 17,
+      "pcm_sha256": "14aadc3e53769c3ec09b5f10e0ed7ee5ad87391afd1986175bf942b9b51a31ca",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 259377,
+      "pcm_sha256": "a971a91c99570c3ab55720aee1cdbc9b5d1a713ec015dd25dfeb6089ac885b79",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 18,
+      "pcm_sha256": "9c7731a7aeca4eca1bef630f62672bcd1db9b78b895637236eb88920a8d9b0f3",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 196658,
+      "pcm_sha256": "1c118c607eaa1868e84454d5fd6a224d9c91e8d40b806a6ecee6e40de7a6a9c2",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 19,
+      "pcm_sha256": "60389c6064e7e0a9db32605bd47955f45ea68655916ff21cf7980635625561d6",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 116179,
+      "pcm_sha256": "3aa982f918a066b8574038756c11a9355245d2e8644b687228e18718df60fe70",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 20,
+      "pcm_sha256": "5f75eb49318b97c6a913027f2d85458722c946d738b9aa87eccc41e354e5da0f",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 290580,
+      "pcm_sha256": "c530752dea820b71319a60998a2bd393eceefa6a17491c8d3a8fe59ea7ebea5e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 21,
+      "pcm_sha256": "90222b8568261d37821b789e8f6932f30bc37d24545e454c4c2480ea2430b839",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 46581,
+      "pcm_sha256": "f5055daf7f0d30b7d539ea05bbb9a0ceee3f46700bc0aaad029dc348c766b273",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 22,
+      "pcm_sha256": "0492a47a57e6a8a33ced2cff79082c111d57db22ba08591f974006735e7fe3e4",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 20022,
+      "pcm_sha256": "08250c6885486ca96ae8d5cdf7c9bd91c58586d636dfa5d76021b5d4691c8301",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 23,
+      "pcm_sha256": "89ea08a817ce63b894529aeee2ee50a2068296f1a8ab32f56832de65fe991ea8",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 291223,
+      "pcm_sha256": "a39cdcf3ce5efc95a34f852154af1bd433099d2ce42c877b39223828c45c5723",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 24,
+      "pcm_sha256": "8c779ef7da749e9e7fbbb1c08431495ae6463d620f32a3012fe1e094430f7052",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 346424,
+      "pcm_sha256": "603380ff836c87b154e3bdddf59139e5f4ccc6d319d8f315443993627aecad4d",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 25,
+      "pcm_sha256": "1dba0152e766237a59f85fd3abcd72f7a5235624c6eec1d36bad7c48273dc729",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 288665,
+      "pcm_sha256": "86beb0e2f3c7d293f09b3718a034009eb191766d761b4f97a9bdd7c982a3f142",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 26,
+      "pcm_sha256": "8ecc8183d96b087aefecd3fcc662312c6574576f8c116f4e641331f44da97950",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 68666,
+      "pcm_sha256": "4ff86a9a7f2f0ceb8f6300fb79b58245a2a32b5c64c0172387d7b5ac1911c9e8",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 27,
+      "pcm_sha256": "ea44a1d1a4fd261e15a1cc2188af0cae20d1e7a093c96becb3c9366e897014f2",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 196187,
+      "pcm_sha256": "829ee884cb0cfe9de96984bc63f6024e73a3ca48616b30e7fbc30e54d01b22fd",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 28,
+      "pcm_sha256": "5faf62e7ce8fac97315e6aab7293436e1f66eb5107ae71d5047b56f7022e3e9f",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 137468,
+      "pcm_sha256": "ad3b9c243745437d85b37201ddb0a6106059d3b7304c2d93a4bc1da9bb7222a4",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 29,
+      "pcm_sha256": "0c71de4ac7b9c064fbbb8512d0dab42be889753704ebccc4d45987f9f5422a4e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 354909,
+      "pcm_sha256": "41784552a8ceb65fef89f9523ee2283606fd518d740d63281fef5ba3f7b13738",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 30,
+      "pcm_sha256": "a2d06768064ba65b15ab01091e55922f7fb350779f9cbd39b467a52107b97b48",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 101950,
+      "pcm_sha256": "581f094e28ba3832346eaab09a59859486c5adb4e60e8c64b8caa622a6525d37",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 31,
+      "pcm_sha256": "8d6e2cf71074f3ceb47fff5cc1e25a160021c2c89430d38d88ebbf616e87bc6d",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 260031,
+      "pcm_sha256": "e640ac29e0b5b5009a27f8be02c8cc800d606251fb54b40e321fe909ddaf4f1e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 32,
+      "pcm_sha256": "5b2f465614c5fa82e93c5e617089d6fb6b57dfb19750bbb03d58a72d3578999e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 73632,
+      "pcm_sha256": "ed4ebf5ed1a979a5eddf4c5af13d2116a230d83ab033ad433801e5ab5fd015fc",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 33,
+      "pcm_sha256": "57cd0fd81ffc3c041c74277a0944e286d49bb492a56eaf1ad8613bd90a3612d6",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 375073,
+      "pcm_sha256": "c2e852dedc4c3cf13ba1e18ae443d3e353599a9002b7a7511548c6f72797ab8e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 34,
+      "pcm_sha256": "cd120c8d134be430d85577d79322055507dddd1beaaf853dafc013c4e1e091d6",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 358914,
+      "pcm_sha256": "752837283174d1b7c9353b0b497d3e4ebfccb5d0e91d0f84cd95524d216687f4",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 35,
+      "pcm_sha256": "e56e9390f244495dfdf85f953b7ba6a78fb9b3a2f0ea258fb828cd1eef68479a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 101955,
+      "pcm_sha256": "b23f6edc266580941782ec3a15c838da42b580b6a0f977cd2533d29ed6d390bc",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 36,
+      "pcm_sha256": "e8e5700dd50f498008bd0114755e34dd14e44b6193f8912c1cf27109e16ebce0",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 27876,
+      "pcm_sha256": "48b8946480be5bbc6a72ff88880906f62ca50761eb455dc150c041bd59efb461",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 37,
+      "pcm_sha256": "c182344792d626f4c6b32153fbf74794251f1fd5cbf21abcd77bfde86a1237ba",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 393637,
+      "pcm_sha256": "34d709a354eaee103b96be38d9431cfab2b2f681894eaa45c6ab8ffa393311b0",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 38,
+      "pcm_sha256": "da30bf9efe122871ce7191871600e562b02e9108e78fabce94302cf342463194",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 26758,
+      "pcm_sha256": "94282a3cf15fe5122a8938ad0f995af2ade9bf2f22091497b45efd03682a727d",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 39,
+      "pcm_sha256": "c3c377ec16bf2bfc4dcbf048d8c9bc26a95f67ce6963aa76f35ec69e1fd8837b",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 178919,
+      "pcm_sha256": "c59722db0b308007e09963024abf0914e0fc76b63850b82e33ec4bd8b653bf85",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 40,
+      "pcm_sha256": "d6f029161d848de4f638829b6bb7503cb1d2300e8e0e76fcc856f1f59780c82c",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 303080,
+      "pcm_sha256": "f01c5935bfc29db0234d200106310e1add2016dc3d55af4eb0fd93892c1dcd03",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 41,
+      "pcm_sha256": "370b50bc176fe8bb6e8f659586a174a82e8aed09befdb568d621a93d8ae60673",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 233001,
+      "pcm_sha256": "113336a67b71e62aa14db7efdd4dbd6828dc9b4b7121b351dae399aba5852587",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 42,
+      "pcm_sha256": "09c539f515061069d28a03ef949c70aefa178fd575f11c159d22cb5ad09ae832",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 401002,
+      "pcm_sha256": "a55a0f8c66d4ef4a7d271115f55b1714ff333e03a5a01194c4a15e53e699fad8",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 43,
+      "pcm_sha256": "06335ce5a56ff90d51cf33a9bcf5e618a32821a6895ab5b43776dbfb57c3ea61",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 230923,
+      "pcm_sha256": "5079f83f876e8d77214aabd8d5a839b71a86d85037874a6709f24304ba7edba2",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 44,
+      "pcm_sha256": "bc8e5141e0d5c7e47f2215ca11c41f4c775180244ba37bbcf0d0e489fbb131e9",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 182924,
+      "pcm_sha256": "2d5cd358a09f21a54ae2806c1dc19329e86e8bb3f3f1acab33e14380101db49a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 45,
+      "pcm_sha256": "938e44c9432f662bcc251410cd121e786847e7eef00b83b5012d5511500d1617",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 195085,
+      "pcm_sha256": "1512d021b58fd9ac1bfe196b49c208c862471d317945a20c3f13dedaa4bcf2f7",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 46,
+      "pcm_sha256": "fae86f8b66e2ae5b7e9460ad6f6d0b8a57ab55798a20f37d2221f900260afff9",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 361646,
+      "pcm_sha256": "54da89a4874f349755fd47c52b61d55b020b8bc95868cf8af168c5c8e0cc20c5",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 47,
+      "pcm_sha256": "259002efb8768af3505a2126f8f3ccc1ab20096e1e5c20c00ca5af5d028756f4",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 441487,
+      "pcm_sha256": "a7732668fb689a7837ac5455a477ed0f64e7ac67af4502d7d367f566e9bd1d02",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 48,
+      "pcm_sha256": "40496e00caa69aa87f47982a9230e3c1245abd994098a55efd1861cc25861421",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 83568,
+      "pcm_sha256": "b59c28ff7b9729382d40cb9ea82a036398d82ad3d7eb28bd1af57ee0cea03bf5",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 49,
+      "pcm_sha256": "18e81aabe4ca0a838fd21fa16e2116cf7d556e4d0ec44a11ee884aa1259ea91e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 365809,
+      "pcm_sha256": "d6a3722575e7a1e8d8d562203270efe7a6eeb11db2035e9e2b8cc574b9f397e8",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 50,
+      "pcm_sha256": "192f31f6be44e1a79f490b271c968c822242389f1f641a04a8a04dbfcc9cf003",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 456050,
+      "pcm_sha256": "a2211b9c510ba08d1a00cc4e9f0a9c185bede52e97b0f7942aae1690d71956e4",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 51,
+      "pcm_sha256": "26703fead28a922c3143681cf28e3f0ce87ac54f500f216a9cdcdf9b35576e2e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 277011,
+      "pcm_sha256": "32c807cba722f5628ea34356d1818d815cd5d755d15b976ffa2a6b069af6a530",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 52,
+      "pcm_sha256": "98f284e4c9970b2735d00aac8ec69820c016042c5aeb5458681dc545951b646e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 460692,
+      "pcm_sha256": "ee6a9f2caf91cc433a5a8f103d72c20b0bc87c497cfec9dc2d4422e193709272",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 53,
+      "pcm_sha256": "b43216c58267daa8474a8c22ff0646d184040ebfd91caa098f0b305811286f40",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 329813,
+      "pcm_sha256": "8d45b4741f88c060a4290546c8517cffe81fffdd951fe926c21c1da0cb636b0f",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 54,
+      "pcm_sha256": "57556511e36768036d886262ca5900aaa77f517e2a8e55fc6f54c78ceb676098",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 43894,
+      "pcm_sha256": "5b4c5a8e3521463014aa19b7320a2aacdccfc81b8eb7b222523eac024f5a03c9",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 55,
+      "pcm_sha256": "fd0b4802e686fa043f1172652928926e6641c5c17c2d31552e0194e7993057a1",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 66935,
+      "pcm_sha256": "7e6a0e749906485203c7a636266f36e54526c477e55df7d81eada724b435caf0",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 56,
+      "pcm_sha256": "70978e4f2f697f580c62c49e6fe8331d326897c9a08ee6838d2cb81580f94363",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 223576,
+      "pcm_sha256": "b6e4851e69ac0d7431c386dc9ebf5ecfb5096e24988617924d68948584cc3250",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 57,
+      "pcm_sha256": "f74e1973b43571eb852452bf1388007136593ed0aea67157a9226f35fac87828",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 447417,
+      "pcm_sha256": "fe2d9543a0e00b201471ab84374cbf98c38cbfca4fceabaa2ad324c96568e3e1",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 58,
+      "pcm_sha256": "ef9a65f40dc35a815c480f2110db69fee55fde7058099b9f78a14c817d48ebce",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 31098,
+      "pcm_sha256": "1300ea6f7be0cf9590b05092dc4c2e30a337e7eacbed07fd0dd98fca5ad25b94",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 59,
+      "pcm_sha256": "16d337a455c30355260535ac90ff533bba929ee4294b1f4fed09ab78e269423f",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 125179,
+      "pcm_sha256": "6e9027d4b3c33081680148d137a64e276400013333c039dcfcabf472a652a3bc",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 60,
+      "pcm_sha256": "fa3e1ab0901a793dd3570073213fe9ebb3cdef12444c141b3793e7e067b6c2f0",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 199740,
+      "pcm_sha256": "107605f3594092e7d50e883c1d168c19787cf597a91d031406fb5152e269b214",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 61,
+      "pcm_sha256": "fc46258fbebac5d10fbad074326243440b587d33a29560f479284f4c6db774fd",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 140541,
+      "pcm_sha256": "ccb6f4120eb5dbde050a0b69d23cf85889c46c6985802d40b936f65ee6761fcc",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 62,
+      "pcm_sha256": "ad0c4c6b89d4e835ec5528af748aff270e4e01af62f2c630d039263256c684ef",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 88062,
+      "pcm_sha256": "b42ee83dc80d1c2c332ba36ad373deb35b47b95bd10e8f13636ffe4f2d793196",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 63,
+      "pcm_sha256": "42b54b6eb2c13a7ff3abe9bbc1d090ec6dec7bfba1d64c4cc55b34e821826624",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 103583,
+      "pcm_sha256": "46d7dab73f1620d520a05f76f7b7f2a2f17854703a31f026452cc549bd275038",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 64,
+      "pcm_sha256": "44d3af2e59374fa3232bf5e99d5206d7725df60e74006781760577ec7ac5a798",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 50944,
+      "pcm_sha256": "1fd629e9a63c6c579d53de0dfa6f6edc7226ac048f786ceaef0ac126a1d6ba82",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 65,
+      "pcm_sha256": "1b067e9c137cecdc6861d9ada97483faf7ea7066b9c80991e8996fe478a17b9a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 136065,
+      "pcm_sha256": "a8753e0627c725e616cef6dc076c39d5f02fddcdb7ec59f33eb54f589c9d7306",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 66,
+      "pcm_sha256": "9785b63e4bc1325021b0137a5feb3bfc4aad0e979b69c76fce7cbb66151c25ab",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 184066,
+      "pcm_sha256": "f510f7b239fa657b29e4fc704dc1a06b101a574c3947a1dec1948141eb0f789c",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 67,
+      "pcm_sha256": "4668dacc8a513b08e4f4e07f1ffb80c7f07857259bce1ef3cb8f40dba3cc8b10",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 174147,
+      "pcm_sha256": "f7936bd81461da8161f8fa54f8221ac044ac2674550ca85929c2f306e707d715",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 68,
+      "pcm_sha256": "e9b1e228068681ba52efb275796330348e2e023f4c5b43b711e5162df4869c31",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 56868,
+      "pcm_sha256": "377d70074fd3d84a83c00e742bb36d84fde4d2d43c8426865c159b3d1b1c3635",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 69,
+      "pcm_sha256": "6f27c174838541c33c24a63206519d7eb7826b0ec76ef90f7341c21a2e401149",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 381029,
+      "pcm_sha256": "034f0fd2ab61cc9bb404b2315cfe408a2dc55fca2d043c294059675b836906cb",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 70,
+      "pcm_sha256": "04b1b5bae5281fe71a1b4cf040742ea2686f3ab6437d6d603b4280fbdbeb3d8e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 237190,
+      "pcm_sha256": "9f7fe2c0ae6532a17ef66e19d7d9dfd46b7af958d2d9e9d53f1adfe88296e239",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 71,
+      "pcm_sha256": "10ee6fb9b136939393b16851690b1ec192b084dbc897577af186f55a6d837f9f",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 478631,
+      "pcm_sha256": "69eef0faaa7da4f37ba7f795c1d7af5adcbd91ec36b30e9844a12979c08f0a61",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 72,
+      "pcm_sha256": "b4d646e8ae8aca5e838a282ce52e99ec97123ed9a5907cb5a4fc16aa7edce774",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 57352,
+      "pcm_sha256": "190f0abecaabd6a87535da5ef7ffcaebdc7ca6a4783e326b158c42d8ffed6a53",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 73,
+      "pcm_sha256": "2c8c53bc027327f9f40b2becd7718a2df72a0a2c97fbe04f849463c3b6270fa6",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 355273,
+      "pcm_sha256": "6d25993cd9c532de1f60876b5a6dac6dcf55b05e6d83c8e4cb7a5b4ac2549812",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 74,
+      "pcm_sha256": "01d2ab19d0cce1ec37a6f386f20901df31a71bcead44003e47f64c9c11281557",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 256234,
+      "pcm_sha256": "3d26d33209deeb873bb6cb474844c25a379239034b52eb4a458ec26ebce9ac24",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 75,
+      "pcm_sha256": "3ba5f42e388efb34d7104d9d3330f75ad493baed53b8f411d76e5782deb43d51",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 66635,
+      "pcm_sha256": "115516a4e19c013381cdfe3349327d45f8cb39cee3e28d74956ebef53150b959",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 76,
+      "pcm_sha256": "17fc19b9f741a7f108b31eaf49c4212e5adb805002d5ceea2519d65682067212",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 390796,
+      "pcm_sha256": "09ea65ab5bcd19e80a45fd83633911ce31f7e781f2dd5b7420f1519a979f4788",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 77,
+      "pcm_sha256": "b1872bc20ff399ccabcf5078ba9a2e87e932df452f591b2c29f0a93cdce171b0",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 438317,
+      "pcm_sha256": "e2cfd4c5dfbc831138d6a6fa8aaf0bc5c93a99810d6c27b76988b1deaa96f636",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 78,
+      "pcm_sha256": "18d9bda9a1f28c41579dc8e8d67f8d7387778db21857620d71b2b509973ea5f6",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 380238,
+      "pcm_sha256": "3ebac4c135252206bec0d386c9c4fa8d6eb3e00abf91bc05f6b37c18db08cafc",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 79,
+      "pcm_sha256": "c7559f9a1cc56aa03f20d96a7e889699913c58bfc33d014aa15519fad9d04bfd",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 188559,
+      "pcm_sha256": "c056e066cd036fdb4abdc48e58db47eabc87bc0e3db1c2464bc33c1d6fc8d2c1",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 80,
+      "pcm_sha256": "237ef04ebd65ec5756db774909e25712e7ccbcefa4a03eb0c92285d8b20f7466",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 304080,
+      "pcm_sha256": "3835938b96826d60d368a6cdcde35391cfea02611dfffe3cebe4bb36fced8a42",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 81,
+      "pcm_sha256": "e2d82bea6635c08729b89ece11591ee9b6c222f99b435a4edb26f2bf4b77f4e1",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 16721,
+      "pcm_sha256": "7f9259e190bcfda3a05d7b9f7f392e1680c8fa48a8a740066689237803a20d95",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 82,
+      "pcm_sha256": "b78a9021af074b1d94cdbbae87ff7f0a2cf8550e79d746afe7e53da553120381",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 337842,
+      "pcm_sha256": "b980634f70bf76dd335cd21e7efaf89cf79a9c504e5300cc54c55cd9e0a6ff69",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 83,
+      "pcm_sha256": "4f169ba981ed688d9f528493d034b95316663526f9f2de9f7755697c5bb2dd49",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 29683,
+      "pcm_sha256": "c407f20e65d2cbc1f3202635f2e96be790baf0d93b1ddf5996918462b4c71109",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 84,
+      "pcm_sha256": "20f25e392ab2faa9ac215d08cba994da7ec7b3670d5294bf3db0c1dec788fd4f",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 185044,
+      "pcm_sha256": "37bdfc90f623b9608b897930c74c20f987464f0466ed81e06bf9f3f91412d60d",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 85,
+      "pcm_sha256": "ebdf8f3b9c706ec1a8865efb9310691ee683d5ac84964dca65de22096871e534",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 271925,
+      "pcm_sha256": "239cc17891e5e2366b4898c98308ed274e6c7f615b3cc729f347f8574d4a63dc",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 86,
+      "pcm_sha256": "517e2fb53e7820663341211d21e10cc167d0e28738a2ee2f0d4103f4410faea0",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 2166,
+      "pcm_sha256": "9b9b2990246dbdc4e89f1775ec39921a12f507bf3d65d4a8ca7e6a6cd6c0269e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 87,
+      "pcm_sha256": "31e996d07b46ec36caa0664bdd1ad7a94cb2a0e1e5e3b5461c1fc117b02644c4",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 275927,
+      "pcm_sha256": "fed9dc16b37823bba3fd385f7b6ddc0452a2437539776b8243a56a839d794366",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 88,
+      "pcm_sha256": "501c938dee213953142478f000656aecabc4ec73d4e3b35d3856cf705063f332",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 24728,
+      "pcm_sha256": "45bee28b2b23db01454b673d5c5c95e7a348ce6abc8d032fbd5a33bf2a2d1711",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 89,
+      "pcm_sha256": "a2d83ce4ea4f85f24c4cd5c658f799d6b27ea9896f00ec6918ce21b84ab55c36",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 451289,
+      "pcm_sha256": "817c812e3631e7647bd556a20005af9df699b454f23c7bc03e07cda43abe9c23",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 90,
+      "pcm_sha256": "9eee0fc04760c20e8c8d5ad22944209698afc16ae715e389415e3e22f6f497fd",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 262010,
+      "pcm_sha256": "a0e84a0671dae87f4f8013217a5c8d3c1dfa43d3c7598d348c3e441c5cef8835",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 91,
+      "pcm_sha256": "3678d537c3742214fe340ff6f4c9dab1d71f3e85d1a45bffefd459d0b3eb19db",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 202331,
+      "pcm_sha256": "4c24d0cb6457b41fdd23fbc54775004dc16c1bdbb3779e7b52ec7790ab83e437",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 92,
+      "pcm_sha256": "5f252c4289680982ac09c47ef5b9f4c70354cea6271a6549091366fdecdf84a2",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 227772,
+      "pcm_sha256": "8c5f0e5f0071b317dde637ad550078257f0ea272666d1654c1a0a89038e34bdc",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 93,
+      "pcm_sha256": "24b6d29794e573c9c315e0c26f8539e66768d0cfe43bbe8f3918a8015c3865e2",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 360253,
+      "pcm_sha256": "fd7a4b84446c06413c00770c44bd26971e9c5df3954e863ff9d039b1d3913909",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 94,
+      "pcm_sha256": "f2febdea4a7bd479aa767fb85150a60f9fafb422e3cad2b1952cc6f26eefd75a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 138014,
+      "pcm_sha256": "6f71f96385a23b55b0b01b20e8fedc62ed49f88072c63028f6add3482bf8cdbd",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 95,
+      "pcm_sha256": "e77c04a9c56db83b66a8eefeb8bed0cef2a612825ec3c476ff94f304537ffc1b",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 266175,
+      "pcm_sha256": "d9befcbd90e6403d56314df1f0d7f4afe27ccf470cf12e9ed954b9227ed9983c",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 96,
+      "pcm_sha256": "7a3b1f331b2eb77d91eeecccc0edc05e25ecb5414cf9ae5087cb2f1bccb1322d",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 430016,
+      "pcm_sha256": "801397659f3e358ee83429a28cd2417ee94a08ea5b5c1b09836994c2b2f46b5a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 97,
+      "pcm_sha256": "09b233d2bb7cfe598e6f8271c2b67f25d2a5b5a3917fe1f3ea7f001a0237695d",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 401857,
+      "pcm_sha256": "70b6f78dbce827c658376f5c87ca9d1863271976572873d87c6eeacd82bf8d43",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 98,
+      "pcm_sha256": "ce7351073d164befff904c13e95e082d0f19900fd77eb7041e3a3a97972df316",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 370818,
+      "pcm_sha256": "826e13d0f457659dc01468d259cf9594f5b851fa36e843cf2aa74edb694ca81a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 99,
+      "pcm_sha256": "10429e24aa036b1ef571d1c94e7f11e9f9c7e904daa7689ad2c12d6d1e2065fe",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 231619,
+      "pcm_sha256": "9830806599f1648b15898c0fa4c477a91aa068c289e93b0e3a49658852157a85",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 100,
+      "pcm_sha256": "6d33e2722556f7e485680605f072c09ec762beb79b98899fd983515500a7b2fd",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 147780,
+      "pcm_sha256": "00d32764e5f702a7716b82a78c3f10b028d5ca58db89aa8907d5d12ca8d0e287",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 101,
+      "pcm_sha256": "7aa0b9243fc3da0e14fc4dbc8158fd706b04348db006af1be9c1f94786b883b1",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 378821,
+      "pcm_sha256": "a357d06d95f40ab51d56f43afb2ac3083ccc822dfb7f43523ac7890771039456",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 102,
+      "pcm_sha256": "1859e2a941a7d05a474e0a7c2e23ef0eb134c559180ef0f7cd6a5ef0135dcdc0",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 470822,
+      "pcm_sha256": "f4bf2779053e801322f5710759c705906dfc3a10619be88e59ace814be548c6a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 103,
+      "pcm_sha256": "2045ea7a1dbf4604aff109278cced108b744892050c47801e0a5896d5618296d",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 123783,
+      "pcm_sha256": "6da798bad6a391b0a509112ed4fc1428fa32f06439a1ad51a121e2d7e8f48007",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 104,
+      "pcm_sha256": "b9dfc5d7b597b6a8d9fdbc7dd2caedebc9079e047e72b00a9e68b360818d721e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 418184,
+      "pcm_sha256": "c62a595879ce0da12a942ca7372fe0be198e84c72d5409aa34169f3a70c68e25",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 105,
+      "pcm_sha256": "caf0a8aaccbead3a8cbaf5660232f5b2d5d7f2e6b2c025c641e109442b1265e3",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 68905,
+      "pcm_sha256": "52656953de68988e3c0d193a5195134a361cab513c48f81c6608872e3c6c580e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 106,
+      "pcm_sha256": "1a0386178144a3a86fbe7a9406823678a6bb0b6ab8350cef4e9c4f4aa1e17714",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 90986,
+      "pcm_sha256": "611772497977872d9e1903972ead29dfa3e902e46245c36ab368e491b123f6c9",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 107,
+      "pcm_sha256": "636b4fe481f18f5dc3ad28a176085e87f559b10f9f7924a46208e173e5c8354b",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 306827,
+      "pcm_sha256": "c012ee9866f8887b1039eedd91898447e26582c6c858a50e28d2af07d634e2c9",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 108,
+      "pcm_sha256": "51c0282e2e8a5e2ae64d54c1fc41cc8fecbe5b62c0115d31590cba20134328cf",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 119148,
+      "pcm_sha256": "d4e00e3c60a8db57cfc2dbc904efc197079ecd7597002fceaa0f858d8d178260",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 109,
+      "pcm_sha256": "30927747b8647429d1537238e7e97c5a5723929046e4e6973cc41ed9b1030566",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 184589,
+      "pcm_sha256": "29aa2dad9e5fbc5fa782cc896d65d54c96e1ea94a5dcdde7525bce5db5db26b2",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 110,
+      "pcm_sha256": "af999108c44077a3328e24d7b0a06456254fb541743322c59955f9bdb77a65a8",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 358030,
+      "pcm_sha256": "fb8f8fb0cc2f9a2a24ffa4c18fb708ec45fa90b042ed94828c74ca0e5b1a1011",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 111,
+      "pcm_sha256": "6c9e7c4bf1d8cb6b1becb8f194d617030d0342732259d05b0a0d461f2c407a5b",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 410191,
+      "pcm_sha256": "007003d7e955ef58f3fe13dbf0f3fb83cc6aaa8dcc3782df8a22ebaa5b81e857",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 112,
+      "pcm_sha256": "1218bf924def9f3a36ace9cf13c0e64e9942b4f3186ec9212cb14e4984cec7ae",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 202512,
+      "pcm_sha256": "335f074b391c3094867130fe298c21ced5e1291a0419725992f869df46ca4e5c",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 113,
+      "pcm_sha256": "db65030212c900fa33a9c3b14425f00823eaacd2cee4278a2d0a077570ef762f",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 403153,
+      "pcm_sha256": "c7df0f407a8a9583c04807f1a51e9a95a1a83c444f370f3e6312eca278a4f013",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 114,
+      "pcm_sha256": "cacaa09586b56b254d04bed1b309b503aea992795f25d6892e73328eaff68231",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 306994,
+      "pcm_sha256": "46e4c0739e8ece453224534c5ad573cbe1c8531acbb7e9b6b5e92644189bb8d3",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 115,
+      "pcm_sha256": "e3e689bf9209a697ef5ec5fa21a0a4d8db5e9ed98cb3fe0a5091855c04ec7796",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 406675,
+      "pcm_sha256": "7ef9f03cf8cab26e518d8b31026d874a43e239433201f4909cad3f2e5d12dbd2",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 116,
+      "pcm_sha256": "22fe8ea8f5a0c90ccc8459001bb7acccd8cc4091aa754dd1a8a8dfdd30e4c313",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 298196,
+      "pcm_sha256": "cc2dc9aade6164f4f57995964db88ffffd26d49ddcef6bc22711b6a215eae95f",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 117,
+      "pcm_sha256": "104d45bc3f0c2e6fd0fe22317f94572d5ada1a55e5cf416d5b5133e903ec1d1a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 250037,
+      "pcm_sha256": "a6b288b8228092ac7f97089cb0871d91e8b972c78ed98b94a62226d5272de024",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 118,
+      "pcm_sha256": "fa5f1b388929b86b1f445ac48afa6f24c38bbcc4c6faa0bfd55a17e9fb6c0a19",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 199478,
+      "pcm_sha256": "f4da40298d18c978846b0b26a06783e401dab6888d31e6e5f23b30b6af4451bf",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 119,
+      "pcm_sha256": "6cb7ae6970d234b8d6bd1994d07d1860f14e88031e021939814a38fbc26c81b9",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 400119,
+      "pcm_sha256": "c995f7e2aa850b5e8c8d7c21d4ae88781d4ea582c7ffe58a44801cd10978f7db",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 120,
+      "pcm_sha256": "25fca994e162b5cb4db50e3bc0ca07da5032ed0278f9249ef11269c7a08e304c",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 325720,
+      "pcm_sha256": "fb59d3bc13728efcaeefa61ac746889c947dd325eddc1cc6af37029c695dce9f",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 121,
+      "pcm_sha256": "d7b99be5011ef4a310de7353d91e943a90fbc23a6044e0c119cba3840c1a52e3",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 407321,
+      "pcm_sha256": "7683e657353c724fb951ca315784dd58d14137c054a84c0079b4643270510b72",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 122,
+      "pcm_sha256": "053fbd003d3a7d46fc6e25f48848b36861c8083f04c91418f46fa5598bfe5bb1",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 127642,
+      "pcm_sha256": "0a552d46af9e44a155030f0a2b02ef1c4583ea1c1e207f820d63d55cfe27e455",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 123,
+      "pcm_sha256": "aeb1e72b822228eb0a49f4d2a05fe2ab55ea2fde1a33fe12533e46d82641e20d",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 262043,
+      "pcm_sha256": "6b273bd2988898afc760c61ca39850b9083ad993c497b30a795c96d7e0a11cb2",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 124,
+      "pcm_sha256": "8c3a27454498c66764a225aded23b01bac413ca5359ab1bab95e99641e3ffab9",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 267804,
+      "pcm_sha256": "7eb08dd193a664db6180e4e1488d7b9b594372af54d3df83516e98d69098a194",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 125,
+      "pcm_sha256": "89a63354cc6a4f9ae2cbbc7b5d794e1a555231dc9af04b1cb9d178f05f558936",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 302845,
+      "pcm_sha256": "7f1f42f12c5d87b714a2eab9072d9a54c6cf8c8f3e1216ad3e43c846a16563c1",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 126,
+      "pcm_sha256": "8b74eef58c19c59dc459c77d15724dc1cac2b95107f3b1ecd3ed8b0a4004d2eb",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 476606,
+      "pcm_sha256": "37b8d77e34ef09ebf93a99cd14b2688fdb21ba0bc636d93a685eb0d8a50500a6",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 127,
+      "pcm_sha256": "efea55f6c4243e4a462c7b44d6471ff5f3f4b5508c03ded8a6ed75b1a2a7ba9a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 71807,
+      "pcm_sha256": "ebcb03e6d114532296531b3c2a62fa2481926ad09ebf9a3206be6ae8db023d20",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 128,
+      "pcm_sha256": "c04b38ba069f7f104db8910c1b65d3133487a3196dd81048d37464918805b899",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 377728,
+      "pcm_sha256": "98266572bc100b6c18b59a619116657b5ee7caa16c4313b1fcafa07dd1470285",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 129,
+      "pcm_sha256": "b3c50f821b9302e17c1d46c66fe94d97656b90413837a6ca22259a37403124ff",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 280129,
+      "pcm_sha256": "29b344249097ff842e12494d6fe3ddb84d1dbdd25d95068048d7de9f38901886",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 130,
+      "pcm_sha256": "54d8c446c9cd4a54d91de03022273e4462d96f0262f7ad3bacb71121dc39e389",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 59490,
+      "pcm_sha256": "3f4a07448d9d2365d9421f0c681ce47a350d8b4a496bf10860298ab2feb25d48",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 131,
+      "pcm_sha256": "7dbf021e1d9080469aefa359cd332f1884b0077f0a28fd2b9ab65edca93c0387",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 394371,
+      "pcm_sha256": "b4bdc65aec36ae9e7a1d51c8cd909928dc0d7e6edd7373f1ad2ac1c7a9da491d",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 132,
+      "pcm_sha256": "309c83d36386e227c4cfca142eb9b328e29229019eb47659b8676a140ccbb529",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 196452,
+      "pcm_sha256": "91f1a9972ded3f3b4a8aa3cc542037521c3f3cb5e68a7a6e705dce06c7ab582f",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 133,
+      "pcm_sha256": "e2440d5a8b48d38703e13412ad2261d5723d91188cba9d87e86d340f9280857e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 223013,
+      "pcm_sha256": "b547909f5c8b5580b65c56a7ffc37a2c6c2f180613cc74a93327b68f68b64f92",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 134,
+      "pcm_sha256": "e3910cc681e7a27ef52dd64ce9e3877a392c404026158c9ebdcb5001476dedf0",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 163654,
+      "pcm_sha256": "a241119fd6481a355e834e6ebeea3a3bd07c594317b43bbc33b70657d9a4b192",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 135,
+      "pcm_sha256": "93dd3f6c155b3ad2e387fae3de27abdfbca355a2f477f8a28dfb6e682552b024",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 107335,
+      "pcm_sha256": "449d9eeb80df9d6e63f7fcb3b28d91a4b23e012b8e5f870ce19f620a84105b9a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 136,
+      "pcm_sha256": "bfad5a16f52beb0e1db6adbaeaf0637fb86f5e79eb7c6b0ac4294c02f34f0d59",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 386536,
+      "pcm_sha256": "b1fb5a47625e10e1188d737871289f78c68fbb262081863314d84b73496b6765",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 137,
+      "pcm_sha256": "f91fa3e688ed44092500504b41982a8220d098ecb127763133d3b31ae85f0303",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 279817,
+      "pcm_sha256": "9c64137ed0a35fe29a4f7912ab02ab3413e0fce32a80aa7fb2bb158fae8523ae",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 138,
+      "pcm_sha256": "6b17fbba71d37289d1e354a492071ecfd7a2223cc93d9730a99aa380ec23b5d8",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 151978,
+      "pcm_sha256": "0929c3446b9f0b12e207d928ec77aa11d1e42fdbd3a60d28944abca679bee9df",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 139,
+      "pcm_sha256": "203b72b468f8dd27b34739536fb1bb0c4b6ef769dda42b5dae5ba997440ac04e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 20779,
+      "pcm_sha256": "66b41c8b712c36d142bba2fa8fdacd29e265c00a6b3f3eb2db8404ad866956be",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 140,
+      "pcm_sha256": "1327ff70172fa27ed1f002553dd61355542f8a56ec32a6e4eb2f0a6908842654",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 1420,
+      "pcm_sha256": "a345b477ca19ac0b248f64d5fb4d05a59f119a9ebbc805e0e4c627fd2845f5d6",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 141,
+      "pcm_sha256": "e756bd7f57e63763b8235ef548b864c006d3b3108bf6fa157af36ecbb7329b0a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 288781,
+      "pcm_sha256": "355a0070fa52f3f5b8c0febe903630a69eb8f80b76697884f1aa507b15838b12",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 142,
+      "pcm_sha256": "d34fbb0ac39d49337b7b582643627198853e2859d52b7aaf82a58e88b28391a7",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 164942,
+      "pcm_sha256": "fc3d3597e35787d68f725bd61eb6dcff006587cb85aab71a25ecc6167753dc96",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 143,
+      "pcm_sha256": "e2bfee36eeb5b760b2e0938f1f0ae86370cfb1ee3b37aa351832424e2e4e56b9",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 376463,
+      "pcm_sha256": "42f7b592b14466c45721f048e905af6cc0aa1c87f3f61af10e953eea7706d2d5",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 144,
+      "pcm_sha256": "d20d631803f973a364c7df2cf6cb8f6f9e95dde65dbdad8e0c87abc5cba43626",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 386704,
+      "pcm_sha256": "cd641207926694bfc2b613226413505ac554129feafeb7e4f27fc80b22985ded",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 145,
+      "pcm_sha256": "bc6f6f1a7b410fc7ca55dc5ba204a49ce1f7cb670a0ef9ea261503979985b461",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 83345,
+      "pcm_sha256": "586d5d39b183b86f72fd96dd6f8ed6c098492e5b9ecf8cb13e6880fef5934e42",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 146,
+      "pcm_sha256": "3c95cf39b56d2c2156fd463630dc3645a525fa0f4ee77961f6d8eeaad53205c6",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 409586,
+      "pcm_sha256": "0839cef808cb53930e35e1c483e61efbe75d498c3c49047294f4839c3abfcf22",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 147,
+      "pcm_sha256": "ecd9730213c675911d47c3dc5dea6d2cc3e949d23cdc3cee024da42bef22f512",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 298707,
+      "pcm_sha256": "03511abdf6b1499911b9a5381a879f683bd760c2cc33a2e6949e86a4ceeee2ba",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 148,
+      "pcm_sha256": "d9ff6582ef97ec8f20b12293ea6be799815a03c520166eccc8eddbe85f4d8dfc",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 77268,
+      "pcm_sha256": "3e13198f78bcbe2798cf807e979dccf88cddbfe38f1a65b840a9ebbb8787b18a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 149,
+      "pcm_sha256": "08b19882fa3fb1782cbd870df278061295b8056efd73d40227c72cdf9c00a099",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 101109,
+      "pcm_sha256": "9b4c36f30a13aed378619e50b0604be6253d4504f2aed07ca05d20378baed5b3",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 150,
+      "pcm_sha256": "49aa81f26a878597305a12282b449bd276c7094e78356280c419ffce6490c384",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 409110,
+      "pcm_sha256": "da55a8c02d5e9ba579d6c412d4d449ea1b16e014751a9d93adb2137d7825d9e2",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 151,
+      "pcm_sha256": "e213f9cc8a60e043e71a1a49ad1457aefd921ba222077ab040ebdfece22b599a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 300631,
+      "pcm_sha256": "2fdb8d03cf170c07da9a1c7195e525f9d593379b9e7ce393e705da44bb007505",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 152,
+      "pcm_sha256": "cd8480cf74dc4b047496950eae4ce103c26dfe6fd71cd2b5ed16db68438ec9b9",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 222232,
+      "pcm_sha256": "d70620aca5fd16b343ede9916601788c6f6e3fd363646d4d4a4c078751bb8d6d",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 153,
+      "pcm_sha256": "f7cd09406223db432f45db9c3cdaf09e1f393b2df19b850c4739ab090b2bd902",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 379833,
+      "pcm_sha256": "27cb81b17f7a39d7b1442c99ce78e77b3cb7d9dabb4fa449073c58554c7b60fd",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 154,
+      "pcm_sha256": "a808867c12b8e1842b5bd0b23a15ff9ea01a5708a3ca3d3cf2288cfed5f330c7",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 367354,
+      "pcm_sha256": "3b6c1f8a12f31403841856f7e7955676b646d58ed9f6ece96e223bfda24962cd",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 155,
+      "pcm_sha256": "0d41145cab63927e0405141d08524e7335bef805db2ec4245ae3a1cf9bad741e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 280955,
+      "pcm_sha256": "63d2e892c97afcf890426934c596722205968bbfa40aa263a1b616acb61531e2",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 156,
+      "pcm_sha256": "1a03ee88ec1d0db775ad123e36d0c043274af3e563855a89beab8c2eecbe2d6d",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 259836,
+      "pcm_sha256": "7ec95917313139e461adbf7104b648801f7401dd04007753e2b7d5b741c138ed",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 157,
+      "pcm_sha256": "d4a60d24c284b96c6683da6df20c1a8031c61d04ad766e3d0d73d54f37dbe51b",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 242877,
+      "pcm_sha256": "58d2f070d1b6c6610c51c620a4f8a2679d252ab9f1702aa4a3769753ada42677",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 158,
+      "pcm_sha256": "393fe5bdc50af8207e0eb34c508d527acbdc11c5afbaeb3eb3f073f03c3e008a",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 57598,
+      "pcm_sha256": "e555767839edb3b5570dac2e6380d81fce549ef7389673c3aa2a243d8a048a95",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 159,
+      "pcm_sha256": "fc01db56e25788c616abf9ed9eb34093d3b3d7faf8924f0761bc3669b6fba855",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    },
+    {
+      "label": "noise",
+      "samples": 394559,
+      "pcm_sha256": "cf71d3d28dea8269191333ff2945d71ced7a59e3a124cf2e1731c6f3ef56764e",
+      "fp32_changes": 0,
+      "fp16_changes": 0
+    }
+  ],
+  "scope": "CPU mel only; no GPU, decoding or quality claim",
+  "torch": "2.15.0+cu132",
+  "whisper": "20250625",
+  "source_sha256": "e1c4fa323f4e109051772743aab258af92b6303ea99b55de4634c0f30861bac5",
+  "harness_sha256": "d8ae49f4a83cc224fea01f32b282297d8d7a8f6b4f6a63b145aa63383e9871dc"
+}
