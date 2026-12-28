@@ -1,0 +1,30 @@
+{
+  "schema": "wmk.input.1",
+  "registered_utc": "2026-12-28T00:22:58Z",
+  "scope": "Supplemental PRO reader study, not the earlier 27-speaker evaluation, a retest of desktop test-clean, or a new decoder. No reuse of any protected recordings for development.",
+  "hypothesis": "A strictly checked 16 kHz PCM16 RIFF fast path reduces complete file latency while producing exactly the same inputs and IDs. Do not attribute a reader effect to decoder fusion. The optional FLAC experiment stays disabled: it was slower on both CPU debug files.",
+  "source": "test-other",
+  "archive": {
+    "url": "https://www.openslr.org/resources/12/test-other.tar.gz",
+    "bytes": 328757843,
+    "sha256": "d09c181bba5cf717b3dee7d4d592af11a3ee3a09e08ae025c5506f6ebe961c29",
+    "checksum_reference": "https://github.com/pytorch/audio/blob/v2.8.0/src/torchaudio/datasets/librispeech.py#L28"
+  },
+  "attribution": "LibriSpeech (c) 2014 by Vassil Panayotov, https://www.openslr.org/12/, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Retain original FLACs and transcripts; also decode each losslessly to signed 16-bit mono 16 kHz canonical WAV, no gain or resampling. No recordings distributed.",
+  "speakers": 32,
+  "selection": "Reuse the original rank sha256(20250625/<ID>), 32 lowest-ranked distinct eligible speaker IDs; within each use the lowest-ranked eligible utterance (1..480000 samples). Exclude speakers from manifests/audio.json and pro-holdout.json. Verify the archive before parsing and list all selected source and converted hashes before any inference on this set.",
+  "binary_owner": "70f30488af60a521416114e481a340dfc739c593",
+  "binary_sha256": "0b6c69179710169028335d753f71492a5ada67fc7db7915e746e53ed75379bec",
+  "application": "short",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "base_protocol_sha256": "9e0cc93f9269315bf61c583a3e63733a7187ee49cd696925c8b05ab35492c38c",
+  "eligibility": "Same already-qualified W9 model and binary. Two public debug recordings only for smoke. Require both readers and stock file conversion to return identical float32 sample bytes, generator consumption, one physical GPU, measured two-process residency under 30 GiB, policy, precision, stop and clock gates identical to client-study.json. No profiling inside timings. No loading a different decoder or model in any timed arm.",
+  "primary": "Checked WAV vs ordinary PyAV WAV, identical W9 GPU pipeline. Accepted reader effect needs at least 1% reduction, lower paired bound above 0, exact candidate ID/score-policy and input parity, no truncations or clock gate failure.",
+  "secondary": "Checked WAV vs native faster-whisper WAV, existing PyAV WAV vs native faster-whisper WAV, unchanged PyAV FLAC vs native faster-whisper FLAC, and identical PCM vs stock PCM. Report all completed comparisons, separate denominators, no ranking across input types. The 20% stock stretch is illustrative here and can never satisfy the desktop gate.",
+  "orders": "Two fresh pairs of long-lived processes, reverse launch order for round two. One debug cold request per worker, then one warmup per reader per speaker per boundary before timing. Randomize speaker and boundary order. For WAV rotate through all six permutations of the three arms, three in each round; for FLAC and PCM alternate AB/BA with the complementary sequence in round two. Log actual predecessors. Native and PyAV WMK file paths share one resident process; stock runs in the other process.",
+  "process_repeats": 2,
+  "timed_per_visit": 3,
+  "order_seed": 20261228,
+  "statistics": "Median across all six timings per clip and path, then ratio of corpus medians; paired speaker bootstrap 10000 draws seed 20250625. Keep normalized WER using the original OpenAI English normalizer and JiWER; count text once per speaker. Improvement = 1 - candidate/control; speedup = control/candidate. Separate matched clock and temperature limits from client-study.json. Report higher WER as a loss regardless of interval.",
+  "stops": "If any debug identity or eligibility check fails, do not open the new set. On a missing recording, instability, timeout, mismatch or memory failure, stop and preserve the failure. Never substitute another speaker, rerun a failed evaluation, or use it to select a layout. Do not start without enough approved time for checks and archive verification."
+}
