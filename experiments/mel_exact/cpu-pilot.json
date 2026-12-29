@@ -1,0 +1,548 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-12-29T04:40:28.301846+00:00",
+  "scope": "CPU mel from resident PCM only. No file read, device transfer, ASR or service timing.",
+  "context": {
+    "python": "3.12.3",
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "numpy": "2.2.6",
+      "openai-whisper": "20250625",
+      "av": "15.1.0",
+      "numba": "0.68.1",
+      "llvmlite": "0.50.0",
+      "tiktoken": "0.11.0"
+    },
+    "platform": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.80GHz",
+    "cpu_capability": "AVX512",
+    "torch_build": "PyTorch built with:\n  - GCC 13.3\n  - C++ Version: 202002\n  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.13.3 (Git Hash b38f97eb6f2173513112f15a0481750b8a66e901)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=d0f2af8b66b20da4baa50644c0cd3f887a2eae2e, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xfatbin -compress-all  -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -DC10_NODEPRECATED, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.15.0, USE_CUDA=0, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_HIPSPARSELT=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, \n",
+    "threads": 1,
+    "cuda_hidden": true,
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "revision": "5392d2235c2f69c6cd6078f2171fb51eb8d24401",
+    "sha256": {
+      "experiments/mel_exact/frontend.py": "6b8fbc1bd5a6012e139e40abf7d8f4931708a2e9afada1af47acc471715c2161",
+      "experiments/mel_exact/probe.py": "5f59ab07c973f62c34d563d0a09f8a5f9508cdedfc93758e1a0ba74f1448f7f2",
+      "experiments/mel_exact/test_frontend.py": "1ba9a517d166b267b5efd7982d86b8ee3921027541133d0587292871820d0625",
+      "bench/short_mel.py": "d8ae49f4a83cc224fea01f32b282297d8d7a8f6b4f6a63b145aa63383e9871dc",
+      "python/wmk/short_mel.py": "e1c4fa323f4e109051772743aab258af92b6303ea99b55de4634c0f30861bac5",
+      "python/wmk/contract.py": "2cdde87d19ee5b49944b153cde61bf48cff89ea6299f5c8f29131c2b6dc3059f",
+      "python/wmk/transcriber.py": "aa21a0a24fd6ae4bf59c4830afa9b590af9d14f6597e18c2db24484c3498a2e8",
+      "python/wmk/audio.py": "81c4f62fb6109f8ad4d5cbc5dbe950762cbb89e8d26621c8187998aea949badb",
+      "manifests/audio.json": "7dbba1fceb3bccea9f6a648068b0ba10995dd0d2ee89cbee4de6a68aa783164b",
+      "manifests/experiment.json": "3939945cfd642e8715baf0cc337d179b0ac18caca8e0992b67a17c9474e6ce73",
+      "manifests/gpu.lock": "e51ab75d9508ee237da6322d42a5badfc47f5308e3d526791e1f474fe92d6d4f",
+      "whisper/audio.py": "36ed287b2de3eaf40207cd2a44a8d45d57ea5c212a39df07401d4fcb4d5a5a1a",
+      "whisper/assets/mel_filters.npz": "7450ae70723a5ef9d341e3cee628c7cb0177f36ce42c44b7ed2bf3325f0f6d4c"
+    }
+  },
+  "gate": {
+    "matched": 419,
+    "counts": {
+      "174-84280-0009": 1,
+      "1673-143396-0006": 1,
+      "silence": 8,
+      "last-impulse": 8,
+      "both-ends": 8,
+      "noise": 320,
+      "late-peak": 64,
+      "gain": 5,
+      "signed-zero": 1,
+      "strided": 1,
+      "reversed": 1,
+      "readonly": 1
+    },
+    "seed": 20261227,
+    "debug": {
+      "174-84280-0009": {
+        "samples": 49600,
+        "flac_sha256": "8c4d188dccb3672dc1af51e52c08c01c82349f182babd0c47dd983711247f40c",
+        "pcm_sha256": "3cb0969c9a99f0124d8f9a7eacfaedbc3ed641dfbffc29a176e039caa680d086"
+      },
+      "1673-143396-0006": {
+        "samples": 254720,
+        "flac_sha256": "c505126094ba9bfc874b2a34994cf7426ff926e33681046a0eeaa27567dfad72",
+        "pcm_sha256": "2b366761d08ef6fe579a8d604a414f12e2bbe63fb4727f847d545c5f9262f3d8"
+      }
+    },
+    "pcm_fp32_fp16_sha256": "5ec9df5d2021dc49d11d003fda7a75cd1f603637ba7e7f004e5c0514bf0f25ac"
+  },
+  "pilot": {
+    "clock": "perf_counter_ns",
+    "blocks": 32,
+    "warmups_per_clip_and_path": 8,
+    "pairs": [
+      {
+        "block": 0,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 8036345,
+        "candidate_ns": 4993139
+      },
+      {
+        "block": 0,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1713675,
+        "short_ns": 2792765
+      },
+      {
+        "block": 1,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1793756,
+        "short_ns": 2350652
+      },
+      {
+        "block": 1,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 8269622,
+        "candidate_ns": 5047740
+      },
+      {
+        "block": 2,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 4977201,
+        "short_ns": 7958497
+      },
+      {
+        "block": 2,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2339049,
+        "candidate_ns": 1623730
+      },
+      {
+        "block": 3,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2226368,
+        "candidate_ns": 1543265
+      },
+      {
+        "block": 3,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 4966244,
+        "short_ns": 7970008
+      },
+      {
+        "block": 4,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 8026999,
+        "candidate_ns": 5855002
+      },
+      {
+        "block": 4,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1711345,
+        "short_ns": 2301834
+      },
+      {
+        "block": 5,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1578518,
+        "short_ns": 2157063
+      },
+      {
+        "block": 5,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 8269015,
+        "candidate_ns": 4792175
+      },
+      {
+        "block": 6,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 4816589,
+        "short_ns": 8206326
+      },
+      {
+        "block": 6,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2370547,
+        "candidate_ns": 1576837
+      },
+      {
+        "block": 7,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2198979,
+        "candidate_ns": 1490883
+      },
+      {
+        "block": 7,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 4878694,
+        "short_ns": 7922598
+      },
+      {
+        "block": 8,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 7539461,
+        "candidate_ns": 4738263
+      },
+      {
+        "block": 8,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1662992,
+        "short_ns": 2163626
+      },
+      {
+        "block": 9,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2131245,
+        "candidate_ns": 1405420
+      },
+      {
+        "block": 9,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 4858703,
+        "short_ns": 7600533
+      },
+      {
+        "block": 10,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1672419,
+        "short_ns": 2349386
+      },
+      {
+        "block": 10,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 8220050,
+        "candidate_ns": 5322233
+      },
+      {
+        "block": 11,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 5314456,
+        "short_ns": 8278802
+      },
+      {
+        "block": 11,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2495220,
+        "candidate_ns": 1618310
+      },
+      {
+        "block": 12,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2313833,
+        "candidate_ns": 1636751
+      },
+      {
+        "block": 12,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 5299938,
+        "short_ns": 8168512
+      },
+      {
+        "block": 13,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 5225387,
+        "short_ns": 7689406
+      },
+      {
+        "block": 13,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2271570,
+        "candidate_ns": 1610720
+      },
+      {
+        "block": 14,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 8387728,
+        "candidate_ns": 5144338
+      },
+      {
+        "block": 14,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1736179,
+        "short_ns": 2375091
+      },
+      {
+        "block": 15,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 2171048,
+        "short_ns": 2656341
+      },
+      {
+        "block": 15,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 8226793,
+        "candidate_ns": 4889490
+      },
+      {
+        "block": 16,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 8331687,
+        "candidate_ns": 4891170
+      },
+      {
+        "block": 16,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1535211,
+        "short_ns": 2178638
+      },
+      {
+        "block": 17,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1485947,
+        "short_ns": 2155963
+      },
+      {
+        "block": 17,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 8026976,
+        "candidate_ns": 5450583
+      },
+      {
+        "block": 18,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2447866,
+        "candidate_ns": 1556674
+      },
+      {
+        "block": 18,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 4944275,
+        "short_ns": 7795373
+      },
+      {
+        "block": 19,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 4610127,
+        "short_ns": 7819355
+      },
+      {
+        "block": 19,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2322462,
+        "candidate_ns": 1523244
+      },
+      {
+        "block": 20,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 7590661,
+        "candidate_ns": 4777757
+      },
+      {
+        "block": 20,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1727029,
+        "short_ns": 2319604
+      },
+      {
+        "block": 21,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 4990737,
+        "short_ns": 8971849
+      },
+      {
+        "block": 21,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2478292,
+        "candidate_ns": 1603875
+      },
+      {
+        "block": 22,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1521025,
+        "short_ns": 2210974
+      },
+      {
+        "block": 22,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 8341950,
+        "candidate_ns": 5059379
+      },
+      {
+        "block": 23,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2409265,
+        "candidate_ns": 1642403
+      },
+      {
+        "block": 23,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 5210652,
+        "short_ns": 8084587
+      },
+      {
+        "block": 24,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2416820,
+        "candidate_ns": 1593558
+      },
+      {
+        "block": 24,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 4999831,
+        "short_ns": 8047241
+      },
+      {
+        "block": 25,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 7980603,
+        "candidate_ns": 5138187
+      },
+      {
+        "block": 25,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1763608,
+        "short_ns": 2307015
+      },
+      {
+        "block": 26,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1637311,
+        "short_ns": 2144372
+      },
+      {
+        "block": 26,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 8148529,
+        "candidate_ns": 4846463
+      },
+      {
+        "block": 27,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 4734397,
+        "short_ns": 7733343
+      },
+      {
+        "block": 27,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2406413,
+        "candidate_ns": 1744008
+      },
+      {
+        "block": 28,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1564845,
+        "short_ns": 2256912
+      },
+      {
+        "block": 28,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 7715190,
+        "candidate_ns": 4924372
+      },
+      {
+        "block": 29,
+        "clip": "1673-143396-0006",
+        "first": "short",
+        "short_ns": 8043357,
+        "candidate_ns": 4877494
+      },
+      {
+        "block": 29,
+        "clip": "174-84280-0009",
+        "first": "candidate",
+        "candidate_ns": 1794047,
+        "short_ns": 2501472
+      },
+      {
+        "block": 30,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2341275,
+        "candidate_ns": 1635685
+      },
+      {
+        "block": 30,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 5008317,
+        "short_ns": 7834550
+      },
+      {
+        "block": 31,
+        "clip": "1673-143396-0006",
+        "first": "candidate",
+        "candidate_ns": 4864296,
+        "short_ns": 7920141
+      },
+      {
+        "block": 31,
+        "clip": "174-84280-0009",
+        "first": "short",
+        "short_ns": 2373257,
+        "candidate_ns": 1674286
+      }
+    ],
+    "by_clip": {
+      "174-84280-0009": {
+        "short_median_ms": 2.3307555,
+        "candidate_median_ms": 1.6297075,
+        "paired_saving_median_ms": 0.686526
+      },
+      "1673-143396-0006": {
+        "short_median_ms": 8.031672,
+        "candidate_median_ms": 4.9717225,
+        "paired_saving_median_ms": 3.001355
+      }
+    }
+  }
+}
