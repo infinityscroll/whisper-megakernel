@@ -14,7 +14,9 @@ Use the same trusted build and full synthetic receipt, Linux x86-64, CPython 3.1
 
 ```bash
 set -eu
-W=/absolute/checkout
+W=/absolute/committed-export  # use the source directory from scripts/cross-stream.sh --prepare
+# For a manual export, first archive the entire committed tree with git archive,
+# and run: git rev-parse HEAD > "$W/.revision"  (from the original checkout).
 B=/absolute/ordered-build
 R=/absolute/results
 D="$W/experiments/cross_stream"

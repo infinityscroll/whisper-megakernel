@@ -1,0 +1,1370 @@
+{
+  "arms": [
+    "base",
+    "packed",
+    "async4",
+    "async6",
+    "pipe4",
+    "pipe6"
+  ],
+  "attributes": {
+    "async4": {
+      "active_per_sm": 3,
+      "binary_version": 120,
+      "clock_probe": false,
+      "compute_capability": [
+        12,
+        0
+      ],
+      "cooperative": true,
+      "down_lookahead": false,
+      "dynamic_shared_bytes": 0,
+      "fused_probabilities": true,
+      "grid": 564,
+      "grid_factor": 3,
+      "kernel_const_bytes": 0,
+      "kernel_local_bytes": 0,
+      "kernel_max_dynamic_bytes": 25280,
+      "kernel_max_threads": 896,
+      "kernel_shared_bytes": 23872,
+      "key_tile": true,
+      "keys4": false,
+      "l2_bytes": 134217728,
+      "load_bits": 128,
+      "local_norm": true,
+      "local_self": false,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "no_allocate": false,
+      "norm_early": true,
+      "paired_down": true,
+      "prefetch": false,
+      "ptx_version": 120,
+      "registers_per_block": 65536,
+      "registers_per_sm": 65536,
+      "registers_per_thread": 72,
+      "shared_bytes_per_block": 49152,
+      "shared_bytes_per_sm": 102400,
+      "shared_optin_bytes": 101376,
+      "sm_count": 188,
+      "split_v": false,
+      "striped": true,
+      "striped_input": false,
+      "threads": 256,
+      "total_memory_bytes": 102038896640,
+      "trial_cross_stream": "async4",
+      "unroll": 4,
+      "v_unroll": 1,
+      "value_tile": 32,
+      "values8": true,
+      "warp_size": 32
+    },
+    "async6": {
+      "active_per_sm": 3,
+      "binary_version": 120,
+      "clock_probe": false,
+      "compute_capability": [
+        12,
+        0
+      ],
+      "cooperative": true,
+      "down_lookahead": false,
+      "dynamic_shared_bytes": 0,
+      "fused_probabilities": true,
+      "grid": 564,
+      "grid_factor": 3,
+      "kernel_const_bytes": 0,
+      "kernel_local_bytes": 0,
+      "kernel_max_dynamic_bytes": 17088,
+      "kernel_max_threads": 896,
+      "kernel_shared_bytes": 32064,
+      "key_tile": true,
+      "keys4": false,
+      "l2_bytes": 134217728,
+      "load_bits": 128,
+      "local_norm": true,
+      "local_self": false,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "no_allocate": false,
+      "norm_early": true,
+      "paired_down": true,
+      "prefetch": false,
+      "ptx_version": 120,
+      "registers_per_block": 65536,
+      "registers_per_sm": 65536,
+      "registers_per_thread": 72,
+      "shared_bytes_per_block": 49152,
+      "shared_bytes_per_sm": 102400,
+      "shared_optin_bytes": 101376,
+      "sm_count": 188,
+      "split_v": false,
+      "striped": true,
+      "striped_input": false,
+      "threads": 256,
+      "total_memory_bytes": 102038896640,
+      "trial_cross_stream": "async6",
+      "unroll": 4,
+      "v_unroll": 1,
+      "value_tile": 32,
+      "values8": true,
+      "warp_size": 32
+    },
+    "base": {
+      "active_per_sm": 3,
+      "binary_version": 120,
+      "clock_probe": false,
+      "compute_capability": [
+        12,
+        0
+      ],
+      "cooperative": true,
+      "down_lookahead": false,
+      "dynamic_shared_bytes": 0,
+      "fused_probabilities": true,
+      "grid": 564,
+      "grid_factor": 3,
+      "kernel_const_bytes": 0,
+      "kernel_local_bytes": 0,
+      "kernel_max_dynamic_bytes": 41672,
+      "kernel_max_threads": 896,
+      "kernel_shared_bytes": 7480,
+      "key_tile": true,
+      "keys4": false,
+      "l2_bytes": 134217728,
+      "load_bits": 128,
+      "local_norm": true,
+      "local_self": false,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "no_allocate": false,
+      "norm_early": true,
+      "paired_down": true,
+      "prefetch": false,
+      "ptx_version": 120,
+      "registers_per_block": 65536,
+      "registers_per_sm": 65536,
+      "registers_per_thread": 70,
+      "shared_bytes_per_block": 49152,
+      "shared_bytes_per_sm": 102400,
+      "shared_optin_bytes": 101376,
+      "sm_count": 188,
+      "split_v": false,
+      "striped": true,
+      "striped_input": false,
+      "threads": 256,
+      "total_memory_bytes": 102038896640,
+      "unroll": 4,
+      "v_unroll": 1,
+      "value_tile": 32,
+      "values8": true,
+      "warp_size": 32
+    },
+    "packed": {
+      "active_per_sm": 3,
+      "binary_version": 120,
+      "clock_probe": false,
+      "compute_capability": [
+        12,
+        0
+      ],
+      "cooperative": true,
+      "down_lookahead": false,
+      "dynamic_shared_bytes": 0,
+      "fused_probabilities": true,
+      "grid": 564,
+      "grid_factor": 3,
+      "kernel_const_bytes": 0,
+      "kernel_local_bytes": 0,
+      "kernel_max_dynamic_bytes": 41672,
+      "kernel_max_threads": 896,
+      "kernel_shared_bytes": 7480,
+      "key_tile": true,
+      "keys4": false,
+      "l2_bytes": 134217728,
+      "load_bits": 128,
+      "local_norm": true,
+      "local_self": false,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "no_allocate": false,
+      "norm_early": true,
+      "paired_down": true,
+      "prefetch": false,
+      "ptx_version": 120,
+      "registers_per_block": 65536,
+      "registers_per_sm": 65536,
+      "registers_per_thread": 70,
+      "shared_bytes_per_block": 49152,
+      "shared_bytes_per_sm": 102400,
+      "shared_optin_bytes": 101376,
+      "sm_count": 188,
+      "split_v": false,
+      "striped": true,
+      "striped_input": false,
+      "threads": 256,
+      "total_memory_bytes": 102038896640,
+      "trial_cross_stream": "packed",
+      "unroll": 4,
+      "v_unroll": 1,
+      "value_tile": 32,
+      "values8": true,
+      "warp_size": 32
+    },
+    "pipe4": {
+      "active_per_sm": 3,
+      "binary_version": 120,
+      "clock_probe": false,
+      "compute_capability": [
+        12,
+        0
+      ],
+      "cooperative": true,
+      "down_lookahead": false,
+      "dynamic_shared_bytes": 0,
+      "fused_probabilities": true,
+      "grid": 564,
+      "grid_factor": 3,
+      "kernel_const_bytes": 0,
+      "kernel_local_bytes": 0,
+      "kernel_max_dynamic_bytes": 25280,
+      "kernel_max_threads": 896,
+      "kernel_shared_bytes": 23872,
+      "key_tile": true,
+      "keys4": false,
+      "l2_bytes": 134217728,
+      "load_bits": 128,
+      "local_norm": true,
+      "local_self": false,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "no_allocate": false,
+      "norm_early": true,
+      "paired_down": true,
+      "prefetch": false,
+      "ptx_version": 120,
+      "registers_per_block": 65536,
+      "registers_per_sm": 65536,
+      "registers_per_thread": 68,
+      "shared_bytes_per_block": 49152,
+      "shared_bytes_per_sm": 102400,
+      "shared_optin_bytes": 101376,
+      "sm_count": 188,
+      "split_v": false,
+      "striped": true,
+      "striped_input": false,
+      "threads": 256,
+      "total_memory_bytes": 102038896640,
+      "trial_cross_stream": "pipe4",
+      "unroll": 4,
+      "v_unroll": 1,
+      "value_tile": 32,
+      "values8": true,
+      "warp_size": 32
+    },
+    "pipe6": {
+      "active_per_sm": 3,
+      "binary_version": 120,
+      "clock_probe": false,
+      "compute_capability": [
+        12,
+        0
+      ],
+      "cooperative": true,
+      "down_lookahead": false,
+      "dynamic_shared_bytes": 0,
+      "fused_probabilities": true,
+      "grid": 564,
+      "grid_factor": 3,
+      "kernel_const_bytes": 0,
+      "kernel_local_bytes": 0,
+      "kernel_max_dynamic_bytes": 17088,
+      "kernel_max_threads": 896,
+      "kernel_shared_bytes": 32064,
+      "key_tile": true,
+      "keys4": false,
+      "l2_bytes": 134217728,
+      "load_bits": 128,
+      "local_norm": true,
+      "local_self": false,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "no_allocate": false,
+      "norm_early": true,
+      "paired_down": true,
+      "prefetch": false,
+      "ptx_version": 120,
+      "registers_per_block": 65536,
+      "registers_per_sm": 65536,
+      "registers_per_thread": 68,
+      "shared_bytes_per_block": 49152,
+      "shared_bytes_per_sm": 102400,
+      "shared_optin_bytes": 101376,
+      "sm_count": 188,
+      "split_v": false,
+      "striped": true,
+      "striped_input": false,
+      "threads": 256,
+      "total_memory_bytes": 102038896640,
+      "trial_cross_stream": "pipe6",
+      "unroll": 4,
+      "v_unroll": 1,
+      "value_tile": 32,
+      "values8": true,
+      "warp_size": 32
+    }
+  },
+  "binary_sha256": {
+    "async4": "b733fe6dc051cfc13f21148c4269ed271f780d5c734a691b09a399835caf302d",
+    "async6": "e17d8c1863d2a8edd786b3390695cba601bc5df846849149244c960a1f9fbda4",
+    "base": "ce8ede336218275f2207ec069a6121a8b2aa3abee5612072e2fdd9a0fcb2529c",
+    "packed": "19c5040dd5b375d520ea9cbf30a6f10ad181bdae1dec85fbd9a2d6657ea0ddae",
+    "pipe4": "00a93be4165434336bed5bb611ab0bbe90ca15c8645b5317ae17a50b90517d4b",
+    "pipe6": "fc41d9134c94a36c6d84ade059283f3ca3824fba4590b259c6d7e18b4e003f1d"
+  },
+  "build_sha256": "f82f8fbcda40ffc10538cf320b23b6dfb68a821a14421e6919e74e9e1ae360fc",
+  "inputs": {
+    "affine": "de524339d67f7634af2474971c0ab2b0d0b46be29cffeec445656515126c2e8d",
+    "cross": "e745e42c375516fa522783d128a15e5514a93f123723c1c9c41b206754a97a50",
+    "embedding": "aabb26f3a90f8c345964d920e477b72535c6771fbaf9d85f26de2264fabf6930",
+    "position": "c4aa0b9dadb73e9fb31c935220f1afcecebb328d1e8ecb7b18de909ef892191e",
+    "prior": "fd697c9926b4d811216c8a4629a6bcbf98216b864965774b55955d48abdeb0f6",
+    "tied": "431987f780fde66aeb0540736db028122b3e8f9dcda4424cc9bd3f36709246d3",
+    "weights": "b90f35f3b1dfee775bb0b82aad9af8630fd3abc49a42f95cbcb418e304c8e0a3"
+  },
+  "manifest_json": "{\n  \"arms\": {\n    \"async4\": {\n      \"arm\": \"async4\",\n      \"binary_sha256\": \"b733fe6dc051cfc13f21148c4269ed271f780d5c734a691b09a399835caf302d\",\n      \"cubin_sha256\": \"117bb0c4807dd6971a423613985845a913eabfc7e9fbe68ab67a7366dcd1415a\",\n      \"historical_opcode_histogram\": false,\n      \"instructions\": 5622,\n      \"opcodes\": {\n        \"ATOM.E.ADD.STRONG.GPU\": 11,\n        \"BAR.SYNC.DEFER_BLOCKING\": 91,\n        \"BPT.TRAP\": 6,\n        \"BRA\": 215,\n        \"BRA.DIV\": 53,\n        \"BRA.U\": 2,\n        \"BREAK.RELIABLE\": 15,\n        \"BSSY\": 56,\n        \"BSSY.RECONVERGENT\": 25,\n        \"BSSY.RELIABLE\": 15,\n        \"BSYNC\": 56,\n        \"BSYNC.RECONVERGENT\": 25,\n        \"BSYNC.RELIABLE\": 15,\n        \"CALL.ABS.NOINC\": 10,\n        \"CCTL.IVALL\": 11,\n        \"CGAERRBAR\": 11,\n        \"CS2R\": 5,\n        \"CS2R.32\": 8,\n        \"DEPBAR.LE\": 2,\n        \"ENDCOLLECTIVE\": 211,\n        \"ERRBAR\": 11,\n        \"EXIT\": 3,\n        \"F2FP.F16.F32.PACK_AB\": 93,\n        \"F2I.FTZ.U32.TRUNC.NTZ\": 1,\n        \"FADD\": 485,\n        \"FADD.FTZ\": 2,\n        \"FCHK\": 8,\n        \"FFMA\": 342,\n        \"FFMA.RM\": 44,\n        \"FFMA.SAT\": 44,\n        \"FLO.U32\": 11,\n        \"FMNMX\": 98,\n        \"FMUL\": 92,\n        \"FSEL\": 8,\n        \"FSETP.GE.AND\": 1,\n        \"FSETP.GEU.AND\": 4,\n        \"HADD2\": 3,\n        \"HADD2.F32\": 407,\n        \"HFMA2\": 214,\n        \"I2F.RP\": 1,\n        \"IABS\": 3,\n        \"IADD\": 112,\n        \"IADD.64\": 22,\n        \"IMAD\": 83,\n        \"IMAD.HI\": 1,\n        \"IMAD.HI.U32\": 2,\n        \"IMAD.SHL.U32\": 7,\n        \"IMAD.WIDE\": 44,\n        \"IMAD.WIDE.U32\": 38,\n        \"ISETP.EQ.U32.AND\": 11,\n        \"ISETP.GE.AND\": 21,\n        \"ISETP.GE.S64.AND\": 1,\n        \"ISETP.GE.U32.AND\": 18,\n        \"ISETP.GT.AND\": 24,\n        \"ISETP.GT.U32.AND\": 36,\n        \"ISETP.LT.OR\": 1,\n        \"ISETP.NE.AND\": 7,\n        \"ISETP.NE.U32.AND\": 86,\n        \"ISETP.NE.U64.AND\": 7,\n        \"LD.E.STRONG.GPU\": 11,\n        \"LDC\": 15,\n        \"LDC.64\": 27,\n        \"LDCU\": 30,\n        \"LDCU.64\": 8,\n        \"LDG.E\": 50,\n        \"LDG.E.128\": 10,\n        \"LDG.E.64\": 1,\n        \"LDG.E.U16\": 200,\n        \"LDGDEPBAR\": 5,\n        \"LDGSTS.E.BYPASS.128\": 5,\n        \"LDS\": 55,\n        \"LDS.128\": 1,\n        \"LDS.U16\": 40,\n        \"LEA\": 66,\n        \"LEA.HI\": 13,\n        \"LEA.HI.SX32\": 1,\n        \"LEA.HI.X\": 11,\n        \"LOP3.LUT\": 85,\n        \"MEMBAR.ALL.CTA\": 11,\n        \"MEMBAR.ALL.GPU\": 11,\n        \"MOV\": 482,\n        \"MUFU.EX2\": 45,\n        \"MUFU.RCP\": 3,\n        \"MUFU.RSQ\": 4,\n        \"NOP\": 49,\n        \"P2R\": 9,\n        \"POPC\": 12,\n        \"PRMT\": 12,\n        \"R2UR\": 7,\n        \"S2R\": 56,\n        \"S2UR\": 20,\n        \"SEL\": 2,\n        \"SHF.L.U32\": 73,\n        \"SHF.R.S32.HI\": 17,\n        \"SHF.R.S64\": 2,\n        \"SHF.R.U32\": 21,\n        \"SHF.R.U32.HI\": 6,\n        \"SHFL.DOWN\": 390,\n        \"SHFL.IDX\": 11,\n        \"STG.E\": 1,\n        \"STG.E.U16\": 28,\n        \"STS\": 27,\n        \"STS.U16\": 34,\n        \"UIADD3\": 19,\n        \"UIMAD\": 7,\n        \"UISETP.GE.AND\": 1,\n        \"UISETP.NE.U32.AND\": 2,\n        \"ULEA\": 15,\n        \"UMOV\": 93,\n        \"UPOPC\": 10,\n        \"USEL\": 1,\n        \"USHF.R.S32.HI\": 1,\n        \"VOTEU.ANY\": 11,\n        \"WARPSYNC.ALL\": 33,\n        \"WARPSYNC.COLLECTIVE\": 190,\n        \"WARPSYNC.COLLECTIVE.ALL\": 21,\n        \"YIELD\": 12\n      },\n      \"sass_sha256\": \"af9dc5e1f573ebb0c4a8dfbddd0f200bae9d998c8bef30d5761c408423812853\",\n      \"source\": {\n        \"bindings.cpp\": \"c58efa7e1a7dcbbdd76b9ca4740395a20fd883105022dcb85cf7bb4097c246ca\",\n        \"decoder.cu\": \"bef8d872427cb54a637dbe82e1d04c7be43ac8a386760121ce8ea66f089943e3\",\n        \"decoder.h\": \"3d8ef23aebfd66aec7df9ae86f57eae937b265cd79e3f4c65c1271d28c7e9f3b\"\n      },\n      \"spill_free\": true,\n      \"usage\": {\n        \"local\": 0,\n        \"reg\": 72,\n        \"sampler\": 0,\n        \"shared\": 24896,\n        \"stack\": 0,\n        \"surface\": 0,\n        \"texture\": 0\n      }\n    },\n    \"async6\": {\n      \"arm\": \"async6\",\n      \"binary_sha256\": \"e17d8c1863d2a8edd786b3390695cba601bc5df846849149244c960a1f9fbda4\",\n      \"cubin_sha256\": \"dd91f2869686440f9752f30599d8d5b7282df1bf85d8298481396a45ec33ac5e\",\n      \"historical_opcode_histogram\": false,\n      \"instructions\": 5630,\n      \"opcodes\": {\n        \"ATOM.E.ADD.STRONG.GPU\": 11,\n        \"BAR.SYNC.DEFER_BLOCKING\": 91,\n        \"BPT.TRAP\": 6,\n        \"BRA\": 215,\n        \"BRA.DIV\": 53,\n        \"BRA.U\": 2,\n        \"BREAK.RELIABLE\": 15,\n        \"BSSY\": 56,\n        \"BSSY.RECONVERGENT\": 25,\n        \"BSSY.RELIABLE\": 15,\n        \"BSYNC\": 56,\n        \"BSYNC.RECONVERGENT\": 25,\n        \"BSYNC.RELIABLE\": 15,\n        \"CALL.ABS.NOINC\": 10,\n        \"CCTL.IVALL\": 11,\n        \"CGAERRBAR\": 11,\n        \"CS2R\": 5,\n        \"CS2R.32\": 8,\n        \"DEPBAR.LE\": 2,\n        \"ENDCOLLECTIVE\": 211,\n        \"ERRBAR\": 11,\n        \"EXIT\": 3,\n        \"F2FP.F16.F32.PACK_AB\": 93,\n        \"F2I.FTZ.U32.TRUNC.NTZ\": 1,\n        \"FADD\": 485,\n        \"FADD.FTZ\": 2,\n        \"FCHK\": 8,\n        \"FFMA\": 342,\n        \"FFMA.RM\": 44,\n        \"FFMA.SAT\": 44,\n        \"FLO.U32\": 11,\n        \"FMNMX\": 98,\n        \"FMUL\": 92,\n        \"FSEL\": 8,\n        \"FSETP.GE.AND\": 1,\n        \"FSETP.GEU.AND\": 4,\n        \"HADD2\": 3,\n        \"HADD2.F32\": 407,\n        \"HFMA2\": 214,\n        \"I2F.RP\": 1,\n        \"IABS\": 3,\n        \"IADD\": 112,\n        \"IADD.64\": 24,\n        \"IMAD\": 83,\n        \"IMAD.HI\": 1,\n        \"IMAD.HI.U32\": 2,\n        \"IMAD.SHL.U32\": 7,\n        \"IMAD.WIDE\": 44,\n        \"IMAD.WIDE.U32\": 38,\n        \"ISETP.EQ.U32.AND\": 11,\n        \"ISETP.GE.AND\": 21,\n        \"ISETP.GE.S64.AND\": 1,\n        \"ISETP.GE.U32.AND\": 18,\n        \"ISETP.GT.AND\": 24,\n        \"ISETP.GT.U32.AND\": 36,\n        \"ISETP.LT.OR\": 1,\n        \"ISETP.NE.AND\": 7,\n        \"ISETP.NE.U32.AND\": 86,\n        \"ISETP.NE.U64.AND\": 7,\n        \"LD.E.STRONG.GPU\": 11,\n        \"LDC\": 15,\n        \"LDC.64\": 27,\n        \"LDCU\": 30,\n        \"LDCU.64\": 8,\n        \"LDG.E\": 50,\n        \"LDG.E.128\": 10,\n        \"LDG.E.64\": 1,\n        \"LDG.E.U16\": 200,\n        \"LDGDEPBAR\": 7,\n        \"LDGSTS.E.BYPASS.128\": 7,\n        \"LDS\": 55,\n        \"LDS.128\": 1,\n        \"LDS.U16\": 40,\n        \"LEA\": 66,\n        \"LEA.HI\": 13,\n        \"LEA.HI.SX32\": 1,\n        \"LEA.HI.X\": 11,\n        \"LOP3.LUT\": 85,\n        \"MEMBAR.ALL.CTA\": 11,\n        \"MEMBAR.ALL.GPU\": 11,\n        \"MOV\": 482,\n        \"MUFU.EX2\": 45,\n        \"MUFU.RCP\": 3,\n        \"MUFU.RSQ\": 4,\n        \"NOP\": 51,\n        \"P2R\": 9,\n        \"POPC\": 12,\n        \"PRMT\": 12,\n        \"R2UR\": 7,\n        \"S2R\": 56,\n        \"S2UR\": 20,\n        \"SEL\": 2,\n        \"SHF.L.U32\": 73,\n        \"SHF.R.S32.HI\": 17,\n        \"SHF.R.S64\": 2,\n        \"SHF.R.U32\": 21,\n        \"SHF.R.U32.HI\": 6,\n        \"SHFL.DOWN\": 390,\n        \"SHFL.IDX\": 11,\n        \"STG.E\": 1,\n        \"STG.E.U16\": 28,\n        \"STS\": 27,\n        \"STS.U16\": 34,\n        \"UIADD3\": 19,\n        \"UIMAD\": 7,\n        \"UISETP.GE.AND\": 1,\n        \"UISETP.NE.U32.AND\": 2,\n        \"ULEA\": 15,\n        \"UMOV\": 93,\n        \"UPOPC\": 10,\n        \"USEL\": 1,\n        \"USHF.R.S32.HI\": 1,\n        \"VOTEU.ANY\": 11,\n        \"WARPSYNC.ALL\": 33,\n        \"WARPSYNC.COLLECTIVE\": 190,\n        \"WARPSYNC.COLLECTIVE.ALL\": 21,\n        \"YIELD\": 12\n      },\n      \"sass_sha256\": \"a054de11639a5745f04683933e5f2a0f4fae1d4c49d7919cee7c21498b61295f\",\n      \"source\": {\n        \"bindings.cpp\": \"a171f744d7c0abb4fb9d0076f8036290468fd3ab218b857c303fffebc11cb60b\",\n        \"decoder.cu\": \"218e81d069065407a3f1746d7a79dc544b8db27dbe686122b5caf2a9e69048f3\",\n        \"decoder.h\": \"3d8ef23aebfd66aec7df9ae86f57eae937b265cd79e3f4c65c1271d28c7e9f3b\"\n      },\n      \"spill_free\": true,\n      \"usage\": {\n        \"local\": 0,\n        \"reg\": 72,\n        \"sampler\": 0,\n        \"shared\": 33088,\n        \"stack\": 0,\n        \"surface\": 0,\n        \"texture\": 0\n      }\n    },\n    \"base\": {\n      \"arm\": \"base\",\n      \"binary_sha256\": \"ce8ede336218275f2207ec069a6121a8b2aa3abee5612072e2fdd9a0fcb2529c\",\n      \"cubin_sha256\": \"cb450871ea93cc498e3dea371b87237cd4c123706d0c6bc589355be0632bdd68\",\n      \"historical_opcode_histogram\": true,\n      \"instructions\": 5692,\n      \"opcodes\": {\n        \"ATOM.E.ADD.STRONG.GPU\": 11,\n        \"BAR.SYNC.DEFER_BLOCKING\": 91,\n        \"BPT.TRAP\": 6,\n        \"BRA\": 211,\n        \"BRA.DIV\": 53,\n        \"BRA.U\": 2,\n        \"BREAK.RELIABLE\": 15,\n        \"BSSY\": 56,\n        \"BSSY.RECONVERGENT\": 25,\n        \"BSSY.RELIABLE\": 15,\n        \"BSYNC\": 56,\n        \"BSYNC.RECONVERGENT\": 25,\n        \"BSYNC.RELIABLE\": 15,\n        \"CALL.ABS.NOINC\": 10,\n        \"CCTL.IVALL\": 11,\n        \"CGAERRBAR\": 11,\n        \"CS2R\": 4,\n        \"CS2R.32\": 8,\n        \"ENDCOLLECTIVE\": 211,\n        \"ERRBAR\": 11,\n        \"EXIT\": 3,\n        \"F2FP.F16.F32.PACK_AB\": 93,\n        \"F2I.FTZ.U32.TRUNC.NTZ\": 1,\n        \"FADD\": 485,\n        \"FADD.FTZ\": 2,\n        \"FCHK\": 8,\n        \"FFMA\": 374,\n        \"FFMA.RM\": 44,\n        \"FFMA.SAT\": 44,\n        \"FLO.U32\": 11,\n        \"FMNMX\": 98,\n        \"FMUL\": 92,\n        \"FSEL\": 8,\n        \"FSETP.GE.AND\": 1,\n        \"FSETP.GEU.AND\": 4,\n        \"HADD2\": 3,\n        \"HADD2.F32\": 471,\n        \"HFMA2\": 215,\n        \"I2F.RP\": 1,\n        \"IABS\": 3,\n        \"IADD\": 106,\n        \"IADD.64\": 16,\n        \"IMAD\": 85,\n        \"IMAD.HI\": 1,\n        \"IMAD.HI.U32\": 2,\n        \"IMAD.SHL.U32\": 7,\n        \"IMAD.WIDE\": 51,\n        \"IMAD.WIDE.U32\": 40,\n        \"ISETP.EQ.U32.AND\": 11,\n        \"ISETP.GE.AND\": 21,\n        \"ISETP.GE.S64.AND\": 1,\n        \"ISETP.GE.U32.AND\": 18,\n        \"ISETP.GT.AND\": 24,\n        \"ISETP.GT.U32.AND\": 35,\n        \"ISETP.LT.OR\": 1,\n        \"ISETP.NE.AND\": 7,\n        \"ISETP.NE.U32.AND\": 84,\n        \"ISETP.NE.U64.AND\": 7,\n        \"LD.E.STRONG.GPU\": 11,\n        \"LDC\": 14,\n        \"LDC.64\": 32,\n        \"LDCU\": 32,\n        \"LDCU.64\": 4,\n        \"LDG.E\": 50,\n        \"LDG.E.128\": 15,\n        \"LDG.E.64\": 1,\n        \"LDG.E.U16\": 200,\n        \"LDS\": 55,\n        \"LDS.U16\": 72,\n        \"LEA\": 61,\n        \"LEA.HI\": 13,\n        \"LEA.HI.SX32\": 1,\n        \"LEA.HI.X\": 5,\n        \"LOP3.LUT\": 83,\n        \"MEMBAR.ALL.CTA\": 11,\n        \"MEMBAR.ALL.GPU\": 11,\n        \"MOV\": 480,\n        \"MUFU.EX2\": 45,\n        \"MUFU.RCP\": 3,\n        \"MUFU.RSQ\": 4,\n        \"NOP\": 49,\n        \"P2R\": 9,\n        \"POPC\": 12,\n        \"PRMT\": 7,\n        \"R2UR\": 9,\n        \"S2R\": 54,\n        \"S2UR\": 17,\n        \"SEL\": 1,\n        \"SHF.L.U32\": 71,\n        \"SHF.R.S32.HI\": 11,\n        \"SHF.R.S64\": 2,\n        \"SHF.R.U32\": 21,\n        \"SHF.R.U32.HI\": 6,\n        \"SHFL.DOWN\": 390,\n        \"SHFL.IDX\": 11,\n        \"STG.E\": 1,\n        \"STG.E.U16\": 28,\n        \"STS\": 27,\n        \"STS.U16\": 34,\n        \"UIADD3\": 16,\n        \"UIMAD\": 7,\n        \"UISETP.GE.AND\": 1,\n        \"UISETP.NE.U32.AND\": 2,\n        \"ULEA\": 12,\n        \"UMOV\": 87,\n        \"UPOPC\": 10,\n        \"USEL\": 1,\n        \"USHF.R.S32.HI\": 1,\n        \"VOTEU.ANY\": 11,\n        \"WARPSYNC.ALL\": 33,\n        \"WARPSYNC.COLLECTIVE\": 190,\n        \"WARPSYNC.COLLECTIVE.ALL\": 21,\n        \"YIELD\": 12\n      },\n      \"sass_sha256\": \"aa0bf80602f965249fabc1dda3cb47bab4c9db382163500657c994a86094a135\",\n      \"source\": {\n        \"bindings.cpp\": \"b3a6558db1517f6010c2791bd3bec97f8f9b683b58cd19f73c359cb36923f8ba\",\n        \"decoder.cu\": \"ef47bdd8b83bcaca1940e6ad070ef1d023fa9b2f2459c7814d39d83ed00c71ef\",\n        \"decoder.h\": \"3d8ef23aebfd66aec7df9ae86f57eae937b265cd79e3f4c65c1271d28c7e9f3b\"\n      },\n      \"spill_free\": true,\n      \"usage\": {\n        \"local\": 0,\n        \"reg\": 70,\n        \"sampler\": 0,\n        \"shared\": 8504,\n        \"stack\": 0,\n        \"surface\": 0,\n        \"texture\": 0\n      }\n    },\n    \"packed\": {\n      \"arm\": \"packed\",\n      \"binary_sha256\": \"19c5040dd5b375d520ea9cbf30a6f10ad181bdae1dec85fbd9a2d6657ea0ddae\",\n      \"cubin_sha256\": \"fe3c691c483c78452caea589dcf0733d337223831ace0c852526210653a5de4b\",\n      \"historical_opcode_histogram\": false,\n      \"instructions\": 5708,\n      \"opcodes\": {\n        \"ATOM.E.ADD.STRONG.GPU\": 11,\n        \"BAR.SYNC.DEFER_BLOCKING\": 91,\n        \"BPT.TRAP\": 6,\n        \"BRA\": 211,\n        \"BRA.DIV\": 53,\n        \"BRA.U\": 2,\n        \"BREAK.RELIABLE\": 15,\n        \"BSSY\": 56,\n        \"BSSY.RECONVERGENT\": 25,\n        \"BSSY.RELIABLE\": 15,\n        \"BSYNC\": 56,\n        \"BSYNC.RECONVERGENT\": 25,\n        \"BSYNC.RELIABLE\": 15,\n        \"CALL.ABS.NOINC\": 10,\n        \"CCTL.IVALL\": 11,\n        \"CGAERRBAR\": 11,\n        \"CS2R\": 2,\n        \"CS2R.32\": 8,\n        \"ENDCOLLECTIVE\": 211,\n        \"ERRBAR\": 11,\n        \"EXIT\": 3,\n        \"F2FP.F16.F32.PACK_AB\": 93,\n        \"F2I.FTZ.U32.TRUNC.NTZ\": 1,\n        \"FADD\": 485,\n        \"FADD.FTZ\": 2,\n        \"FCHK\": 8,\n        \"FFMA\": 374,\n        \"FFMA.RM\": 44,\n        \"FFMA.SAT\": 44,\n        \"FLO.U32\": 11,\n        \"FMNMX\": 98,\n        \"FMUL\": 92,\n        \"FSEL\": 8,\n        \"FSETP.GE.AND\": 1,\n        \"FSETP.GEU.AND\": 4,\n        \"HADD2\": 3,\n        \"HADD2.F32\": 471,\n        \"HFMA2\": 210,\n        \"I2F.RP\": 1,\n        \"IABS\": 3,\n        \"IADD\": 108,\n        \"IADD.64\": 16,\n        \"IMAD\": 84,\n        \"IMAD.HI\": 1,\n        \"IMAD.HI.U32\": 2,\n        \"IMAD.SHL.U32\": 7,\n        \"IMAD.WIDE\": 53,\n        \"IMAD.WIDE.U32\": 42,\n        \"ISETP.EQ.U32.AND\": 11,\n        \"ISETP.GE.AND\": 21,\n        \"ISETP.GE.S64.AND\": 1,\n        \"ISETP.GE.U32.AND\": 23,\n        \"ISETP.GT.AND\": 24,\n        \"ISETP.GT.U32.AND\": 35,\n        \"ISETP.LT.OR\": 1,\n        \"ISETP.NE.AND\": 7,\n        \"ISETP.NE.U32.AND\": 84,\n        \"ISETP.NE.U64.AND\": 7,\n        \"LD.E.STRONG.GPU\": 11,\n        \"LDC\": 13,\n        \"LDC.64\": 34,\n        \"LDCU\": 34,\n        \"LDCU.64\": 4,\n        \"LDG.E\": 50,\n        \"LDG.E.128\": 15,\n        \"LDG.E.64\": 1,\n        \"LDG.E.U16\": 200,\n        \"LDS\": 55,\n        \"LDS.128\": 5,\n        \"LDS.U16\": 32,\n        \"LEA\": 66,\n        \"LEA.HI\": 16,\n        \"LEA.HI.SX32\": 1,\n        \"LEA.HI.X\": 5,\n        \"LOP3.LUT\": 102,\n        \"MEMBAR.ALL.CTA\": 11,\n        \"MEMBAR.ALL.GPU\": 11,\n        \"MOV\": 484,\n        \"MUFU.EX2\": 45,\n        \"MUFU.RCP\": 3,\n        \"MUFU.RSQ\": 4,\n        \"NOP\": 48,\n        \"P2R\": 9,\n        \"POPC\": 12,\n        \"PRMT\": 5,\n        \"R2UR\": 9,\n        \"S2R\": 54,\n        \"S2UR\": 19,\n        \"SEL\": 3,\n        \"SHF.L.U32\": 71,\n        \"SHF.R.S32.HI\": 11,\n        \"SHF.R.S64\": 2,\n        \"SHF.R.U32\": 21,\n        \"SHF.R.U32.HI\": 7,\n        \"SHFL.DOWN\": 390,\n        \"SHFL.IDX\": 11,\n        \"STG.E\": 1,\n        \"STG.E.U16\": 28,\n        \"STS\": 27,\n        \"STS.U16\": 34,\n        \"UIADD3\": 18,\n        \"UIMAD\": 9,\n        \"UISETP.GE.AND\": 1,\n        \"UISETP.NE.U32.AND\": 2,\n        \"ULEA\": 14,\n        \"UMOV\": 93,\n        \"UPOPC\": 10,\n        \"USEL\": 1,\n        \"USHF.R.S32.HI\": 1,\n        \"VOTEU.ANY\": 11,\n        \"WARPSYNC.ALL\": 33,\n        \"WARPSYNC.COLLECTIVE\": 190,\n        \"WARPSYNC.COLLECTIVE.ALL\": 21,\n        \"YIELD\": 12\n      },\n      \"sass_sha256\": \"825bbca981b154d399beeab0d8e28994f058d0c1eecc4117b29b0450a5aadf03\",\n      \"source\": {\n        \"bindings.cpp\": \"ff9feac07ace24bf33c0a5c7009c9231316c63348b31b0e27e00d5a5a7576e2a\",\n        \"decoder.cu\": \"0f5645b3744840239aec9ef4a42183056dd36aa800548dd5c4bfa2a2f0e30b9f\",\n        \"decoder.h\": \"3d8ef23aebfd66aec7df9ae86f57eae937b265cd79e3f4c65c1271d28c7e9f3b\"\n      },\n      \"spill_free\": true,\n      \"usage\": {\n        \"local\": 0,\n        \"reg\": 70,\n        \"sampler\": 0,\n        \"shared\": 8504,\n        \"stack\": 0,\n        \"surface\": 0,\n        \"texture\": 0\n      }\n    },\n    \"pipe4\": {\n      \"arm\": \"pipe4\",\n      \"binary_sha256\": \"00a93be4165434336bed5bb611ab0bbe90ca15c8645b5317ae17a50b90517d4b\",\n      \"cubin_sha256\": \"f4695b2bf18cc8e6833535a5bb78e94d0a5b98b08137767b830fbd395da55da5\",\n      \"historical_opcode_histogram\": false,\n      \"instructions\": 5670,\n      \"opcodes\": {\n        \"ATOM.E.ADD.STRONG.GPU\": 11,\n        \"BAR.SYNC.DEFER_BLOCKING\": 91,\n        \"BPT.TRAP\": 6,\n        \"BRA\": 215,\n        \"BRA.DIV\": 53,\n        \"BRA.U\": 2,\n        \"BREAK.RELIABLE\": 15,\n        \"BSSY\": 56,\n        \"BSSY.RECONVERGENT\": 25,\n        \"BSSY.RELIABLE\": 15,\n        \"BSYNC\": 56,\n        \"BSYNC.RECONVERGENT\": 25,\n        \"BSYNC.RELIABLE\": 15,\n        \"CALL.ABS.NOINC\": 10,\n        \"CCTL.IVALL\": 11,\n        \"CGAERRBAR\": 11,\n        \"CS2R\": 4,\n        \"CS2R.32\": 8,\n        \"DEPBAR.LE\": 2,\n        \"ENDCOLLECTIVE\": 211,\n        \"ERRBAR\": 11,\n        \"EXIT\": 3,\n        \"F2FP.F16.F32.PACK_AB\": 93,\n        \"F2I.FTZ.U32.TRUNC.NTZ\": 1,\n        \"FADD\": 485,\n        \"FADD.FTZ\": 2,\n        \"FCHK\": 8,\n        \"FFMA\": 342,\n        \"FFMA.RM\": 44,\n        \"FFMA.SAT\": 44,\n        \"FLO.U32\": 11,\n        \"FMNMX\": 98,\n        \"FMUL\": 92,\n        \"FSEL\": 8,\n        \"FSETP.GE.AND\": 1,\n        \"FSETP.GEU.AND\": 4,\n        \"HADD2\": 3,\n        \"HADD2.F32\": 407,\n        \"HFMA2\": 215,\n        \"I2F.RP\": 1,\n        \"IABS\": 3,\n        \"IADD\": 117,\n        \"IADD.64\": 22,\n        \"IMAD\": 82,\n        \"IMAD.HI\": 1,\n        \"IMAD.HI.U32\": 2,\n        \"IMAD.SHL.U32\": 8,\n        \"IMAD.WIDE\": 44,\n        \"IMAD.WIDE.U32\": 38,\n        \"ISETP.EQ.U32.AND\": 11,\n        \"ISETP.GE.AND\": 21,\n        \"ISETP.GE.S64.AND\": 1,\n        \"ISETP.GE.U32.AND\": 23,\n        \"ISETP.GT.AND\": 24,\n        \"ISETP.GT.U32.AND\": 36,\n        \"ISETP.LT.OR\": 1,\n        \"ISETP.NE.AND\": 7,\n        \"ISETP.NE.U32.AND\": 81,\n        \"ISETP.NE.U64.AND\": 7,\n        \"LD.E.STRONG.GPU\": 11,\n        \"LDC\": 13,\n        \"LDC.64\": 27,\n        \"LDCU\": 33,\n        \"LDCU.64\": 8,\n        \"LDG.E\": 50,\n        \"LDG.E.128\": 10,\n        \"LDG.E.64\": 1,\n        \"LDG.E.U16\": 200,\n        \"LDGDEPBAR\": 5,\n        \"LDGSTS.E.BYPASS.128\": 5,\n        \"LDS\": 55,\n        \"LDS.128\": 2,\n        \"LDS.U16\": 32,\n        \"LEA\": 72,\n        \"LEA.HI\": 17,\n        \"LEA.HI.SX32\": 1,\n        \"LEA.HI.X\": 11,\n        \"LOP3.LUT\": 99,\n        \"MEMBAR.ALL.CTA\": 11,\n        \"MEMBAR.ALL.GPU\": 11,\n        \"MOV\": 484,\n        \"MUFU.EX2\": 45,\n        \"MUFU.RCP\": 3,\n        \"MUFU.RSQ\": 4,\n        \"NOP\": 55,\n        \"P2R\": 9,\n        \"POPC\": 12,\n        \"PRMT\": 11,\n        \"R2UR\": 9,\n        \"S2R\": 56,\n        \"S2UR\": 22,\n        \"SEL\": 4,\n        \"SHF.L.U32\": 72,\n        \"SHF.R.S32.HI\": 17,\n        \"SHF.R.S64\": 2,\n        \"SHF.R.U32\": 21,\n        \"SHF.R.U32.HI\": 7,\n        \"SHFL.DOWN\": 390,\n        \"SHFL.IDX\": 11,\n        \"STG.E\": 1,\n        \"STG.E.U16\": 28,\n        \"STS\": 27,\n        \"STS.U16\": 34,\n        \"UIADD3\": 21,\n        \"UIMAD\": 9,\n        \"UISETP.GE.AND\": 1,\n        \"UISETP.NE.U32.AND\": 2,\n        \"ULEA\": 17,\n        \"UMOV\": 99,\n        \"UPOPC\": 10,\n        \"USEL\": 1,\n        \"USHF.R.S32.HI\": 1,\n        \"VOTEU.ANY\": 11,\n        \"WARPSYNC.ALL\": 33,\n        \"WARPSYNC.COLLECTIVE\": 190,\n        \"WARPSYNC.COLLECTIVE.ALL\": 21,\n        \"YIELD\": 12\n      },\n      \"sass_sha256\": \"9f7bb3b2d041d557b1c54aaa652732463aacf4949af880bfb23e1ce5a70f214a\",\n      \"source\": {\n        \"bindings.cpp\": \"59fa3ec2c49a6cea0706aaf593dc53cf1bb63c57ff08ff847529601801f173a0\",\n        \"decoder.cu\": \"e4b1886f78c27116750b473efc3d3a15ec7870f94ac06623132fe86057f65c49\",\n        \"decoder.h\": \"3d8ef23aebfd66aec7df9ae86f57eae937b265cd79e3f4c65c1271d28c7e9f3b\"\n      },\n      \"spill_free\": true,\n      \"usage\": {\n        \"local\": 0,\n        \"reg\": 68,\n        \"sampler\": 0,\n        \"shared\": 24896,\n        \"stack\": 0,\n        \"surface\": 0,\n        \"texture\": 0\n      }\n    },\n    \"pipe6\": {\n      \"arm\": \"pipe6\",\n      \"binary_sha256\": \"fc41d9134c94a36c6d84ade059283f3ca3824fba4590b259c6d7e18b4e003f1d\",\n      \"cubin_sha256\": \"723992a1dcd5e8c48e080a4c62c14c5fcbeb9b455b1157dbf6cd888b5ac6a4ba\",\n      \"historical_opcode_histogram\": false,\n      \"instructions\": 5670,\n      \"opcodes\": {\n        \"ATOM.E.ADD.STRONG.GPU\": 11,\n        \"BAR.SYNC.DEFER_BLOCKING\": 91,\n        \"BPT.TRAP\": 6,\n        \"BRA\": 215,\n        \"BRA.DIV\": 53,\n        \"BRA.U\": 2,\n        \"BREAK.RELIABLE\": 15,\n        \"BSSY\": 56,\n        \"BSSY.RECONVERGENT\": 25,\n        \"BSSY.RELIABLE\": 15,\n        \"BSYNC\": 56,\n        \"BSYNC.RECONVERGENT\": 25,\n        \"BSYNC.RELIABLE\": 15,\n        \"CALL.ABS.NOINC\": 10,\n        \"CCTL.IVALL\": 11,\n        \"CGAERRBAR\": 11,\n        \"CS2R\": 4,\n        \"CS2R.32\": 8,\n        \"DEPBAR.LE\": 2,\n        \"ENDCOLLECTIVE\": 211,\n        \"ERRBAR\": 11,\n        \"EXIT\": 3,\n        \"F2FP.F16.F32.PACK_AB\": 93,\n        \"F2I.FTZ.U32.TRUNC.NTZ\": 1,\n        \"FADD\": 485,\n        \"FADD.FTZ\": 2,\n        \"FCHK\": 8,\n        \"FFMA\": 342,\n        \"FFMA.RM\": 44,\n        \"FFMA.SAT\": 44,\n        \"FLO.U32\": 11,\n        \"FMNMX\": 98,\n        \"FMUL\": 92,\n        \"FSEL\": 8,\n        \"FSETP.GE.AND\": 1,\n        \"FSETP.GEU.AND\": 4,\n        \"HADD2\": 3,\n        \"HADD2.F32\": 407,\n        \"HFMA2\": 215,\n        \"I2F.RP\": 1,\n        \"IABS\": 3,\n        \"IADD\": 117,\n        \"IADD.64\": 24,\n        \"IMAD\": 82,\n        \"IMAD.HI\": 1,\n        \"IMAD.HI.U32\": 2,\n        \"IMAD.SHL.U32\": 8,\n        \"IMAD.WIDE\": 44,\n        \"IMAD.WIDE.U32\": 38,\n        \"ISETP.EQ.U32.AND\": 11,\n        \"ISETP.GE.AND\": 21,\n        \"ISETP.GE.S64.AND\": 1,\n        \"ISETP.GE.U32.AND\": 23,\n        \"ISETP.GT.AND\": 24,\n        \"ISETP.GT.U32.AND\": 36,\n        \"ISETP.LT.OR\": 1,\n        \"ISETP.NE.AND\": 7,\n        \"ISETP.NE.U32.AND\": 81,\n        \"ISETP.NE.U64.AND\": 7,\n        \"LD.E.STRONG.GPU\": 11,\n        \"LDC\": 13,\n        \"LDC.64\": 27,\n        \"LDCU\": 33,\n        \"LDCU.64\": 8,\n        \"LDG.E\": 50,\n        \"LDG.E.128\": 10,\n        \"LDG.E.64\": 1,\n        \"LDG.E.U16\": 200,\n        \"LDGDEPBAR\": 7,\n        \"LDGSTS.E.BYPASS.128\": 7,\n        \"LDS\": 55,\n        \"LDS.128\": 2,\n        \"LDS.U16\": 32,\n        \"LEA\": 72,\n        \"LEA.HI\": 17,\n        \"LEA.HI.SX32\": 1,\n        \"LEA.HI.X\": 11,\n        \"LOP3.LUT\": 99,\n        \"MEMBAR.ALL.CTA\": 11,\n        \"MEMBAR.ALL.GPU\": 11,\n        \"MOV\": 484,\n        \"MUFU.EX2\": 45,\n        \"MUFU.RCP\": 3,\n        \"MUFU.RSQ\": 4,\n        \"NOP\": 49,\n        \"P2R\": 9,\n        \"POPC\": 12,\n        \"PRMT\": 11,\n        \"R2UR\": 9,\n        \"S2R\": 56,\n        \"S2UR\": 22,\n        \"SEL\": 4,\n        \"SHF.L.U32\": 72,\n        \"SHF.R.S32.HI\": 17,\n        \"SHF.R.S64\": 2,\n        \"SHF.R.U32\": 21,\n        \"SHF.R.U32.HI\": 7,\n        \"SHFL.DOWN\": 390,\n        \"SHFL.IDX\": 11,\n        \"STG.E\": 1,\n        \"STG.E.U16\": 28,\n        \"STS\": 27,\n        \"STS.U16\": 34,\n        \"UIADD3\": 21,\n        \"UIMAD\": 9,\n        \"UISETP.GE.AND\": 1,\n        \"UISETP.NE.U32.AND\": 2,\n        \"ULEA\": 17,\n        \"UMOV\": 99,\n        \"UPOPC\": 10,\n        \"USEL\": 1,\n        \"USHF.R.S32.HI\": 1,\n        \"VOTEU.ANY\": 11,\n        \"WARPSYNC.ALL\": 33,\n        \"WARPSYNC.COLLECTIVE\": 190,\n        \"WARPSYNC.COLLECTIVE.ALL\": 21,\n        \"YIELD\": 12\n      },\n      \"sass_sha256\": \"df8e730bf67436a3b1ba738c7d14d280df10dbcce2691d16aa7d583e12401848\",\n      \"source\": {\n        \"bindings.cpp\": \"06ccba5f2f9733c0deb3a9b77c941ef27418e8167a62548a5441a19e24ad6d8c\",\n        \"decoder.cu\": \"c15519af3e4bb147eebba287f4a44ce40f22b622f7955276b1508b42790fb14b\",\n        \"decoder.h\": \"3d8ef23aebfd66aec7df9ae86f57eae937b265cd79e3f4c65c1271d28c7e9f3b\"\n      },\n      \"spill_free\": true,\n      \"usage\": {\n        \"local\": 0,\n        \"reg\": 68,\n        \"sampler\": 0,\n        \"shared\": 33088,\n        \"stack\": 0,\n        \"surface\": 0,\n        \"texture\": 0\n      }\n    }\n  },\n  \"base\": {\n    \"bindings.cpp\": \"b3a6558db1517f6010c2791bd3bec97f8f9b683b58cd19f73c359cb36923f8ba\",\n    \"decoder.cu\": \"ef47bdd8b83bcaca1940e6ad070ef1d023fa9b2f2459c7814d39d83ed00c71ef\",\n    \"decoder.h\": \"3d8ef23aebfd66aec7df9ae86f57eae937b265cd79e3f4c65c1271d28c7e9f3b\"\n  },\n  \"nvcc\": [\n    \"Cuda compilation tools, release 13.2, V13.2.86\",\n    \"Build cuda_13.2.r13.2/compiler.37953736_0\"\n  ],\n  \"ordered\": {\n    \"BALANCE_UP\": 0,\n    \"BITS\": 32,\n    \"CLOCKS\": 0,\n    \"DOWN_LOOKAHEAD\": 0,\n    \"FUSED_PROBS\": 1,\n    \"GRID_FACTOR\": 3,\n    \"HINT\": 0,\n    \"KEYS4\": 0,\n    \"KEY_TILE\": 1,\n    \"LOCAL_NORM\": 1,\n    \"LOCAL_SELF\": 0,\n    \"NORM_EARLY\": 1,\n    \"NO_ALLOC\": 0,\n    \"PAIR_DOWN\": 1,\n    \"SPLIT_V\": 0,\n    \"STRIPES\": 1,\n    \"THREADS\": 256,\n    \"TILE\": 32,\n    \"UNROLL\": 4,\n    \"VALUES8\": 1,\n    \"VECTOR_X\": 0,\n    \"V_UNROLL\": 1\n  }\n}\n",
+  "negative_controls": [
+    "position_3",
+    "short_logits"
+  ],
+  "peak_reserved_bytes": 4565499904,
+  "protocol": {
+    "blocks": 12,
+    "bootstrap": 4096,
+    "calls_per_visit": 3,
+    "modes": [
+      "direct_capture",
+      "layerwise_capture",
+      "layerwise",
+      "direct",
+      "repeat"
+    ],
+    "positions": [
+      4
+    ],
+    "rounds": 0,
+    "script_sha256": "99cb3c1069c68bd241af670633ebb84d799c5ef1dd63ff1f20b0d7648086b085",
+    "seed": 290417,
+    "shape": [
+      32,
+      1280,
+      20,
+      448,
+      1500,
+      51866
+    ],
+    "smoke": true
+  },
+  "rounds": [],
+  "sm_count": 188,
+  "stack": {
+    "cc": [
+      12,
+      0
+    ],
+    "cuda": "13.2",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "devices": 1,
+    "python": [
+      3,
+      12
+    ],
+    "torch": "2.15.0+cu132"
+  },
+  "validation": {
+    "async4": [
+      {
+        "arm": "async4",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_layers": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "last_layer": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "layers": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "direct_capture",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "layers": "10a3692b9a0e761577d000f8f5d0e03f1dd19c244f2beb7ee1369958cea551bf",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "async4",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_layers": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "last_layer": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "layers": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "layerwise_capture",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "layers": "10a3692b9a0e761577d000f8f5d0e03f1dd19c244f2beb7ee1369958cea551bf",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "async4",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "layerwise",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "async4",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "direct",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "async4",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "repeat",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      }
+    ],
+    "async6": [
+      {
+        "arm": "async6",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_layers": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "last_layer": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "layers": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "direct_capture",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "layers": "10a3692b9a0e761577d000f8f5d0e03f1dd19c244f2beb7ee1369958cea551bf",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "async6",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_layers": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "last_layer": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "layers": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "layerwise_capture",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "layers": "10a3692b9a0e761577d000f8f5d0e03f1dd19c244f2beb7ee1369958cea551bf",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "async6",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "layerwise",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "async6",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "direct",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "async6",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "repeat",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      }
+    ],
+    "base": [
+      {
+        "arm": "base",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_layers": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "last_layer": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "layers": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "direct_capture",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "layers": "10a3692b9a0e761577d000f8f5d0e03f1dd19c244f2beb7ee1369958cea551bf",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "base",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_layers": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "last_layer": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "layers": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "layerwise_capture",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "layers": "10a3692b9a0e761577d000f8f5d0e03f1dd19c244f2beb7ee1369958cea551bf",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "base",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "layerwise",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "base",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "direct",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "base",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "repeat",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      }
+    ],
+    "packed": [
+      {
+        "arm": "packed",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_layers": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "last_layer": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "layers": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "direct_capture",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "layers": "10a3692b9a0e761577d000f8f5d0e03f1dd19c244f2beb7ee1369958cea551bf",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "packed",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_layers": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "last_layer": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "layers": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "layerwise_capture",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "layers": "10a3692b9a0e761577d000f8f5d0e03f1dd19c244f2beb7ee1369958cea551bf",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "packed",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "layerwise",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "packed",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "direct",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "packed",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "repeat",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      }
+    ],
+    "pipe4": [
+      {
+        "arm": "pipe4",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_layers": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "last_layer": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "layers": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "direct_capture",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "layers": "10a3692b9a0e761577d000f8f5d0e03f1dd19c244f2beb7ee1369958cea551bf",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "pipe4",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_layers": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "last_layer": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "layers": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "layerwise_capture",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "layers": "10a3692b9a0e761577d000f8f5d0e03f1dd19c244f2beb7ee1369958cea551bf",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "pipe4",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "layerwise",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "pipe4",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "direct",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "pipe4",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "repeat",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      }
+    ],
+    "pipe6": [
+      {
+        "arm": "pipe6",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_layers": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "last_layer": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "layers": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "direct_capture",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "layers": "10a3692b9a0e761577d000f8f5d0e03f1dd19c244f2beb7ee1369958cea551bf",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "pipe6",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_layers": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "last_layer": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "layers": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "layerwise_capture",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "layers": "10a3692b9a0e761577d000f8f5d0e03f1dd19c244f2beb7ee1369958cea551bf",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "pipe6",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "layerwise",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "pipe6",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "direct",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      },
+      {
+        "arm": "pipe6",
+        "checks": {
+          "cross_k": true,
+          "cross_v": true,
+          "finite_hidden": true,
+          "finite_k": true,
+          "finite_logits": true,
+          "finite_v": true,
+          "future_k": true,
+          "future_v": true,
+          "nonconstant": true,
+          "prefix_k": true,
+          "prefix_v": true,
+          "token": true
+        },
+        "exact": {
+          "hidden": true,
+          "k": true,
+          "logits": true,
+          "v": true
+        },
+        "mode": "repeat",
+        "p": 4,
+        "sha256": {
+          "hidden": "8a28e9f69b5f61c627fa451c53d902944edc8bad8e07820716b29d963f2b2492",
+          "k": "13583c6003843b6b79446e76e19257608ab8390198c63d275a54781284cb56fe",
+          "logits": "65bc1fcbb7711de6cccb4d4d584144b87b3596c7b33f0122328cdf63bd6092e3",
+          "v": "c42c66f93a0f8b3f4ecc809ead4412d921ac90e35d74c28c523eb264da6cb07c"
+        }
+      }
+    ]
+  }
+}

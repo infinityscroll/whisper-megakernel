@@ -1,0 +1,121 @@
+{
+  "canary": {
+    "cubin_sha256": [
+      {
+        "arm": "base",
+        "image_sha256": "cb450871ea93cc498e3dea371b87237cd4c123706d0c6bc589355be0632bdd68"
+      },
+      {
+        "arm": "packed",
+        "image_sha256": "fe3c691c483c78452caea589dcf0733d337223831ace0c852526210653a5de4b"
+      },
+      {
+        "arm": "async4",
+        "image_sha256": "117bb0c4807dd6971a423613985845a913eabfc7e9fbe68ab67a7366dcd1415a"
+      },
+      {
+        "arm": "async6",
+        "image_sha256": "dd91f2869686440f9752f30599d8d5b7282df1bf85d8298481396a45ec33ac5e"
+      },
+      {
+        "arm": "pipe4",
+        "image_sha256": "f4695b2bf18cc8e6833535a5bb78e94d0a5b98b08137767b830fbd395da55da5"
+      },
+      {
+        "arm": "pipe6",
+        "image_sha256": "723992a1dcd5e8c48e080a4c62c14c5fcbeb9b455b1157dbf6cd888b5ac6a4ba"
+      }
+    ],
+    "executable_sha256": "05c2ddc58b18b92fd42541368ac2b0fb393b9ab8fda31001d1f2235e9e1d85a1",
+    "scope": "Decoder layer zero only, synthetic p=32. cuModuleLoad of six extracted SM120 images in this order.",
+    "source_sha256": "796a5df4a87dc460d369e19bb3c7ec6b19df4961609d9a5a616f8d16d2948ccf"
+  },
+  "compiler_receipt_sha256": "f82f8fbcda40ffc10538cf320b23b6dfb68a821a14421e6919e74e9e1ae360fc",
+  "date_utc": "2026-12-29",
+  "frontend_pilots": {
+    "cpu-pilot.json": "64539de2c7a8d1fed4fbfd3dbd459cb1354ed04720113e1a1ef5a13e1487428e",
+    "cu132-cpu-pilot.json": "30fb67cd5f610454fb1a95f22581f59ba7ce97c52f6f4a5006d68368785d9289"
+  },
+  "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "metrics": "Telemetry: 500 ms nvidia-smi snapshots during entire processes, including setup, rounded to the named UTC seconds. Not tick or GPU-event clocks. No locked-clock claim.",
+  "release_qualified": false,
+  "schema": 1,
+  "scope": "Development on one GPU. Original recording and checkpoint bytes are not included.",
+  "source": "4d0fa991ca7faf82b6fd59533d4dd5ea5559b440",
+  "stages": {
+    "wh-canary": {
+      "end_utc": "05:05:02",
+      "exit_status": 0,
+      "start_utc": "05:05:02"
+    },
+    "wh-full": {
+      "end_utc": "04:58:08",
+      "exit_status": 0,
+      "graphics_MHz_range": [
+        180.0,
+        2392.0
+      ],
+      "memory_MHz_range": [
+        405.0,
+        12481.0
+      ],
+      "memory_in_use_MiB_range": [
+        17.0,
+        10648.0
+      ],
+      "start_utc": "04:57:58",
+      "telemetry_samples": 20,
+      "temperature_C_range": [
+        28.7,
+        37.04
+      ]
+    },
+    "wh-initcheck": {
+      "end_utc": "05:05:03",
+      "exit_status": 0,
+      "start_utc": "05:05:03"
+    },
+    "wh-memcheck": {
+      "end_utc": "05:05:02",
+      "exit_status": 0,
+      "start_utc": "05:05:02"
+    },
+    "wh-racecheck": {
+      "end_utc": "05:05:18",
+      "exit_status": 0,
+      "start_utc": "05:05:04"
+    },
+    "wh-speech": {
+      "end_utc": "04:58:56",
+      "exit_status": 0,
+      "graphics_MHz_range": [
+        180.0,
+        2392.0
+      ],
+      "memory_MHz_range": [
+        12481.0,
+        12481.0
+      ],
+      "memory_in_use_MiB_range": [
+        17.0,
+        10362.0
+      ],
+      "start_utc": "04:58:12",
+      "telemetry_samples": 88,
+      "temperature_C_range": [
+        31.41,
+        45.35
+      ]
+    },
+    "wh-synccheck": {
+      "end_utc": "05:05:03",
+      "exit_status": 0,
+      "start_utc": "05:05:03"
+    },
+    "wh-trace": {
+      "end_utc": "04:58:12",
+      "exit_status": 0,
+      "start_utc": "04:58:08"
+    }
+  }
+}

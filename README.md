@@ -1,6 +1,8 @@
 # whisper-megakernel
 
-**[New 27-speaker PRO study](docs/whisper-release.md): 142.29 ms vs 175.06 ms** for stock faster-whisper (18.72% lower, 95% paired interval 16.32–18.89%). One fewer normalized word error than stock, one more than whisper.cpp. The 20% goal was missed here; no RTX 5090 result.
+**[New decoder and mel experiment](experiments/cross_stream/RESULTS.md): 2.19% lower warm file latency** vs our ordered + short path on one RTX PRO 6000 Server Edition. Two debug recordings, 96 calls, identical IDs, text and EOT. [Check the data or build a fresh trial](experiments/cross_stream/). This did not rerun the independent comparison below; the percentages cannot be added.
+
+**[27-speaker PRO study](docs/whisper-release.md): 142.29 ms vs 175.06 ms** for stock faster-whisper (18.72% lower, 95% paired interval 16.32–18.89%). One fewer normalized word error than stock, one more than whisper.cpp. The 20% goal was missed here; no RTX 5090 result.
 
 ## Use a resident large-v3 worker
 

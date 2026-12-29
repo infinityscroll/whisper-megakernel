@@ -2,6 +2,28 @@
 
 Development experiment, not an installed preset. Use the [checked client](../../docs/resident.md) for ordinary inference. This is a fresh six-arm comparison, **not** the [earlier three-arm speech protocol](../ordered/README.md), its binary, the 27-speaker comparison, or desktop qualification. No checkpoint or recording is distributed here.
 
+[Results: 2.19% less warm file time on two development clips](RESULTS.md) · [Raw visits and checks](../../results/cross_stream/) · [Try a locally qualified build](try_file.md)
+
+## Quick reproduction
+
+Check the published CPU-readable records, including the separate CUPTI receipt and the layer-zero sanitizer logs. No model, CUDA, NumPy, or Torch needed:
+
+```bash
+bash scripts/cross-stream.sh --verify
+```
+
+For a **new** run on an authorized Linux x86-64 RTX PRO 6000 Blackwell Server Edition, use the [pinned development setup](../../docs/install.md), Python 3.12 with `torch==2.15.0+cu132` and the [locked packages](../../manifests/gpu.lock) in the environment itself, CUDA 13.2.86 including NVTX, CUPTI and Compute Sanitizer. Use a clean trusted Git checkout and a fresh external directory. The [model manifest](../../manifests/models.json) identifies `models/large-v3.pt`. Supply **both** original `debug` files from the [audio manifest](../../manifests/audio.json) under `audio/`, not only the first install example. The script downloads nothing and never changes the production extension.
+
+```bash
+export PYTHON=/absolute/venv/bin/python CUDA_HOME=/usr/local/cuda
+export WMK_DATA=/absolute/verified-data WMK_ROLE=development
+T=/absolute/new-trial
+bash scripts/cross-stream.sh --prepare "$T"  # off-device compile, no model or GPU
+bash scripts/cross-stream.sh --study "$T"    # fresh six-arm device run, no reuse of results
+```
+
+`--prepare` exports the **committed** tree at HEAD and writes its real revision to `$T/source/.revision`. It checks the generated sources, resources, instruction bytes, each `.so` against its own device-link image, and hashes the entire workspace. If moving a trusted prepared build to a compatible machine, copy the complete directory with modes intact. `--study` checks that manifest, runs smoke → full → observer → file study → four tools, and retains `$T/receipts`. Check `speech/summary.json` for selection and effects; successful execution alone does not select a winner. Do not use the historical reader on new results. The independent stage commands below remain available. [File example](try_file.md) and combined wrapper were added **after** the device visit. The wrapper's preparation and offline checks ran on CPU; its component studies ran on the GPU, not the new wrapper end to end.
+
 ## What is being tested?
 
 On the [earlier PRO diagnostic](../ordered/EVIDENCE.md), the largest measured CTA 0 region at all four positions included cross V, its local softmax and synchronization. At p=32 that region was 16.91% of observed cycles. It is not pure memory traffic, grid slack or a prediction of speedup. We test two ways of feeding the same ordered FP32 multiply-add recurrence:
@@ -15,7 +37,9 @@ With a lane's column `c` and warp index `g`, vector `((chunk*8+g)*1280+c)` conta
 
 [Offline compiler receipt](codegen.json) for the large `wmk_decoder_range<1280,64>` on Linux x86-64, CUDA 13.2.86, `sm_120`. Counts are static instruction sites, not dynamic traffic, performance or evidence of execution. `SHARED` is `cuobjdump -res-usage` including the CUDA reservation, **not** the runtime user allocation. All six had zero spills and 11 `MEMBAR.ALL.GPU` sites.
 
-| Arm | Probability layout | Stages | Instructions | Registers/thread | SHARED bytes | LDS.U16 / LDS.128 | LDGSTS.128 |
+The historical histograms omit `@!PT LDS RZ, [RZ]` (a permanently false predicate). The instruction column below follows that convention. Adding all encoded slots gives 5,736 / 5,752 / 5,672 / 5,680 / 5,720 / 5,720 words respectively. [Check every word](native.py) with `python -BS experiments/cross_stream/native.py --build "$B"` on a trusted full build with `cuobjdump` on PATH.
+
+| Arm | Probability layout | Stages | Instructions (old convention) | Registers/thread | SHARED bytes | LDS.U16 / LDS.128 | LDGSTS.128 |
 |---|---|---:|---:|---:|---:|---:|---:|
 | base | natural | – | 5,692 | 70 | 8,504 | 72 / 0 | 0 |
 | packed | transposed | – | 5,708 | 70 | 8,504 | 32 / 5 | 0 |

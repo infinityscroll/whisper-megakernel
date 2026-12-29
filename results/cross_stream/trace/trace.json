@@ -1,0 +1,173 @@
+{
+  "arms": {
+    "async4": {
+      "active_per_sm": 3,
+      "direct": {
+        "cooperative_calls": 1,
+        "kernels": 1,
+        "regular_calls": 0
+      },
+      "direct_plus_extra": {
+        "cooperative_calls": 1,
+        "extra_kernel_rejected": true,
+        "kernels": 2,
+        "regular_calls": 1
+      },
+      "grid": 564,
+      "layerwise": {
+        "cooperative_calls": 32,
+        "kernels": 32,
+        "regular_calls": 0
+      },
+      "threads": 256
+    },
+    "async6": {
+      "active_per_sm": 3,
+      "direct": {
+        "cooperative_calls": 1,
+        "kernels": 1,
+        "regular_calls": 0
+      },
+      "direct_plus_extra": {
+        "cooperative_calls": 1,
+        "extra_kernel_rejected": true,
+        "kernels": 2,
+        "regular_calls": 1
+      },
+      "grid": 564,
+      "layerwise": {
+        "cooperative_calls": 32,
+        "kernels": 32,
+        "regular_calls": 0
+      },
+      "threads": 256
+    },
+    "base": {
+      "active_per_sm": 3,
+      "direct": {
+        "cooperative_calls": 1,
+        "kernels": 1,
+        "regular_calls": 0
+      },
+      "direct_plus_extra": {
+        "cooperative_calls": 1,
+        "extra_kernel_rejected": true,
+        "kernels": 2,
+        "regular_calls": 1
+      },
+      "grid": 564,
+      "layerwise": {
+        "cooperative_calls": 32,
+        "kernels": 32,
+        "regular_calls": 0
+      },
+      "threads": 256
+    },
+    "packed": {
+      "active_per_sm": 3,
+      "direct": {
+        "cooperative_calls": 1,
+        "kernels": 1,
+        "regular_calls": 0
+      },
+      "direct_plus_extra": {
+        "cooperative_calls": 1,
+        "extra_kernel_rejected": true,
+        "kernels": 2,
+        "regular_calls": 1
+      },
+      "grid": 564,
+      "layerwise": {
+        "cooperative_calls": 32,
+        "kernels": 32,
+        "regular_calls": 0
+      },
+      "threads": 256
+    },
+    "pipe4": {
+      "active_per_sm": 3,
+      "direct": {
+        "cooperative_calls": 1,
+        "kernels": 1,
+        "regular_calls": 0
+      },
+      "direct_plus_extra": {
+        "cooperative_calls": 1,
+        "extra_kernel_rejected": true,
+        "kernels": 2,
+        "regular_calls": 1
+      },
+      "grid": 564,
+      "layerwise": {
+        "cooperative_calls": 32,
+        "kernels": 32,
+        "regular_calls": 0
+      },
+      "threads": 256
+    },
+    "pipe6": {
+      "active_per_sm": 3,
+      "direct": {
+        "cooperative_calls": 1,
+        "kernels": 1,
+        "regular_calls": 0
+      },
+      "direct_plus_extra": {
+        "cooperative_calls": 1,
+        "extra_kernel_rejected": true,
+        "kernels": 2,
+        "regular_calls": 1
+      },
+      "grid": 564,
+      "layerwise": {
+        "cooperative_calls": 32,
+        "kernels": 32,
+        "regular_calls": 0
+      },
+      "threads": 256
+    }
+  },
+  "binary_sha256": {
+    "async4": "b733fe6dc051cfc13f21148c4269ed271f780d5c734a691b09a399835caf302d",
+    "async6": "e17d8c1863d2a8edd786b3390695cba601bc5df846849149244c960a1f9fbda4",
+    "base": "ce8ede336218275f2207ec069a6121a8b2aa3abee5612072e2fdd9a0fcb2529c",
+    "packed": "19c5040dd5b375d520ea9cbf30a6f10ad181bdae1dec85fbd9a2d6657ea0ddae",
+    "pipe4": "00a93be4165434336bed5bb611ab0bbe90ca15c8645b5317ae17a50b90517d4b",
+    "pipe6": "fc41d9134c94a36c6d84ade059283f3ca3824fba4590b259c6d7e18b4e003f1d"
+  },
+  "build_sha256": "f82f8fbcda40ffc10538cf320b23b6dfb68a821a14421e6919e74e9e1ae360fc",
+  "copies": 0,
+  "counter_sha256": "f466f91bed8e0f8ab1d7f3a2a0a6743cd24138c4a1de549d33a7216e7c110c3d",
+  "counter_source_sha256": "08b355b1cd730a459c35bd135fac76d01315326087ffe7d572dfbc137cdf51a9",
+  "cupti_api_version": 130202,
+  "dropped": 0,
+  "graph_nodes": 0,
+  "memsets": 0,
+  "output_hashes_match": true,
+  "plan_sha256": {
+    "async4": "cb4ca1f919944c01353ad9fd91927152dd4a1a67702a1a59a9db2b48683bc20f",
+    "async6": "09a9bd4ba713eefe73f340e653e97d7b9c0f3dc0a468b3ad7e57f517e9e9b946",
+    "base": "6142583941f77cd73184196386cd8e33c58e35f6258e9f85c2e6feadeeb653e4",
+    "packed": "f9d1677ae691288f85988a557fcafae8e4a417866019720c74579c2415128b3f",
+    "pipe4": "903f93f4a768e67a7282e322e25e0a9a3bd895ffce6435c19a2d7590c629f869",
+    "pipe6": "c73d8b7bf050d2746679d7918293cd2617518d18a3a75f2827c5b7f3ae3b28d5"
+  },
+  "position": 32,
+  "scope": "Ordered Whisper: untimed CUPTI launch smoke on synthetic p=32, not a transcription or benchmark.",
+  "screen_sha256": {
+    "SHA256SUMS": "eb3d682c1f07f592b93a0e8f8e2666c3abc0ee670e1ef6456e81f385d96a3fd7",
+    "run.json": "8dfe9be2185512d6d24d989905bc8f424fed11eda322b7cea9487a84bb0c9334",
+    "summary.json": "4aadafda93dec40503b5a25ce29931145b12d23619c354e70641fcffa00abfea"
+  },
+  "script_sha256": "1a69560b5b11c7e49818a9e43d43a7dc6ff6f142433ea7ee9b82363a40cec5cd",
+  "shape": [
+    32,
+    1280,
+    20,
+    448,
+    1500,
+    51866
+  ],
+  "status": "PASS",
+  "uncorrelated": 0
+}

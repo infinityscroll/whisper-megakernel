@@ -1,0 +1,8 @@
+========= COMPUTE-SANITIZER
+PASS range=[0,1) p=32 SMs=188 active=3 grid=564 hidden+capture=2560
+PASS range=[0,1) p=32 SMs=188 active=3 grid=564 hidden+capture=2560
+PASS range=[0,1) p=32 SMs=188 active=3 grid=564 hidden+capture=2560
+PASS range=[0,1) p=32 SMs=188 active=3 grid=564 hidden+capture=2560
+PASS range=[0,1) p=32 SMs=188 active=3 grid=564 hidden+capture=2560
+PASS range=[0,1) p=32 SMs=188 active=3 grid=564 hidden+capture=2560
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

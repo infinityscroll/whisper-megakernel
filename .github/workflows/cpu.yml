@@ -21,3 +21,7 @@ jobs:
           python3 -BS experiments/ordered/test_waits.py .
           python3 -BS experiments/ordered/prove.py
           git apply --check experiments/ordered/packed.patch
+      - name: Recompute cross-attention and speech records without CUDA
+        run: |
+          PYTHON="$PWD/.venv/bin/python" bash scripts/cross-stream.sh --verify
+          PYTHONPATH="$PWD/python:$PWD" .venv/bin/python -BP -m unittest -v experiments.cross_stream.test_try_file

@@ -1,0 +1,13 @@
+{
+  "eligible": [
+    "base",
+    "packed",
+    "async4",
+    "async6",
+    "pipe4",
+    "pipe6"
+  ],
+  "excluded": {},
+  "rounds": [],
+  "smoke": true
+}
